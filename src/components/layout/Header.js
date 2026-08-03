@@ -40,16 +40,20 @@ export default function Header() {
       >
         <div className="max-w-container mx-auto px-sm md:px-md">
           <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo */}
-            <Link href="/" className="flex items-center shrink-0" aria-label="StarEleven home">
+            {/* Logo: icon + company name */}
+            <Link href="/" className="flex items-center gap-xs shrink-0" aria-label="StarEleven home">
               <Image
-                src="/images/logo.jpg"
-                alt="StarEleven — AI Automation Agency"
-                width={56}
-                height={56}
-                className="h-12 w-12 md:h-14 md:w-14 rounded-md object-cover"
+                src="/images/icon.png"
+                alt=""
+                width={44}
+                height={44}
+                className="h-9 w-9 md:h-11 md:w-11 object-contain"
                 priority
               />
+              <span className="font-heading font-bold text-lg md:text-xl leading-none">
+                <span className="text-text-primary">Star</span>
+                <span className="text-lime">Eleven</span>
+              </span>
             </Link>
 
             {/* Desktop nav */}

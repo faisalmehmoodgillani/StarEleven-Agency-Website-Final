@@ -14,3 +14,120 @@ body {
 * {
   box-sizing: border-box;
 }
+
+/* ====== Hero: fade-up entrance stagger ====== */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up-1,
+.animate-fade-up-2,
+.animate-fade-up-3 {
+  opacity: 0;
+  animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-up-1 {
+  animation-delay: 0ms;
+}
+.animate-fade-up-2 {
+  animation-delay: 100ms;
+}
+.animate-fade-up-3 {
+  animation-delay: 200ms;
+}
+
+/* ====== Hero: ambient dot-grid glow drift (background, slow) ====== */
+@keyframes hero-glow-drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-2%, 2%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-hero-glow {
+  animation: hero-glow-drift 10s ease-in-out infinite;
+}
+
+/* ====== Hero: floating stat card ====== */
+@keyframes float-card {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-card {
+  animation: float-card 4s ease-in-out infinite;
+}
+
+/* ====== Trust bar: infinite marquee for mobile overflow ====== */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 18s linear infinite;
+}
+
+.animate-marquee:hover,
+.animate-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up-1,
+  .animate-fade-up-2,
+  .animate-fade-up-3 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .animate-hero-glow,
+  .animate-float-card,
+  .animate-marquee,
+  .animate-pulse-dot {
+    animation: none;
+  }
+}
+
+/* ====== Pill badge pulse dot ====== */
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(132, 204, 22, 0.6);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 4px rgba(132, 204, 22, 0);
+  }
+}
+
+.animate-pulse-dot {
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+/* ====== Hero dot-grid background pattern ====== */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(132, 204, 22, 0.35) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
