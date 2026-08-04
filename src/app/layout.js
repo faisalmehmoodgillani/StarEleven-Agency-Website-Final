@@ -25,6 +25,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
+        suppressHydrationWarning
         className={`${heading.variable} ${body.variable} font-body bg-bg-primary text-text-primary antialiased`}
       >
         {children}

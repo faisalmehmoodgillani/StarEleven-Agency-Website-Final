@@ -131,3 +131,101 @@ body {
   background-size: 28px 28px;
 }
 
+
+/* ====== Hero workflow: sequential node color-cycle ======
+   All four nodes share one 6s loop. Each node's "active" window (lime
+   fill + glow) sits at a different slice of that same 6s timeline, so
+   only one is lit at a time and it visibly hands off to the next node
+   automatically, forever. */
+.node-cycle {
+  r: 5;
+  fill: #4a4a45;
+  filter: none;
+}
+
+@keyframes node-cycle-1 {
+  0%, 15% {
+    fill: #84CC16;
+    r: 8;
+    filter: drop-shadow(0 0 6px rgba(132, 204, 22, 0.85));
+  }
+  22%, 100% {
+    fill: #4a4a45;
+    r: 5;
+    filter: none;
+  }
+}
+@keyframes node-cycle-2 {
+  0%, 24% {
+    fill: #4a4a45;
+    r: 5;
+    filter: none;
+  }
+  25%, 40% {
+    fill: #84CC16;
+    r: 8;
+    filter: drop-shadow(0 0 6px rgba(132, 204, 22, 0.85));
+  }
+  47%, 100% {
+    fill: #4a4a45;
+    r: 5;
+    filter: none;
+  }
+}
+@keyframes node-cycle-3 {
+  0%, 49% {
+    fill: #4a4a45;
+    r: 5;
+    filter: none;
+  }
+  50%, 65% {
+    fill: #84CC16;
+    r: 8;
+    filter: drop-shadow(0 0 6px rgba(132, 204, 22, 0.85));
+  }
+  72%, 100% {
+    fill: #4a4a45;
+    r: 5;
+    filter: none;
+  }
+}
+@keyframes node-cycle-4 {
+  0%, 74% {
+    fill: #4a4a45;
+    r: 5;
+    filter: none;
+  }
+  75%, 90% {
+    fill: #84CC16;
+    r: 8;
+    filter: drop-shadow(0 0 6px rgba(132, 204, 22, 0.85));
+  }
+  97%, 100% {
+    fill: #4a4a45;
+    r: 5;
+    filter: none;
+  }
+}
+
+.node-cycle-1 {
+  animation: node-cycle-1 6s ease-in-out infinite;
+}
+.node-cycle-2 {
+  animation: node-cycle-2 6s ease-in-out infinite;
+}
+.node-cycle-3 {
+  animation: node-cycle-3 6s ease-in-out infinite;
+}
+.node-cycle-4 {
+  animation: node-cycle-4 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node-cycle-1,
+  .node-cycle-2,
+  .node-cycle-3,
+  .node-cycle-4 {
+    animation: none;
+    fill: #84CC16;
+  }
+}
