@@ -57,7 +57,10 @@ export default function Hero() {
                 A pulse travels node-to-node (SMIL animateMotion, chained
                 via begin="prev.end" so timing never drifts), and each
                 node's glow ring lights up exactly when the pulse arrives. */}
-            <div className="relative z-10 w-full max-w-[440px] aspect-video rounded-xl overflow-hidden border border-border-subtle shadow-2xl shadow-black/50 bg-bg-surface">
+            <div className="relative z-10 w-full max-w-[440px] aspect-video rounded-xl overflow-hidden border border-white/5 shadow-2xl shadow-black/50 bg-gradient-to-b from-bg-surface to-[#141414]">
+              {/* top accent bar */}
+              <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-lime to-electric-yellow z-10" />
+
               {/* window chrome header */}
               <div className="flex items-center gap-xs px-sm py-xs border-b border-border-subtle bg-bg-secondary/70">
                 <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
@@ -100,7 +103,7 @@ export default function Hero() {
             </div>
 
             {/* Floating stat badge, overlaid on the video's bottom-left corner */}
-            <div className="animate-float-card absolute left-4 bottom-4 z-20 bg-bg-surface/95 backdrop-blur-sm border border-border-subtle rounded-lg px-md py-sm shadow-2xl shadow-black/40">
+            <div className="animate-float-card absolute left-4 bottom-4 z-20 bg-gradient-to-b from-bg-surface/95 to-[#141414]/95 backdrop-blur-sm border border-white/5 rounded-lg px-md py-sm shadow-2xl shadow-black/40">
               <p className="text-text-muted text-xs uppercase tracking-wide mb-xs">
                 Tasks Automated
               </p>

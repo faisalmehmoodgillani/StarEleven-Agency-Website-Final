@@ -50,17 +50,22 @@ const TOOLS = [
 function ToolCard({ tool }) {
   return (
     <div
-      className="group flex items-center gap-sm flex-1 min-w-[220px] bg-bg-surface border border-border-subtle
+      className="group relative flex items-center gap-sm flex-1 min-w-[220px] overflow-hidden
+        bg-gradient-to-b from-bg-surface to-[#141414] border border-white/5
         rounded-lg px-md py-sm transition-all duration-300 ease-brand
-        hover:-translate-y-1 hover:border-lime/50 hover:shadow-xl hover:shadow-black/30"
+        hover:-translate-y-1 hover:border-lime/40 hover:shadow-xl hover:shadow-black/30"
     >
       <span
-        className="flex items-center justify-center w-12 h-12 shrink-0 rounded-md bg-white/5
+        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-lime to-electric-yellow
+          origin-left scale-x-0 transition-transform duration-300 ease-brand group-hover:scale-x-100"
+      />
+      <span
+        className="relative z-10 flex items-center justify-center w-12 h-12 shrink-0 rounded-md bg-white/5
           text-text-muted transition-colors duration-300 ease-brand group-hover:text-lime group-hover:bg-lime/10"
       >
         {tool.icon}
       </span>
-      <div>
+      <div className="relative z-10">
         <p className="font-heading font-bold text-text-primary text-base leading-tight">
           {tool.name}
         </p>
