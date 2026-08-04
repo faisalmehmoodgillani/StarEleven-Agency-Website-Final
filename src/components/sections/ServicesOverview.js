@@ -54,12 +54,43 @@ function ServiceCard({ service, index }) {
         {/* top accent bar — scales in from the left on hover */}
         <span
           className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-lime to-electric-yellow
-            origin-left scale-x-0 transition-transform duration-300 ease-brand group-hover:scale-x-100"
+            origin-left scale-x-0 transition-transform duration-300 ease-brand group-hover:scale-x-100 z-10"
+        />
+
+        {/* grid-pattern texture — masked to a soft circle around the
+            cursor, so a faint grid "background" appears to switch on
+            inside the box exactly where the pointer is */}
+        <span
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[400ms] group-hover:opacity-100"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(132,204,22,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(132,204,22,0.25) 1px, transparent 1px)",
+            backgroundSize: "28px 28px",
+            WebkitMaskImage:
+              "radial-gradient(120px circle at var(--mouse-x) var(--mouse-y), black 0%, black 20%, transparent 60%)",
+            maskImage:
+              "radial-gradient(120px circle at var(--mouse-x) var(--mouse-y), black 0%, black 20%, transparent 60%)",
+          }}
+        />
+
+        {/* glass spotlight — a soft white highlight, same cursor mask,
+            gives the "light behind glass" depth on top of the grid */}
+        <span
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-[400ms] group-hover:opacity-100"
+          style={{
+            background:
+              "radial-gradient(100px circle at var(--mouse-x) var(--mouse-y), rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.015) 40%, transparent 70%)",
+            WebkitMaskImage:
+              "radial-gradient(80px circle at var(--mouse-x) var(--mouse-y), black 0%, transparent 100%)",
+            maskImage:
+              "radial-gradient(80px circle at var(--mouse-x) var(--mouse-y), black 0%, transparent 100%)",
+            backdropFilter: "blur(0.5px) brightness(1.05)",
+          }}
         />
 
         {/* cursor-following glow */}
         <span
-          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-brand group-hover:opacity-100"
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 ease-brand group-hover:opacity-100 mix-blend-screen"
           style={{
             background:
               "radial-gradient(250px circle at var(--mouse-x) var(--mouse-y), rgba(132,204,22,0.15) 0%, rgba(132,204,22,0.05) 40%, transparent 70%)",
