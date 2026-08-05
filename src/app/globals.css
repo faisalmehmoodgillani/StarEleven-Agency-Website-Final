@@ -85,11 +85,12 @@ body {
 }
 
 .animate-marquee {
-  animation: marquee-scroll 18s linear infinite;
+  animation: marquee-scroll 30s linear infinite;
 }
 
 .animate-marquee:hover,
-.animate-marquee:focus-within {
+.animate-marquee:focus-within,
+.animate-marquee:active {
   animation-play-state: paused;
 }
 
@@ -227,5 +228,22 @@ body {
   .node-cycle-4 {
     animation: none;
     fill: #84CC16;
+  }
+}
+
+/* ====== Testimonials marquee — slower pace, pauses on hover or touch ====== */
+.animate-marquee-slow {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.animate-marquee-slow:hover,
+.animate-marquee-slow:focus-within,
+.animate-marquee-slow:active {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-slow {
+    animation: none;
   }
 }
