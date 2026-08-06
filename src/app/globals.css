@@ -247,3 +247,31 @@ body {
     animation: none;
   }
 }
+
+/* ====== Testimonials marquee: position-indicator dots ======
+   Three dots cycle "active" in sequence across the same 30s loop the
+   marquee track uses, so there's always a visible sense of where the
+   scroll currently is — even though the marquee itself loops forever
+   and has no real start/end. Paused together with the marquee via the
+   shared .group-hover trigger on the parent. */
+@keyframes dot-cycle {
+  0%, 5% {
+    background-color: #84CC16;
+    transform: scale(1.3);
+  }
+  12%, 100% {
+    background-color: #4a4a45;
+    transform: scale(1);
+  }
+}
+
+.dot-cycle {
+  animation: dot-cycle 30s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-cycle {
+    animation: none;
+    background-color: #84CC16;
+  }
+}

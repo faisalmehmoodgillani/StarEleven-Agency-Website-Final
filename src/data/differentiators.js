@@ -12,10 +12,10 @@ export const differentiators = [
     icon: "Clock",
   },
   {
-    id: "response-time",
-    stat: "<5min",
-    label: "Average Chatbot Response Time",
-    icon: "Zap",
+    id: "launch-speed",
+    stat: "<3 Weeks",
+    label: "Typical Time to Launch",
+    icon: "Rocket",
   },
   {
     id: "custom-built",

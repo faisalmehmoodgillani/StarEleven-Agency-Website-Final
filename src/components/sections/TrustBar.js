@@ -1,3 +1,8 @@
+"use client";
+
+import { useCursorGlow } from "@/components/ui/useCursorGlow";
+import CardGlowLayers from "@/components/ui/CardGlowLayers";
+
 const TOOLS = [
   {
     name: "LangChain",
@@ -48,20 +53,24 @@ const TOOLS = [
 ];
 
 function ToolCard({ tool }) {
+  const { ref, onMouseMove } = useCursorGlow();
+
   return (
     <div
+      ref={ref}
+      onMouseMove={onMouseMove}
+      style={{ "--mouse-x": "50%", "--mouse-y": "50%" }}
       className="group relative flex items-center gap-sm flex-1 min-w-[220px] overflow-hidden
         bg-gradient-to-b from-bg-surface to-[#141414] border border-white/5
         rounded-lg px-md py-sm transition-all duration-300 ease-brand
-        hover:-translate-y-1 hover:border-lime/40 hover:shadow-xl hover:shadow-black/30"
+        hover:-translate-y-1 hover:border-lime/20 hover:shadow-2xl hover:shadow-black/40"
     >
-      <span
-        className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-lime to-electric-yellow
-          origin-left scale-x-0 transition-transform duration-300 ease-brand group-hover:scale-x-100"
-      />
+      <CardGlowLayers />
+
       <span
         className="relative z-10 flex items-center justify-center w-12 h-12 shrink-0 rounded-md bg-white/5
-          text-text-muted transition-colors duration-300 ease-brand group-hover:text-lime group-hover:bg-lime/10"
+          text-text-muted transition-all duration-300 ease-brand group-hover:text-lime group-hover:bg-lime/10
+          shadow-[0_0_0_rgba(132,204,22,0)] group-hover:shadow-[0_0_22px_rgba(132,204,22,0.4)]"
       >
         {tool.icon}
       </span>
