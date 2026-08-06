@@ -5,6 +5,7 @@ import TrustBar from "@/components/sections/TrustBar";
 import ServicesOverview from "@/components/sections/ServicesOverview";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import Testimonials from "@/components/sections/Testimonials";
+import FAQ from "@/components/sections/FAQ";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
             Services -> How It Works -> Why Choose Us -> Testimonials */}
         <WhyChooseUs />
         <Testimonials />
+        <FAQ />
       </main>
 
       <Footer />
