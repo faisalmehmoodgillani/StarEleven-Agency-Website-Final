@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import { Mail, MessageCircle, Clock } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { useCursorGlow } from "@/components/ui/useCursorGlow";
+import CardGlowLayers from "@/components/ui/CardGlowLayers";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -57,22 +59,29 @@ const SOCIALS = [
 ];
 
 function InfoBlock({ children, index }) {
+  const { ref, onMouseMove } = useCursorGlow();
   return (
     <motion.div
+      ref={ref}
+      onMouseMove={onMouseMove}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.5, delay: index * 0.1, ease: EASE }}
-      className="bg-bg-secondary rounded-lg p-md"
+      style={{ "--mouse-x": "50%", "--mouse-y": "50%" }}
+      className="group relative overflow-hidden bg-gradient-to-b from-bg-surface to-[#141414]
+        border border-white/5 rounded-lg p-md transition-all duration-300 ease-brand
+        hover:-translate-y-1 hover:border-lime/20 hover:shadow-xl hover:shadow-black/30"
     >
-      {children}
+      <CardGlowLayers />
+      <div className="relative z-10">{children}</div>
     </motion.div>
   );
 }
 
 function IconGlowCircle({ children }) {
   return (
-    <span className="w-10 h-10 shrink-0 rounded-full bg-lime/10 flex items-center justify-center shadow-[0_0_16px_rgba(132,204,22,0.25)]">
+    <span className="w-10 h-10 shrink-0 rounded-full bg-lime/10 flex items-center justify-center shadow-[0_0_16px_rgba(132,204,22,0.25)] transition-shadow duration-300 ease-brand group-hover:shadow-[0_0_22px_rgba(132,204,22,0.45)]">
       {children}
     </span>
   );

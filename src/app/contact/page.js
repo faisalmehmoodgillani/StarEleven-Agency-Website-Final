@@ -35,8 +35,14 @@ export default function ContactPage() {
         </section>
 
         {/* Form + trust sidebar */}
-        <section className="bg-bg-primary py-2xl">
-          <div className="max-w-container mx-auto px-sm md:px-md">
+        <section
+          className="relative overflow-hidden py-2xl"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 50% at 80% 10%, rgba(132,204,22,0.05) 0%, transparent 60%), #0A0A0A",
+          }}
+        >
+          <div className="relative z-10 max-w-container mx-auto px-sm md:px-md">
             <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-lg">
               <ContactForm />
               <ContactInfo />
