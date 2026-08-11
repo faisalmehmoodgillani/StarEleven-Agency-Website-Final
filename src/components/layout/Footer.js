@@ -156,7 +156,6 @@ export default function Footer() {
             </h5>
             <ul className="flex flex-col gap-xs mb-md text-sm text-text-secondary">
               <li>hello@starelevenai.com</li>
-              <li>www.starelevenai.com</li>
             </ul>
 
             <form
