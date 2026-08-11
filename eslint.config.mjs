@@ -1,16 +1,17 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import nextVitals from "eslint-config-next/core-web-vitals";
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  // Static export — required for Hostinger shared hosting (no Node.js
+  // server there). `next build` now produces a plain `out/` folder that
+  // gets uploaded directly to public_html.
+  output: "export",
 
-const eslintConfig = defineConfig([
-  ...nextVitals,
-  // Override default ignores of eslint-config-next.
-  globalIgnores([
-    // Default ignores of eslint-config-next:
-    ".next/**",
-    "out/**",
-    "build/**",
-    "next-env.d.ts",
-  ]),
-]);
+  // Next's built-in Image Optimization API needs a live server, which
+  // isn't available on static hosting. `unoptimized: true` serves images
+  // as-is instead (still uses next/image's layout/lazy-load behavior,
+  // just skips the on-the-fly resizing step).
+  images: {
+    unoptimized: true,
+  },
+};
 
-export default eslintConfig;
+export default nextConfig;
