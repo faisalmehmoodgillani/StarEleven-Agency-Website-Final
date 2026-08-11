@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
 import TrustBar from "@/components/sections/TrustBar";
 import ServicesOverview from "@/components/sections/ServicesOverview";
+import HowItWorks from "@/components/sections/HowItWorks";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import Testimonials from "@/components/sections/Testimonials";
 import FAQ from "@/components/sections/FAQ";
@@ -17,8 +18,7 @@ export default function Home() {
         <Hero />
         <TrustBar />
         <ServicesOverview />
-        {/* How It Works will be inserted here once built — the plan is
-            Services -> How It Works -> Why Choose Us -> Testimonials */}
+        <HowItWorks />
         <WhyChooseUs />
         <Testimonials />
         <FAQ />
