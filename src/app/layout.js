@@ -1,6 +1,7 @@
 import Script from "next/script";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
+import ChatWidget from "@/components/sections/ChatWidget";
 
 const heading = Space_Grotesk({
   subsets: ["latin"],
@@ -57,7 +58,7 @@ const organizationSchema = {
     "https://facebook.com/starelevenai",
     "https://instagram.com/starelevenai",
     "https://linkedin.com/company/starelevenai",
-    "https://www.tiktok.com/@starelevenai?_r=1&_t=ZS-98sCgT8wS0L",
+    "https://tiktok.com/starelevenai",
   ],
   contactPoint: {
     "@type": "ContactPoint",
@@ -99,6 +100,8 @@ export default function RootLayout({ children }) {
         </noscript>
 
         {children}
+
+        <ChatWidget />
 
         <Script id="gtm-script" strategy="afterInteractive">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
