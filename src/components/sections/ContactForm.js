@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import FloatingField from "@/components/ui/FloatingField";
+import { GOOGLE_SCRIPT_URL } from "@/lib/integrations";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -34,17 +35,39 @@ const fieldVariants = {
 };
 
 export default function ContactForm() {
-  const [status, setStatus] = useState("idle"); // idle | submitting | success
+  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
 
-  // TODO: connect this form to a real backend/email service (e.g.
-  // Formspree, or a Next.js API route) before going live — currently
-  // only simulates success after a short delay.
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("submitting");
-    setTimeout(() => {
+
+    const formData = new FormData(e.target);
+    const payload = {
+      formType: "contact",
+      name: formData.get("name"),
+      email: formData.get("email"),
+      company: formData.get("company"),
+      service: formData.get("service"),
+      message: formData.get("message"),
+    };
+
+    try {
+      // Apps Script Web Apps don't send CORS headers back, so this uses
+      // mode: "no-cors" — we can't read the response, but the request
+      // still reaches the script and runs (saves to Sheet + emails you).
+      // Success here means "the request was sent", not "confirmed
+      // processed" — genuine network failures (offline, blocked) still
+      // throw and fall into the catch below.
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload),
+      });
       setStatus("success");
-    }, 1200);
+    } catch (err) {
+      console.error("Contact form submission failed:", err);
+      setStatus("error");
+    }
   };
 
   return (
@@ -98,6 +121,30 @@ export default function ContactForm() {
               className="text-lime text-sm font-medium hover:text-lime-hover transition-colors"
             >
               Send another message
+            </button>
+          </motion.div>
+        ) : status === "error" ? (
+          <motion.div
+            key="error"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="flex flex-col items-center text-center py-2xl"
+          >
+            <h3 className="font-heading font-extrabold text-2xl text-text-primary mb-xs">
+              Something Went Wrong
+            </h3>
+            <p className="text-text-secondary text-base mb-md">
+              Your message didn&apos;t send — please try again, or reach us
+              directly on WhatsApp.
+            </p>
+            <button
+              type="button"
+              onClick={() => setStatus("idle")}
+              className="text-lime text-sm font-medium hover:text-lime-hover transition-colors"
+            >
+              Try again
             </button>
           </motion.div>
         ) : (

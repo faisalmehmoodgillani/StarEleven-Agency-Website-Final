@@ -5,19 +5,35 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Loader2, CheckCircle2, Mail } from "lucide-react";
 import Button from "@/components/ui/Button";
 import FloatingField from "@/components/ui/FloatingField";
+import { GOOGLE_SCRIPT_URL } from "@/lib/integrations";
 
 const EASE = [0.16, 1, 0.3, 1];
 
 export default function ProductWaitlistForm() {
-  const [status, setStatus] = useState("idle"); // idle | submitting | success
+  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
 
-  // TODO: connect this to a real waitlist backend (e.g. a mailing list
-  // provider or a Next.js API route) before going live — currently only
-  // simulates success after a short delay.
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("submitting");
-    setTimeout(() => setStatus("success"), 1000);
+
+    const formData = new FormData(e.target);
+    const payload = {
+      formType: "waitlist",
+      email: formData.get("email"),
+    };
+
+    try {
+      // See ContactForm.js for why mode: "no-cors" is used here.
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload),
+      });
+      setStatus("success");
+    } catch (err) {
+      console.error("Waitlist submission failed:", err);
+      setStatus("error");
+    }
   };
 
   return (
@@ -46,6 +62,28 @@ export default function ProductWaitlistForm() {
             <p className="text-text-secondary text-sm">
               We&apos;ll email you the moment StarEleven Hub is ready.
             </p>
+          </motion.div>
+        ) : status === "error" ? (
+          <motion.div
+            key="error"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.3, ease: EASE }}
+            className="flex flex-col items-center text-center py-md"
+          >
+            <h3 className="font-heading font-bold text-xl text-text-primary mb-xs">
+              Something Went Wrong
+            </h3>
+            <p className="text-text-secondary text-sm mb-sm">
+              Please try again in a moment.
+            </p>
+            <button
+              type="button"
+              onClick={() => setStatus("idle")}
+              className="text-lime text-sm font-medium hover:text-lime-hover transition-colors"
+            >
+              Try again
+            </button>
           </motion.div>
         ) : (
           <motion.form

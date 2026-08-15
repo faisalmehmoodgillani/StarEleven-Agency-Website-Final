@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
+import { GOOGLE_SCRIPT_URL } from "@/lib/integrations";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
@@ -50,7 +52,7 @@ const SOCIALS = [
   },
   {
     label: "TikTok",
-    href: "https://www.tiktok.com/@starelevenai?_r=1&_t=ZS-98aD6GlzRdR",
+    href: "https://tiktok.com/starelevenai",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
         <path d="M16.5 3c.3 1.9 1.6 3.4 3.5 3.7v2.6a6.6 6.6 0 01-3.5-1v6.4a4.9 4.9 0 11-4.9-4.9c.2 0 .4 0 .6.02v2.7a2.2 2.2 0 102 2.18V3h2.3z" />
@@ -69,6 +71,31 @@ const SOCIALS = [
 ];
 
 export default function Footer() {
+  const [newsletterStatus, setNewsletterStatus] = useState("idle"); // idle | submitting | success | error
+
+  const handleNewsletterSubmit = async (e) => {
+    e.preventDefault();
+    setNewsletterStatus("submitting");
+
+    const formData = new FormData(e.target);
+    const payload = {
+      formType: "newsletter",
+      email: formData.get("email"),
+    };
+
+    try {
+      // See ContactForm.js for why mode: "no-cors" is used here.
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        body: JSON.stringify(payload),
+      });
+      setNewsletterStatus("success");
+    } catch (err) {
+      console.error("Newsletter signup failed:", err);
+      setNewsletterStatus("error");
+    }
+  };
   return (
     <footer className="bg-bg-secondary pt-3xl pb-lg">
       <div className="max-w-container mx-auto px-sm md:px-md">
@@ -156,27 +183,37 @@ export default function Footer() {
             </h5>
             <ul className="flex flex-col gap-xs mb-md text-sm text-text-secondary">
               <li>hello@starelevenai.com</li>
+              <li>www.starelevenai.com</li>
             </ul>
 
             <form
               className="flex flex-col gap-xs"
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleNewsletterSubmit}
             >
               <label htmlFor="newsletter-email" className="text-xs text-text-secondary">
                 Get automation tips in your inbox
               </label>
-              <div className="flex gap-xs">
-                <input
-                  id="newsletter-email"
-                  type="email"
-                  required
-                  placeholder="you@company.com"
-                  className="flex-1 min-w-0 bg-white/5 border border-border-subtle rounded-md px-sm py-xs text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-lime"
-                />
-                <Button type="submit" variant="primary" size="sm">
-                  Join
-                </Button>
-              </div>
+              {newsletterStatus === "success" ? (
+                <p className="text-lime text-sm">You&apos;re subscribed! 🎉</p>
+              ) : (
+                <div className="flex gap-xs">
+                  <input
+                    id="newsletter-email"
+                    name="email"
+                    type="email"
+                    required
+                    placeholder="you@company.com"
+                    disabled={newsletterStatus === "submitting"}
+                    className="flex-1 min-w-0 bg-white/5 border border-border-subtle rounded-md px-sm py-xs text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-lime disabled:opacity-60"
+                  />
+                  <Button type="submit" variant="primary" size="sm" disabled={newsletterStatus === "submitting"}>
+                    {newsletterStatus === "submitting" ? "..." : "Join"}
+                  </Button>
+                </div>
+              )}
+              {newsletterStatus === "error" && (
+                <p className="text-red-400 text-xs">Something went wrong — please try again.</p>
+              )}
             </form>
           </div>
         </div>

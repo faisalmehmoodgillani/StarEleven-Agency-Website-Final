@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
+import { BOOKING_URL } from "@/lib/integrations";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -70,7 +71,7 @@ export default function Header() {
                   </li>
                 ))}
               </ul>
-              <Button href="/contact" variant="primary" size="sm">
+              <Button href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="primary" size="sm">
                 Book a Free Call
               </Button>
             </nav>
@@ -133,7 +134,7 @@ export default function Header() {
           ))}
         </ul>
         <div className="px-md mt-md">
-          <Button href="/contact" variant="primary" size="md" className="w-full" onClick={() => setDrawerOpen(false)}>
+          <Button href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="primary" size="md" className="w-full" onClick={() => setDrawerOpen(false)}>
             Book a Free Call
           </Button>
         </div>

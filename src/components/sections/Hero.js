@@ -1,4 +1,5 @@
 import Button from "@/components/ui/Button";
+import { BOOKING_URL } from "@/lib/integrations";
 
 export default function Hero() {
   return (
@@ -31,7 +32,7 @@ export default function Hero() {
 
             {/* Buttons */}
             <div className="animate-fade-up-3 flex flex-wrap items-center gap-sm mb-md">
-              <Button href="/contact" variant="primary" size="lg">
+              <Button href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="primary" size="lg">
                 Book a Free Call
               </Button>
               <Button href="/services" variant="ghost" size="lg">

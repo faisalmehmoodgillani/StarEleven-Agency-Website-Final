@@ -27,6 +27,9 @@ export default function Button({
   type = "button",
   className = "",
   icon = null,
+  disabled = false,
+  target,
+  rel,
 }) {
   const base =
     "relative inline-flex items-center justify-center gap-xs font-heading font-bold uppercase tracking-wide rounded-md overflow-hidden isolate transition-colors duration-300 ease-brand whitespace-nowrap";
@@ -36,13 +39,19 @@ export default function Button({
       ? "bg-lime text-bg-primary group"
       : "bg-transparent text-lime border-2 border-lime group hover:text-bg-primary";
 
+  const disabledClasses = disabled ? "opacity-60 pointer-events-none" : "";
+
   return (
     <Component
       as={href ? Link : "button"}
       href={href}
       type={href ? undefined : type}
       onClick={onClick}
-      className={`${base} ${variantClasses} ${sizeClasses[size]} ${className}`}
+      disabled={href ? undefined : disabled}
+      aria-disabled={disabled}
+      target={target}
+      rel={rel}
+      className={`${base} ${variantClasses} ${sizeClasses[size]} ${disabledClasses} ${className}`}
     >
       {/* Fill-slide overlay */}
       <span

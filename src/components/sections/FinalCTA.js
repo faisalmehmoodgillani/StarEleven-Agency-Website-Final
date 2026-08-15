@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { BOOKING_URL } from "@/lib/integrations";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -57,7 +58,7 @@ export default function FinalCTA() {
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-md mb-md">
-          <Button href="/contact" variant="primary" size="lg">
+          <Button href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="primary" size="lg">
             Book a Free Call
           </Button>
           <Button href="/services" variant="ghost" size="lg">

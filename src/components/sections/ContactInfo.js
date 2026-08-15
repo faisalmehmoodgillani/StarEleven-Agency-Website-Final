@@ -5,6 +5,7 @@ import { Mail, MessageCircle, Clock } from "lucide-react";
 import Button from "@/components/ui/Button";
 import { useCursorGlow } from "@/components/ui/useCursorGlow";
 import CardGlowLayers from "@/components/ui/CardGlowLayers";
+import { BOOKING_URL } from "@/lib/integrations";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -40,7 +41,7 @@ const SOCIALS = [
   },
   {
     label: "TikTok",
-    href: "https://www.tiktok.com/@starelevenai?_r=1&_t=ZS-98aD6GlzRdR",
+    href: "https://tiktok.com/starelevenai",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
         <path d="M16.5 3c.3 1.9 1.6 3.4 3.5 3.7v2.6a6.6 6.6 0 01-3.5-1v6.4a4.9 4.9 0 11-4.9-4.9c.2 0 .4 0 .6.02v2.7a2.2 2.2 0 102 2.18V3h2.3z" />
@@ -137,9 +138,15 @@ export default function ContactInfo() {
           Book a free 20-minute call and we&apos;ll walk through what&apos;s
           possible for your business.
         </p>
-        {/* TODO: replace href with a real Calendly/Cal.com booking link
-            once the calendar is set up. */}
-        <Button href="#" variant="ghost" size="sm" className="w-full">
+        {/* TODO: none — wired to the real Google Calendar booking link. */}
+        <Button
+          href={BOOKING_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="ghost"
+          size="sm"
+          className="w-full"
+        >
           Book a Free Call
         </Button>
       </InfoBlock>
