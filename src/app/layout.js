@@ -57,7 +57,7 @@ const organizationSchema = {
     "https://facebook.com/starelevenai",
     "https://instagram.com/starelevenai",
     "https://linkedin.com/company/starelevenai",
-    "https://tiktok.com/starelevenai",
+    "https://www.tiktok.com/@starelevenai?_r=1&_t=ZS-98sCgT8wS0L",
   ],
   contactPoint: {
     "@type": "ContactPoint",
@@ -69,10 +69,10 @@ const organizationSchema = {
   },
 };
 
-// TODO: Replace "GTM-XXXXXXX" with the real GTM container ID once one
-// exists. GA4, Meta Pixel, and Microsoft Clarity should all be configured
-// *inside* the GTM container itself — not added as separate code here.
-const GTM_ID = "GTM-XXXXXXX";
+// GTM container is live (starelevenai.com) — GA4, Meta Pixel, and
+// Microsoft Clarity tags are already configured inside the container
+// itself, all firing on "All Pages". Nothing else needed here.
+const GTM_ID = "GTM-5P6DJM86";
 
 export default function RootLayout({ children }) {
   return (
