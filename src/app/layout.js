@@ -1,21 +1,10 @@
 import Script from "next/script";
-import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import ChatWidget from "@/components/sections/ChatWidget";
 
-const heading = Space_Grotesk({
-  subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-heading",
-  display: "swap",
-});
+const heading = { variable: "--font-heading" };
 
-const body = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-body",
-  display: "swap",
-});
+const body = { variable: "--font-body" };
 
 export const metadata = {
   metadataBase: new URL("https://starelevenai.com"),
@@ -58,7 +47,7 @@ const organizationSchema = {
     "https://facebook.com/starelevenai",
     "https://instagram.com/starelevenai",
     "https://linkedin.com/company/starelevenai",
-    "https://tiktok.com/starelevenai",
+    "https://www.tiktok.com/@starelevenai?_r=1&_t=ZS-98sCgT8wS0L",
   ],
   contactPoint: {
     "@type": "ContactPoint",
@@ -77,7 +66,7 @@ const GTM_ID = "GTM-5P6DJM86";
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         <script
           type="application/ld+json"
