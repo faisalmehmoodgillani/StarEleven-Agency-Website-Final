@@ -18,17 +18,9 @@ import { GOOGLE_SCRIPT_URL } from "@/lib/integrations";
 
 const EASE = [0.16, 1, 0.3, 1];
 
-/**
- * Site-wide floating chatbot widget — lives in the root layout so it
- * appears on every page. It's a lead-capture form styled as a chat
- * (fitting, since AI chatbots are one of StarEleven's own services),
- * not a full conversational AI — collects Name / Email / WhatsApp and
- * saves to the same Google Sheet as the other forms (see
- * google-apps-script/form-handler.gs, formType: "chatbot").
- */
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
-  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [status, setStatus] = useState("idle");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -43,7 +35,6 @@ export default function ChatWidget() {
     };
 
     try {
-      // See ContactForm.js for why mode: "no-cors" is used here.
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
@@ -58,7 +49,6 @@ export default function ChatWidget() {
 
   return (
     <>
-      {/* Launcher button */}
       <motion.button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -76,7 +66,6 @@ export default function ChatWidget() {
         </span>
       </motion.button>
 
-      {/* Chat panel */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -89,7 +78,6 @@ export default function ChatWidget() {
           >
             <span className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-lime to-electric-yellow" />
 
-            {/* header */}
             <div className="flex items-center gap-sm px-md py-sm border-b border-border-subtle bg-bg-secondary/70">
               <span className="w-8 h-8 rounded-full bg-lime/15 flex items-center justify-center shrink-0">
                 <MessageCircle className="w-4 h-4 text-lime" />
@@ -150,7 +138,6 @@ export default function ChatWidget() {
                   </motion.div>
                 ) : (
                   <motion.div key="form" initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                    {/* bot message bubble */}
                     <div className="bg-white/5 rounded-lg rounded-tl-none px-sm py-xs text-sm text-text-secondary mb-md max-w-[90%]">
                       Hi! Share a few details and we&apos;ll reach out on
                       WhatsApp to help with your automation.

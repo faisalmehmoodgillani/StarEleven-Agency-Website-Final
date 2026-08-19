@@ -1,13 +1,3 @@
-/**
- * Floating-label input/textarea. Uses the CSS-only "peer" + placeholder
- * trick (placeholder=" " single space + peer-placeholder-shown) so the
- * label animation itself needs zero JS — only visible/hidden state
- * (focus, has-value) drives it, which is exactly what CSS pseudo-classes
- * already track natively.
- *
- * Optional `icon` renders a lucide icon inside the field on the left; it
- * shifts to lime on focus along with the label.
- */
 export default function FloatingField({
   id,
   label,

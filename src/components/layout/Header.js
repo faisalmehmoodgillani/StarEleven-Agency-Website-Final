@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { label: "Services", href: "/services" },
   { label: "Product", href: "/product" },
   { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -25,7 +26,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Lock body scroll while the mobile drawer is open.
   useEffect(() => {
     document.body.style.overflow = drawerOpen ? "hidden" : "";
     return () => {
@@ -41,23 +41,20 @@ export default function Header() {
       >
         <div className="max-w-container mx-auto px-sm md:px-md">
           <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo: icon + company name */}
             <Link href="/" className="flex items-center gap-xs shrink-0" aria-label="StarEleven home">
               <Image
                 src="/images/icon.png"
-                alt=""
-                width={44}
-                height={44}
-                className="h-9 w-9 md:h-11 md:w-11 object-contain"
+                alt="StarEleven"
+                width={40}
+                height={40}
+                className="h-9 w-9 md:h-10 md:w-10 object-contain"
                 priority
               />
-              <span className="font-heading font-bold text-lg md:text-xl leading-none">
-                <span className="text-text-primary">Star</span>
-                <span className="text-lime">Eleven</span>
+              <span className="font-heading font-bold text-lg md:text-xl tracking-tight text-text-primary leading-none">
+                Star<span className="text-lime">Eleven</span>
               </span>
             </Link>
 
-            {/* Desktop nav */}
             <nav className="hidden lg:flex items-center gap-lg">
               <ul className="flex items-center gap-md">
                 {NAV_LINKS.map((link) => (
@@ -76,7 +73,6 @@ export default function Header() {
               </Button>
             </nav>
 
-            {/* Mobile hamburger */}
             <button
               type="button"
               aria-label="Open menu"
@@ -92,7 +88,6 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile drawer overlay */}
       <div
         className={`fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm transition-opacity duration-300 lg:hidden
           ${drawerOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"}`}
@@ -100,7 +95,6 @@ export default function Header() {
         aria-hidden={!drawerOpen}
       />
 
-      {/* Mobile drawer panel */}
       <div
         className={`fixed top-0 right-0 z-[70] h-full w-[78%] max-w-sm bg-bg-surface border-l border-border-subtle
           transition-transform duration-300 ease-brand lg:hidden

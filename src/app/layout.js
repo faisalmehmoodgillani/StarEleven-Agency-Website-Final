@@ -6,16 +6,18 @@ const heading = { variable: "--font-heading" };
 
 const body = { variable: "--font-body" };
 
+const SITE_URL = "https://starelevenai.com";
+
 export const metadata = {
-  metadataBase: new URL("https://starelevenai.com"),
+  metadataBase: new URL(SITE_URL),
   title: "StarEleven — AI Automation Agency",
   description:
     "StarEleven helps businesses transform, automate, and scale with AI agents, workflow automation, AI chatbots, and RAG knowledge bases.",
   openGraph: {
     title: "StarEleven — AI Automation Agency",
     description:
-      "We help businesses transform, automate, and scale with intelligent AI solutions and smart workflow automation.",
-    url: "https://starelevenai.com",
+      "AI agents, workflow automation, AI chatbots, and RAG knowledge bases — custom-built for your business.",
+    url: SITE_URL,
     siteName: "StarEleven",
     images: [{ url: "/images/cover-photo.png", width: 960, height: 384 }],
     locale: "en_US",
@@ -25,36 +27,30 @@ export const metadata = {
     card: "summary_large_image",
     title: "StarEleven — AI Automation Agency",
     description:
-      "We help businesses transform, automate, and scale with intelligent AI solutions and smart workflow automation.",
+      "AI agents, workflow automation, AI chatbots, and RAG knowledge bases — custom-built for your business.",
     images: ["/images/cover-photo.png"],
   },
 };
 
-// Organization structured data — helps Google understand who StarEleven
-// is (name, contact info, social profiles) for richer search results.
-// No physical address is included since none is public; don't invent one.
-const organizationSchema = {
+const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "StarEleven",
-  alternateName: "StarEleven AI Automation",
-  url: "https://starelevenai.com",
-  logo: "https://starelevenai.com/images/icon.png",
+  url: SITE_URL,
+  logo: `${SITE_URL}/images/icon.png`,
   description:
-    "StarEleven is an AI automation agency building custom AI agents, workflow automation, AI chatbots, and RAG-based AI knowledge bases for growing businesses.",
+    "AI automation agency building AI agents, workflow automation, AI chatbots, and RAG knowledge bases for growing businesses.",
   email: "hello@starelevenai.com",
   sameAs: [
     "https://facebook.com/starelevenai",
     "https://instagram.com/starelevenai",
     "https://linkedin.com/company/starelevenai",
-    "https://www.tiktok.com/@starelevenai?_r=1&_t=ZS-98sCgT8wS0L",
+    "https://www.tiktok.com/@starelevenai",
   ],
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+92-343-4379809",
     contactType: "customer service",
     email: "hello@starelevenai.com",
-    areaServed: "PK",
     availableLanguage: ["English", "Urdu"],
   },
 };
@@ -70,21 +66,19 @@ export default function RootLayout({ children }) {
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
       <body
         suppressHydrationWarning
         className={`${heading.variable} ${body.variable} font-body bg-bg-primary text-text-primary antialiased`}
       >
-        {/* GTM noscript fallback — must be the first thing in <body> */}
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}
-            title="gtm"
           />
         </noscript>
 

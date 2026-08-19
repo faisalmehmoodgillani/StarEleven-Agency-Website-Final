@@ -1,20 +1,20 @@
 /**
- * Central place for third-party integration URLs. Update these here
- * once instead of hunting through multiple components.
+ * StarEleven — third-party integration endpoints.
+ * Centralized here so every form/button references the same source of
+ * truth instead of hardcoding URLs across components.
  */
 
-// Google Apps Script Web App — handles Contact form + Product waitlist
-// submissions: writes each one to Google Sheets and emails a
-// notification (see google-apps-script/form-handler.gs).
+// Google Apps Script Web App — receives all website form submissions
+// (contact, waitlist, chatbot, newsletter) and writes them to the
+// Google Sheet + sends email notifications. See
+// google-apps-script/form-handler.gs for the script itself.
 //
-// Note: Apps Script Web Apps don't return CORS headers, so requests are
-// sent with mode: "no-cors". This means we can't read the actual
-// response/status back in the browser — the UI shows success as soon as
-// the request is sent, not once it's confirmed processed. This is a
-// known limitation of using Apps Script this way, not a bug.
+// NOTE: Apps Script Web Apps don't return CORS headers, so all fetch()
+// calls to this URL use mode: "no-cors" — we can't read the response,
+// but the request still reaches the script and runs.
 export const GOOGLE_SCRIPT_URL =
   "https://script.google.com/macros/s/AKfycbz2feFGGkZwuvsl88VFRPjbtyhOWFaTWaPTypfvC-7yX69PpHKiLUILT2G5iB5Y9QRoiA/exec";
 
-// Google Calendar booking link — used by every "Book a Free Call" button
-// site-wide (Header, Hero, Final CTA, Contact page).
+// Google Calendar Appointment Schedule — "Book a Free Call" buttons
+// link here directly (opens in a new tab).
 export const BOOKING_URL = "https://calendar.app.google/c5e85fsVZz2Erq1e7";

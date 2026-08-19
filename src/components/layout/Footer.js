@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
 import { GOOGLE_SCRIPT_URL } from "@/lib/integrations";
+import { useState } from "react";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Case Studies", href: "/case-studies" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -52,7 +52,7 @@ const SOCIALS = [
   },
   {
     label: "TikTok",
-    href: "https://www.tiktok.com/@starelevenai?_r=1&_t=ZS-98sCgT8wS0L",
+    href: "https://www.tiktok.com/@starelevenai",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
         <path d="M16.5 3c.3 1.9 1.6 3.4 3.5 3.7v2.6a6.6 6.6 0 01-3.5-1v6.4a4.9 4.9 0 11-4.9-4.9c.2 0 .4 0 .6.02v2.7a2.2 2.2 0 102 2.18V3h2.3z" />
@@ -71,57 +71,46 @@ const SOCIALS = [
 ];
 
 export default function Footer() {
-  const [newsletterStatus, setNewsletterStatus] = useState("idle"); // idle | submitting | success | error
+  const [status, setStatus] = useState("idle");
 
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
-    setNewsletterStatus("submitting");
-
+    setStatus("submitting");
     const formData = new FormData(e.target);
-    const payload = {
-      formType: "newsletter",
-      email: formData.get("email"),
-    };
-
+    const payload = { formType: "newsletter", email: formData.get("email") };
     try {
-      // See ContactForm.js for why mode: "no-cors" is used here.
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
         body: JSON.stringify(payload),
       });
-      setNewsletterStatus("success");
+      setStatus("success");
+      e.target.reset();
     } catch (err) {
-      console.error("Newsletter signup failed:", err);
-      setNewsletterStatus("error");
+      console.error("Newsletter submission failed:", err);
+      setStatus("error");
     }
   };
+
   return (
     <footer className="bg-bg-secondary pt-3xl pb-lg">
       <div className="max-w-container mx-auto px-sm md:px-md">
-        {/* 4-column grid */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-lg md:gap-2xl mb-2xl">
-          {/* Logo + tagline */}
           <div className="md:col-span-1">
-            <Link href="/" className="inline-flex items-center gap-xs mb-sm">
+            <Link href="/" className="inline-flex items-center mb-sm">
               <Image
                 src="/images/icon.png"
-                alt=""
-                width={44}
-                height={44}
-                className="h-10 w-10 object-contain"
+                alt="StarEleven — AI Automation Agency"
+                width={56}
+                height={56}
+                className="h-14 w-14 rounded-md object-cover"
               />
-              <span className="font-heading font-bold text-lg leading-none">
-                <span className="text-text-primary">Star</span>
-                <span className="text-lime">Eleven</span>
-              </span>
             </Link>
             <p className="text-text-secondary text-sm max-w-[260px] leading-relaxed mb-sm">
               Automate today. Elevate tomorrow. We help businesses transform,
               automate, and scale with intelligent AI solutions.
             </p>
 
-            {/* Socials — sit right under the description, no gap */}
             <div className="flex gap-xs">
               {SOCIALS.map((s) => (
                 <a
@@ -138,7 +127,6 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
             <h5 className="font-heading font-bold uppercase text-sm text-text-primary mb-sm tracking-wide">
               Quick Links
@@ -146,10 +134,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-xs">
               {QUICK_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-text-secondary text-sm hover:text-lime transition-colors"
-                  >
+                  <Link href={l.href} className="text-text-secondary text-sm hover:text-lime transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -157,7 +142,6 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services */}
           <div>
             <h5 className="font-heading font-bold uppercase text-sm text-text-primary mb-sm tracking-wide">
               Services
@@ -165,10 +149,7 @@ export default function Footer() {
             <ul className="flex flex-col gap-xs">
               {SERVICES.map((s) => (
                 <li key={s.href}>
-                  <Link
-                    href={s.href}
-                    className="text-text-secondary text-sm hover:text-lime transition-colors"
-                  >
+                  <Link href={s.href} className="text-text-secondary text-sm hover:text-lime transition-colors">
                     {s.label}
                   </Link>
                 </li>
@@ -176,26 +157,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact + Newsletter */}
           <div>
             <h5 className="font-heading font-bold uppercase text-sm text-text-primary mb-sm tracking-wide">
               Get in Touch
             </h5>
             <ul className="flex flex-col gap-xs mb-md text-sm text-text-secondary">
               <li>hello@starelevenai.com</li>
-              <li>+92 343 4379809</li>
+              <li>www.starelevenai.com</li>
             </ul>
 
-            <form
-              className="flex flex-col gap-xs"
-              onSubmit={handleNewsletterSubmit}
-            >
-              <label htmlFor="newsletter-email" className="text-xs text-text-secondary">
-                Get automation tips in your inbox
-              </label>
-              {newsletterStatus === "success" ? (
-                <p className="text-lime text-sm">You&apos;re subscribed! 🎉</p>
-              ) : (
+            {status === "success" ? (
+              <p className="text-lime text-sm">Thanks — you're subscribed!</p>
+            ) : (
+              <form className="flex flex-col gap-xs" onSubmit={handleNewsletterSubmit}>
+                <label htmlFor="newsletter-email" className="text-xs text-text-secondary">
+                  Get automation tips in your inbox
+                </label>
                 <div className="flex gap-xs">
                   <input
                     id="newsletter-email"
@@ -203,22 +180,20 @@ export default function Footer() {
                     type="email"
                     required
                     placeholder="you@company.com"
-                    disabled={newsletterStatus === "submitting"}
-                    className="flex-1 min-w-0 bg-white/5 border border-border-subtle rounded-md px-sm py-xs text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-lime disabled:opacity-60"
+                    className="flex-1 min-w-0 bg-white/5 border border-border-subtle rounded-md px-sm py-xs text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-lime"
                   />
-                  <Button type="submit" variant="primary" size="sm" disabled={newsletterStatus === "submitting"}>
-                    {newsletterStatus === "submitting" ? "..." : "Join"}
+                  <Button type="submit" variant="primary" size="sm" disabled={status === "submitting"}>
+                    {status === "submitting" ? "..." : "Join"}
                   </Button>
                 </div>
-              )}
-              {newsletterStatus === "error" && (
-                <p className="text-red-400 text-xs">Something went wrong — please try again.</p>
-              )}
-            </form>
+                {status === "error" && (
+                  <p className="text-red-400 text-xs">Something went wrong — please try again.</p>
+                )}
+              </form>
+            )}
           </div>
         </div>
 
-        {/* Bottom bar */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-sm pt-md border-t border-border-subtle/70">
           <p className="text-text-muted text-sm">
             &copy; {new Date().getFullYear()} StarEleven AI Automation. All rights reserved.

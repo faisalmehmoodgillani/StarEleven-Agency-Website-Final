@@ -1,5 +1,6 @@
-// Update SITE_URL once the real production domain is confirmed — this is
-// used as the base for every URL in the generated sitemap.xml.
+import { blogPosts } from "@/data/blogPosts";
+
+// Update SITE_URL once the real production domain is confirmed.
 const SITE_URL = "https://starelevenai.com";
 
 // Required so Next.js generates this as a static file at build time,
@@ -7,20 +8,27 @@ const SITE_URL = "https://starelevenai.com";
 export const dynamic = "force-static";
 
 export default function sitemap() {
-  const routes = [
-    { path: "", priority: 1.0, changeFrequency: "weekly" },
-    { path: "/services", priority: 0.9, changeFrequency: "monthly" },
-    { path: "/product", priority: 0.7, changeFrequency: "weekly" },
-    { path: "/about", priority: 0.7, changeFrequency: "monthly" },
-    { path: "/contact", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/privacy", priority: 0.3, changeFrequency: "yearly" },
-    { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
-  ];
-
-  return routes.map((route) => ({
-    url: `${SITE_URL}${route.path}`,
+  const staticRoutes = [
+    { url: `${SITE_URL}/`, priority: 1.0 },
+    { url: `${SITE_URL}/services`, priority: 0.9 },
+    { url: `${SITE_URL}/about`, priority: 0.7 },
+    { url: `${SITE_URL}/product`, priority: 0.6 },
+    { url: `${SITE_URL}/blog`, priority: 0.7 },
+    { url: `${SITE_URL}/contact`, priority: 0.8 },
+    { url: `${SITE_URL}/privacy`, priority: 0.3 },
+    { url: `${SITE_URL}/terms`, priority: 0.3 },
+  ].map((route) => ({
+    ...route,
     lastModified: new Date(),
-    changeFrequency: route.changeFrequency,
-    priority: route.priority,
+    changeFrequency: route.priority >= 0.8 ? "weekly" : "monthly",
   }));
+
+  const blogRoutes = blogPosts.map((post) => ({
+    url: `${SITE_URL}/blog/${post.slug}`,
+    lastModified: new Date(post.publishedDate),
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticRoutes, ...blogRoutes];
 }
