@@ -52,7 +52,7 @@ const SOCIALS = [
   },
   {
     label: "TikTok",
-    href: "https://www.tiktok.com/@starelevenai",
+    href: "https://www.tiktok.com/@starelevenai?_r=1&_t=ZS-98sCgT8wS0L",
     icon: (
       <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
         <path d="M16.5 3c.3 1.9 1.6 3.4 3.5 3.7v2.6a6.6 6.6 0 01-3.5-1v6.4a4.9 4.9 0 11-4.9-4.9c.2 0 .4 0 .6.02v2.7a2.2 2.2 0 102 2.18V3h2.3z" />
@@ -163,7 +163,7 @@ export default function Footer() {
             </h5>
             <ul className="flex flex-col gap-xs mb-md text-sm text-text-secondary">
               <li>hello@starelevenai.com</li>
-              <li>www.starelevenai.com</li>
+              <li>+92-343-4379809</li>
             </ul>
 
             {status === "success" ? (
