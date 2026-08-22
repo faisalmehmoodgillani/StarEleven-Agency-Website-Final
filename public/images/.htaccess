@@ -1,0 +1,38 @@
+# ===== StarEleven — Next.js Static Export on Hostinger =====
+
+# Correct MIME types — some Apache/LiteSpeed configs don't set these by
+# default, which can cause the browser to silently reject the CSS/JS.
+AddType text/css .css
+AddType application/javascript .js
+AddType application/json .json
+
+# NEVER cache HTML pages. This is the actual fix for the "unstyled on
+# first load, fine after refresh" issue — it stops the browser (and
+# Hostinger's own server cache) from serving an old index.html that
+# still points at CSS/JS filenames from a previous build that no
+# longer exist.
+<FilesMatch "\.html$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "no-cache, no-store, must-revalidate"
+  </IfModule>
+</FilesMatch>
+
+# Hashed static assets (_next/static/*) are safe to cache forever — the
+# filename itself changes every build, so a cached old version can
+# never conflict with a new deploy.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(js|css|woff2?|png|jpg|jpeg|svg|ico)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# Clean URLs: a request for /about should serve about.html (this is
+# what `next build` with output:"export" generates).
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)$ $1.html [L]
+
+# Custom 404 page
+ErrorDocument 404 /404.html
