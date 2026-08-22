@@ -1,10 +1,21 @@
 import Script from "next/script";
+import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import ChatWidget from "@/components/sections/ChatWidget";
 
-const heading = { variable: "--font-heading" };
+const heading = Space_Grotesk({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-heading",
+  display: "swap",
+});
 
-const body = { variable: "--font-body" };
+const body = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
+  display: "swap",
+});
 
 const SITE_URL = "https://starelevenai.com";
 
@@ -13,6 +24,9 @@ export const metadata = {
   title: "StarEleven — AI Automation Agency",
   description:
     "StarEleven helps businesses transform, automate, and scale with AI agents, workflow automation, AI chatbots, and RAG knowledge bases.",
+  verification: {
+    google: "Pwdp_gZJlxS8sGE03Vj8Wn0QrkXI-hexCdrpcAmAYbs",
+  },
   openGraph: {
     title: "StarEleven — AI Automation Agency",
     description:
