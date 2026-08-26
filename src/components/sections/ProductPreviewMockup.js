@@ -2,10 +2,10 @@
 
 /**
  * Abstract "product preview" mockup standing in for a real screenshot
- * until StarEleven Hub actually exists. Same window-chrome + gradient
- * card language as the rest of the site, with a few small ambient
- * animations (pulsing status dots, a subtle growing bar) so it doesn't
- * read as a static placeholder image.
+ * until StarEleven Hub actually exists. Explicitly labeled as sample/
+ * illustrative data (audit fix) so visitors never mistake this for real
+ * live statistics — this is a mockup of what the dashboard will look
+ * like, not a working product yet.
  */
 export default function ProductPreviewMockup() {
   const automations = [
@@ -21,12 +21,17 @@ export default function ProductPreviewMockup() {
       <span className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-lime to-electric-yellow z-10" />
 
       {/* window chrome */}
-      <div className="flex items-center gap-xs px-md py-sm border-b border-border-subtle bg-bg-secondary/70">
-        <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
-        <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
-        <span className="w-2.5 h-2.5 rounded-full bg-lime/70" />
-        <span className="ml-xs text-text-muted text-xs font-body">
-          StarEleven Hub — Dashboard
+      <div className="flex items-center justify-between gap-xs px-md py-sm border-b border-border-subtle bg-bg-secondary/70">
+        <div className="flex items-center gap-xs">
+          <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
+          <span className="w-2.5 h-2.5 rounded-full bg-white/10" />
+          <span className="w-2.5 h-2.5 rounded-full bg-lime/70" />
+          <span className="ml-xs text-text-muted text-xs font-body">
+            StarEleven Hub — Dashboard
+          </span>
+        </div>
+        <span className="text-[10px] uppercase tracking-wide text-text-muted border border-border-subtle rounded-full px-2 py-0.5">
+          Sample preview
         </span>
       </div>
 
@@ -81,6 +86,10 @@ export default function ProductPreviewMockup() {
             </div>
           ))}
         </div>
+
+        <p className="text-text-muted text-[11px] text-center pt-xs">
+          Illustrative preview — not live data. StarEleven Hub is in development.
+        </p>
       </div>
     </div>
   );

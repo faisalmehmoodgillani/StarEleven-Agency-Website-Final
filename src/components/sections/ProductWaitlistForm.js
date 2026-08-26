@@ -11,19 +11,31 @@ const EASE = [0.16, 1, 0.3, 1];
 
 export default function ProductWaitlistForm() {
   const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [consented, setConsented] = useState(false);
 
+  // TODO: connect this to a real waitlist backend (e.g. a mailing list
+  // provider or a Next.js API route) before going live — currently only
+  // simulates success after a short delay.
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (!consented) return;
     setStatus("submitting");
 
     const formData = new FormData(e.target);
+    // Honeypot — a hidden field real users never fill in, but simple
+    // spam bots often do. If it has a value, silently drop the
+    // submission instead of processing it.
+    if (formData.get("company_website")) {
+      setStatus("success");
+      return;
+    }
+
     const payload = {
       formType: "waitlist",
       email: formData.get("email"),
     };
 
     try {
-      // See ContactForm.js for why mode: "no-cors" is used here.
       await fetch(GOOGLE_SCRIPT_URL, {
         method: "POST",
         mode: "no-cors",
@@ -91,43 +103,67 @@ export default function ProductWaitlistForm() {
             initial={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onSubmit={handleSubmit}
-            className="flex flex-col sm:flex-row gap-sm items-stretch"
+            className="flex flex-col gap-sm"
           >
-            <div className="flex-1">
-              <FloatingField
-                id="waitlist-email"
-                name="email"
-                type="email"
-                label="Your email address"
-                icon={Mail}
-                required
-              />
+            {/* Honeypot field — hidden from real users via CSS, left
+                empty by them. Bots that auto-fill every field trip it. */}
+            <input
+              type="text"
+              name="company_website"
+              tabIndex={-1}
+              autoComplete="off"
+              className="absolute -left-[9999px] w-px h-px opacity-0"
+              aria-hidden="true"
+            />
+
+            <div className="flex flex-col sm:flex-row gap-sm items-stretch">
+              <div className="flex-1">
+                <FloatingField
+                  id="waitlist-email"
+                  name="email"
+                  type="email"
+                  label="Your email address"
+                  icon={Mail}
+                  required
+                />
+              </div>
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                disabled={status === "submitting" || !consented}
+                icon={
+                  status === "submitting" ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <ArrowRight className="w-4 h-4" />
+                  )
+                }
+                className="shrink-0"
+              >
+                {status === "submitting" ? "Joining..." : "Join the Waitlist"}
+              </Button>
             </div>
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              disabled={status === "submitting"}
-              icon={
-                status === "submitting" ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <ArrowRight className="w-4 h-4" />
-                )
-              }
-              className="shrink-0"
-            >
-              {status === "submitting" ? "Joining..." : "Join the Waitlist"}
-            </Button>
+
+            <label className="flex items-start gap-xs text-text-muted text-xs cursor-pointer">
+              <input
+                type="checkbox"
+                checked={consented}
+                onChange={(e) => setConsented(e.target.checked)}
+                required
+                className="mt-0.5 accent-lime"
+              />
+              <span>
+                I agree to be contacted by email about StarEleven Hub. See our{" "}
+                <a href="/privacy" className="text-lime underline hover:text-lime-hover">
+                  Privacy Policy
+                </a>
+                . No spam, just one email when it&apos;s ready.
+              </span>
+            </label>
           </motion.form>
         )}
       </AnimatePresence>
-
-      {status === "idle" && (
-        <p className="text-text-muted text-xs mt-sm">
-          No spam, just one email when it&apos;s ready.
-        </p>
-      )}
     </div>
   );
 }
