@@ -2,6 +2,7 @@ import Script from "next/script";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
 import ChatWidget from "@/components/sections/ChatWidget";
+import { getMasterJsonLd } from "@/lib/seo-schemas";
 
 const heading = Space_Grotesk({
   subsets: ["latin"],
@@ -17,64 +18,83 @@ const body = Inter({
   display: "swap",
 });
 
-const SITE_URL = "https://starelevenai.com";
+const SITE_URL = "https://www.starelevenai.com";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "StarEleven — AI Automation Agency",
+  title: {
+    default: "StarEleven AI — AI Automation Agency & AI Agent Platform",
+    template: "%s | StarEleven AI",
+  },
   description:
-    "StarEleven helps businesses transform, automate, and scale with AI agents, workflow automation, AI chatbots, and RAG knowledge bases.",
+    "StarEleven helps businesses in the USA & Pakistan automate operations and scale with custom AI agents, WhatsApp chatbots, RAG knowledge bases, and our AI SaaS OS.",
+  keywords: [
+    "AI Automation Agency",
+    "Custom AI Agents",
+    "AI Agent SaaS Platform",
+    "Workflow Automation n8n",
+    "WhatsApp AI Chatbot",
+    "RAG Knowledge Base",
+    "AI Automation Agency USA",
+    "AI Automation Agency Pakistan",
+    "StarEleven AI",
+  ],
+  alternates: {
+    canonical: `${SITE_URL}/`,
+    languages: {
+      "en-US": `${SITE_URL}/`,
+      "en-PK": `${SITE_URL}/`,
+      "x-default": `${SITE_URL}/`,
+    },
+  },
   verification: {
     google: "Pwdp_gZJlxS8sGE03Vj8Wn0QrkXI-hexCdrpcAmAYbs",
   },
   openGraph: {
-    title: "StarEleven — AI Automation Agency",
+    title: "StarEleven AI — AI Automation Agency & AI Agent Platform",
     description:
-      "AI agents, workflow automation, AI chatbots, and RAG knowledge bases — custom-built for your business.",
-    url: SITE_URL,
+      "AI agents, workflow automation, AI chatbots, RAG knowledge bases, and multi-tenant AI Workforce SaaS — built for businesses in the USA & Pakistan.",
+    url: `${SITE_URL}/`,
     siteName: "StarEleven",
-    images: [{ url: "/images/cover-photo.png", width: 960, height: 384 }],
+    images: [
+      {
+        url: "/images/cover-photo.png",
+        width: 960,
+        height: 384,
+        alt: "StarEleven AI — AI Automation Agency & AI Workforce Platform",
+      },
+    ],
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "StarEleven — AI Automation Agency",
+    title: "StarEleven AI — AI Automation Agency & AI Agent Platform",
     description:
-      "AI agents, workflow automation, AI chatbots, and RAG knowledge bases — custom-built for your business.",
+      "AI agents, workflow automation, AI chatbots, RAG knowledge bases, and multi-tenant AI Workforce SaaS — built for businesses in the USA & Pakistan.",
     images: ["/images/cover-photo.png"],
   },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "StarEleven",
-  url: SITE_URL,
-  logo: `${SITE_URL}/images/icon.png`,
-  description:
-    "AI automation agency building AI agents, workflow automation, AI chatbots, and RAG knowledge bases for growing businesses.",
-  email: "hello@starelevenai.com",
-  sameAs: [
-    "https://facebook.com/starelevenai",
-    "https://instagram.com/starelevenai",
-    "https://linkedin.com/company/starelevenai",
-    "https://www.tiktok.com/@starelevenai",
-  ],
-  contactPoint: {
-    "@type": "ContactPoint",
-    contactType: "customer service",
-    email: "hello@starelevenai.com",
-    availableLanguage: ["English", "Urdu"],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
   },
 };
 
 // GTM container is live (starelevenai.com) — GA4, Meta Pixel, and
 // Microsoft Clarity tags are already configured inside the container
-// itself, all firing on "All Pages". Nothing else needed here.
+// itself, all firing on "All Pages".
 const GTM_ID = "GTM-5P6DJM86";
 
 export default function RootLayout({ children }) {
+  const jsonLd = getMasterJsonLd(SITE_URL);
+
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <head>
