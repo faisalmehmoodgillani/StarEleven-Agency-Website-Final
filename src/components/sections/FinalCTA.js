@@ -9,16 +9,14 @@ const EASE = [0.16, 1, 0.3, 1];
 
 export default function FinalCTA() {
   return (
-    <section className="relative py-3xl bg-bg-primary overflow-hidden">
-      {/* dot-grid pattern, same as Hero, kept consistent */}
+    <section className="relative py-3xl bg-[#09090B] overflow-hidden">
       <div className="absolute inset-0 bg-dot-grid opacity-30" />
 
-      {/* pulsing radial glow, centered behind the content */}
       <div
         className="animate-cta-glow pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at center, rgba(132,204,22,0.15) 0%, transparent 60%)",
+            "radial-gradient(circle at center, rgba(132,204,22,0.16) 0%, transparent 60%)",
         }}
       />
 
@@ -29,10 +27,9 @@ export default function FinalCTA() {
         transition={{ duration: 0.6, ease: EASE }}
         className="relative z-10 max-w-container mx-auto px-sm md:px-md text-center"
       >
-        {/* Rating badge — the one allowed center-aligned moment on the page */}
         <div
           className="animate-badge-pulse inline-flex items-center gap-sm px-md py-xs mb-md
-            border border-lime rounded-full bg-bg-surface/50 backdrop-blur-sm"
+            border border-[#84CC16]/60 rounded-full bg-[#121215]/80 backdrop-blur-sm"
         >
           <div className="flex items-center gap-0.5">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -42,23 +39,29 @@ export default function FinalCTA() {
               />
             ))}
           </div>
-          <span className="text-sm text-text-primary font-medium">
-            Rated by early clients
+          <span className="text-sm text-white font-medium">
+            Trusted by growing teams automating daily ops
           </span>
         </div>
 
-        <h2 className="font-heading font-extrabold uppercase text-4xl md:text-5xl text-text-primary max-w-3xl mx-auto mb-md leading-[1.1]">
+        <h2 className="font-heading font-extrabold uppercase text-3xl sm:text-4xl md:text-5xl text-white max-w-3xl mx-auto mb-md leading-[1.1]">
           Ready To Put Your Business On{" "}
-          <span className="text-lime">Autopilot</span>?
+          <span className="text-[#84CC16]">Autopilot</span>?
         </h2>
 
-        <p className="text-text-secondary text-lg max-w-xl mx-auto mb-lg">
-          Stop trading hours for busywork — let AI agents and automation
-          handle it while your business keeps growing.
+        <p className="text-zinc-300 text-base sm:text-lg max-w-xl mx-auto mb-lg leading-relaxed">
+          Automate lead capture, follow-ups, and internal workflows with custom
+          AI agents built around how your business operates.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-md mb-md">
-          <Button href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="primary" size="lg">
+          <Button
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="primary"
+            size="lg"
+          >
             Book a Free Call
           </Button>
           <Button href="/services" variant="ghost" size="lg">
@@ -66,9 +69,8 @@ export default function FinalCTA() {
           </Button>
         </div>
 
-        <p className="text-text-muted text-sm">
-          No pressure, no commitment — just a conversation about what&apos;s
-          possible.
+        <p className="text-zinc-400 text-sm">
+          Practical discovery call focused on bottlenecks, tools, and ROI.
         </p>
       </motion.div>
     </section>
