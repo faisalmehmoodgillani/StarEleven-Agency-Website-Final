@@ -1,5 +1,5 @@
 export default function sitemap() {
-  const baseUrl = "https://www.starelevenai.com";
+  const baseUrl = "https://starelevenai.com";
   const lastModified = new Date();
 
   const routes = [

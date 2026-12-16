@@ -1,5 +1,5 @@
 export default function robots() {
-  const baseUrl = "https://www.starelevenai.com";
+  const baseUrl = "https://starelevenai.com";
 
   return {
     rules: [

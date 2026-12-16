@@ -4,12 +4,12 @@
 
 ## Core Identity & Markets
 - **Brand Name:** StarEleven (StarEleven AI)
-- **Website:** https://www.starelevenai.com
+- **Website:** https://starelevenai.com
 - **Primary Markets:** United States (International B2B) & Pakistan (Local & Regional Enterprise, HQ in Multan, Punjab)
 - **Contact:** hello@starelevenai.com | +92-343-4379809
 
 ## Flagship SaaS Product: StarEleven AI Platform
-- **Product URL:** https://www.starelevenai.com/product
+- **Product URL:** https://starelevenai.com/product
 - **Category:** Multi-Tenant B2B AI Agent OS & Workforce SaaS
 - **Key Capabilities:**
   - Multi-tenant workspace isolation (`workspace_id` + PostgreSQL RLS) for agencies and enterprises
@@ -21,15 +21,15 @@
 - **Pricing Tiers:** BYOK Free ($0/mo), Managed Starter ($49/mo), Managed Growth ($149/mo), Managed Agency ($399/mo)
 
 ## Done-For-You Agency Services
-- **All Services:** https://www.starelevenai.com/services
-- **Custom AI Agents:** https://www.starelevenai.com/services/ai-agents
-- **Workflow Automation:** https://www.starelevenai.com/services/workflow-automation
-- **24/7 AI Chatbots:** https://www.starelevenai.com/services/ai-chatbots
-- **RAG Systems & AI Knowledge Bases:** https://www.starelevenai.com/services/rag-systems-knowledge-bases
+- **All Services:** https://starelevenai.com/services
+- **Custom AI Agents:** https://starelevenai.com/services/ai-agents
+- **Workflow Automation:** https://starelevenai.com/services/workflow-automation
+- **24/7 AI Chatbots:** https://starelevenai.com/services/ai-chatbots
+- **RAG Systems & AI Knowledge Bases:** https://starelevenai.com/services/rag-systems-knowledge-bases
 
 ## Company & Legal
-- **About Us:** https://www.starelevenai.com/about
-- **Blog & Guides:** https://www.starelevenai.com/blog
-- **Book a Free Strategy Call:** https://www.starelevenai.com/contact
-- **Privacy Policy:** https://www.starelevenai.com/privacy
-- **Terms of Service:** https://www.starelevenai.com/terms
+- **About Us:** https://starelevenai.com/about
+- **Blog & Guides:** https://starelevenai.com/blog
+- **Book a Free Strategy Call:** https://starelevenai.com/contact
+- **Privacy Policy:** https://starelevenai.com/privacy
+- **Terms of Service:** https://.starelevenai.com/terms

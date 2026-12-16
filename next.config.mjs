@@ -1,3 +1,4 @@
+// next.config.mjs — Redirect www -> non-www to match Google's live canonical
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
@@ -8,8 +9,8 @@ const nextConfig = {
     return [
       {
         source: "/:path*",
-        has: [{ type: "host", value: "starelevenai.com" }],
-        destination: "https://www.starelevenai.com/:path*",
+        has: [{ type: "host", value: "www.starelevenai.com" }],
+        destination: "https://starelevenai.com/:path*",
         permanent: true,
       },
     ];

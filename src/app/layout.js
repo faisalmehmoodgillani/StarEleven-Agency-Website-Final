@@ -18,7 +18,7 @@ const body = Inter({
   display: "swap",
 });
 
-const SITE_URL = "https://www.starelevenai.com";
+const SITE_URL = "https://starelevenai.com";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
