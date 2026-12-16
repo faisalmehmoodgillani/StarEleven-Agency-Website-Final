@@ -34,7 +34,7 @@ export default function Home() {
     <>
       <Header />
 
-      <main className="pt-16 md:pt-20">
+      <main className="bg-[#09090B] text-white pt-16 md:pt-20">
         <Hero />
         <TrustBar />
         <ServicesOverview />
