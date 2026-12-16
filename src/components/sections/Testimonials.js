@@ -142,7 +142,7 @@ export default function Testimonials() {
           </h2>
           <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
             Real feedback from teams deploying custom AI agents, 24/7 WhatsApp
-            assistants, and automated CRM workflows with StarEleven[cite: 9, 11].
+            assistants, and automated CRM workflows with StarEleven.
           </p>
         </div>
       </div>

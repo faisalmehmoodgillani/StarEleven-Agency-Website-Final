@@ -116,7 +116,7 @@ export default function WhyChooseUs() {
               StarEleven engineers custom AI agents, isolated multi-tenant
               workspaces, and reliable API integrations around how your
               operations actually run—rather than forcing rigid, one-size-fits-all
-              templates[cite: 10, 11].
+              templates.
             </p>
           </div>
 
@@ -128,7 +128,7 @@ export default function WhyChooseUs() {
                   custom-architected around your stack, data boundaries, and
                   approval rules
                 </span>{" "}
-                — so your team gets measurable output from week one[cite: 10].
+                — so your team gets measurable output from week one.
               </p>
             </div>
           </div>
