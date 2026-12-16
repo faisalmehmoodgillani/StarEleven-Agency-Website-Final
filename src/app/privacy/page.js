@@ -6,6 +6,17 @@ export const metadata = {
   title: "Privacy Policy | StarEleven — AI Automation Agency",
   description:
     "Learn how StarEleven collects, uses, and protects your information across our AI agent, workflow automation, chatbot, and RAG knowledge base services.",
+  alternates: {
+    canonical: "https://starelevenai.com/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy | StarEleven — AI Automation Agency",
+    description:
+      "Privacy practices and data handling details for starelevenai.com and StarEleven AI automation services.",
+    url: "https://starelevenai.com/privacy",
+    siteName: "StarEleven",
+    type: "website",
+  },
 };
 
 export default function PrivacyPage() {
@@ -13,24 +24,24 @@ export default function PrivacyPage() {
     <>
       <Header />
 
-      <main className="pt-16 md:pt-20">
-        <section className="relative overflow-hidden py-xl bg-bg-primary">
+      <main className="bg-[#09090B] text-white pt-16 md:pt-20">
+        <section className="relative overflow-hidden py-xl bg-[#09090B] border-b border-zinc-800/80">
           <div className="absolute inset-0 bg-dot-grid opacity-30" />
           <div className="relative z-10 max-w-container mx-auto px-sm md:px-md">
-            <span className="block text-lime text-xs font-heading font-bold uppercase tracking-widest mb-xs">
+            <span className="block text-[#A3E635] text-xs font-heading font-bold uppercase tracking-widest mb-xs">
               Legal
             </span>
-            <h1 className="font-heading font-extrabold uppercase text-4xl md:text-5xl text-text-primary mb-sm">
+            <h1 className="font-heading font-extrabold uppercase text-4xl md:text-5xl text-white mb-sm">
               Privacy Policy
             </h1>
-            <p className="text-text-secondary max-w-2xl">
+            <p className="text-zinc-300 max-w-2xl leading-relaxed">
               Last updated: August 2026. This explains what information
               StarEleven collects, how we use it, and the choices you have.
             </p>
           </div>
         </section>
 
-        <section className="bg-bg-primary py-2xl">
+        <section className="bg-[#09090B] py-2xl">
           <div className="max-w-3xl mx-auto px-sm md:px-md">
             <LegalSection title="1. Who We Are">
               <p>
@@ -48,7 +59,7 @@ export default function PrivacyPage() {
               <p>We collect information in a few ways:</p>
               <ul className="list-disc pl-md space-y-1">
                 <li>
-                  <strong className="text-text-primary">
+                  <strong className="text-white">
                     Information you give us directly
                   </strong>{" "}
                   — name, email, company name, phone/WhatsApp number, and
@@ -56,13 +67,13 @@ export default function PrivacyPage() {
                   call, or message us on WhatsApp.
                 </li>
                 <li>
-                  <strong className="text-text-primary">
+                  <strong className="text-white">
                     Newsletter sign-ups
                   </strong>{" "}
                   — your email address, if you subscribe to updates.
                 </li>
                 <li>
-                  <strong className="text-text-primary">
+                  <strong className="text-white">
                     Basic website usage data
                   </strong>{" "}
                   — pages visited, general location (country/city level),
@@ -70,7 +81,7 @@ export default function PrivacyPage() {
                   installed on the site.
                 </li>
                 <li>
-                  <strong className="text-text-primary">
+                  <strong className="text-white">
                     Client project data
                   </strong>{" "}
                   — when we build an AI agent, chatbot, or automation for a
@@ -95,13 +106,13 @@ export default function PrivacyPage() {
             <LegalSection title="4. Third-Party Tools We Use">
               <p>
                 Depending on the project, we build and operate automations
-                using tools such as n8n, Make, OpenAI-based AI models,
-                WhatsApp Business API, and standard CRM/business software.
-                When your data passes through these platforms as part of an
-                automation we&apos;ve built for a business you&apos;re
-                interacting with, that platform&apos;s own privacy terms also
-                apply. We choose reputable providers and only connect the
-                systems needed for a given project.
+                using tools such as n8n, Make, AI model APIs, WhatsApp
+                Business API, and standard CRM/business software. When your data
+                passes through these platforms as part of an automation
+                we&apos;ve built for a business you&apos;re interacting with,
+                that platform&apos;s own privacy terms also apply. We choose
+                reputable providers and only connect the systems needed for a
+                given project.
               </p>
             </LegalSection>
 
@@ -169,11 +180,17 @@ export default function PrivacyPage() {
             <LegalSection title="11. Contact Us">
               <p>
                 Questions about this policy? Reach us at{" "}
-                <a href="mailto:hello@starelevenai.com" className="text-lime underline hover:text-lime-hover">
+                <a
+                  href="mailto:hello@starelevenai.com"
+                  className="text-[#A3E635] underline hover:text-[#84CC16]"
+                >
                   hello@starelevenai.com
                 </a>{" "}
                 or WhatsApp{" "}
-                <a href="https://wa.me/923434379809" className="text-lime underline hover:text-lime-hover">
+                <a
+                  href="https://wa.me/923434379809"
+                  className="text-[#A3E635] underline hover:text-[#84CC16]"
+                >
                   +92 343 4379809
                 </a>
                 .

@@ -8,6 +8,17 @@ export const metadata = {
   title: "Our Services | StarEleven — AI Automation Agency",
   description:
     "Explore StarEleven's AI automation services: AI Agents, Workflow Automation, AI Chatbots, and RAG Systems & AI Knowledge Bases — custom-built solutions for real business impact.",
+  alternates: {
+    canonical: "https://starelevenai.com/services",
+  },
+  openGraph: {
+    title: "Our Services | StarEleven — AI Automation Agency",
+    description:
+      "Custom AI agents, n8n workflow automation, WhatsApp/web chatbots, and RAG knowledge systems built for measurable business operations.",
+    url: "https://starelevenai.com/services",
+    siteName: "StarEleven",
+    type: "website",
+  },
 };
 
 export default function ServicesPage() {
@@ -15,28 +26,27 @@ export default function ServicesPage() {
     <>
       <Header />
 
-      <main className="pt-16 md:pt-20">
-        {/* Page header — same dot-grid + glow ambient background as Hero */}
-        <section className="relative overflow-hidden py-2xl bg-bg-primary">
+      <main className="bg-[#09090B] text-white pt-16 md:pt-20">
+        <section className="relative overflow-hidden py-2xl bg-[#09090B] border-b border-zinc-800/80">
           <div className="absolute inset-0 bg-dot-grid" />
-          <div className="animate-hero-glow absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(132,204,22,0.1),transparent_60%)]" />
+          <div className="animate-hero-glow absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,rgba(132,204,22,0.12),transparent_60%)]" />
 
           <div className="relative z-10 max-w-container mx-auto px-sm md:px-md">
-            <span className="block text-lime text-xs font-heading font-bold uppercase tracking-widest mb-xs">
+            <span className="block text-[#A3E635] text-xs font-heading font-bold uppercase tracking-widest mb-xs">
               Our Services
             </span>
-            <h1 className="font-heading font-extrabold uppercase text-5xl text-text-primary max-w-3xl mb-md leading-[1.1]">
+            <h1 className="font-heading font-extrabold uppercase text-4xl sm:text-5xl text-white max-w-3xl mb-md leading-[1.1]">
               Everything You Need To{" "}
-              <span className="text-lime">Automate & Scale</span>
+              <span className="text-[#84CC16]">Automate &amp; Scale</span>
             </h1>
-            <p className="text-text-secondary text-lg max-w-2xl">
-              From autonomous agents to AI-powered knowledge bases — here&apos;s
-              how each StarEleven service fits into your business, in detail.
+            <p className="text-zinc-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+              From autonomous AI agents to workflow automation, chatbots, and
+              RAG knowledge bases, StarEleven builds practical systems tailored
+              to your existing tools and team workflows.
             </p>
           </div>
         </section>
 
-        {/* One detailed, alternating section per service */}
         {services.map((service, i) => (
           <ServiceDetailSection key={service.id} service={service} index={i} />
         ))}

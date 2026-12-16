@@ -8,9 +8,6 @@ import PostContent from "@/components/blog/PostContent";
 import { blogPosts } from "@/data/blogPosts";
 import { BOOKING_URL } from "@/lib/integrations";
 
-// Required for static export (`output: "export"`) — pre-renders every
-// post slug at build time. Add a post to blogPosts.js and it's
-// automatically included here, no other change needed.
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
 }
@@ -22,6 +19,16 @@ export async function generateMetadata({ params }) {
   return {
     title: `${post.title} | StarEleven Blog`,
     description: post.seoDescription,
+    alternates: {
+      canonical: `https://starelevenai.com/blog/${post.slug}`,
+    },
+    openGraph: {
+      title: `${post.title} | StarEleven Blog`,
+      description: post.seoDescription,
+      url: `https://starelevenai.com/blog/${post.slug}`,
+      siteName: "StarEleven",
+      type: "article",
+    },
   };
 }
 
@@ -34,36 +41,42 @@ export default async function BlogPostPage({ params }) {
     <>
       <Header />
 
-      <main className="pt-16 md:pt-20">
-        <article className="bg-bg-primary py-2xl">
+      <main className="bg-[#09090B] text-white pt-16 md:pt-20">
+        <article className="bg-[#09090B] py-2xl">
           <div className="max-w-3xl mx-auto px-sm md:px-md">
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1 text-text-muted text-sm mb-lg hover:text-lime transition-colors"
+              className="inline-flex items-center gap-1 text-zinc-400 text-sm mb-lg hover:text-[#A3E635] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               Back to Blog
             </Link>
 
-            <span className="block text-lime text-xs font-heading font-bold uppercase tracking-widest mb-xs">
+            <span className="block text-[#A3E635] text-xs font-heading font-bold uppercase tracking-widest mb-xs">
               {post.category}
             </span>
-            <h1 className="font-heading font-extrabold text-3xl md:text-4xl text-text-primary mb-sm leading-[1.15]">
+            <h1 className="font-heading font-extrabold text-3xl md:text-4xl text-white mb-sm leading-[1.15]">
               {post.title}
             </h1>
-            <p className="text-text-muted text-sm mb-xl">{post.readTime}</p>
+            <p className="text-zinc-400 text-sm mb-xl">{post.readTime}</p>
 
             <PostContent blocks={post.content} />
 
-            <div className="mt-2xl pt-lg border-t border-border-subtle">
-              <p className="text-text-primary font-heading font-bold text-lg mb-sm">
+            <div className="mt-2xl pt-lg border-t border-zinc-800 rounded-2xl bg-[#121215] p-6">
+              <p className="text-white font-heading font-bold text-lg mb-sm">
                 Want this for your business?
               </p>
-              <p className="text-text-secondary text-base mb-md">
+              <p className="text-zinc-300 text-base mb-md leading-relaxed">
                 StarEleven builds custom AI chatbots, workflow automation, and
-                AI agents for growing businesses — no generic templates.
+                AI agents for growing businesses — tailored to your workflows.
               </p>
-              <Button href={BOOKING_URL} target="_blank" rel="noopener noreferrer" variant="primary" size="md">
+              <Button
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="primary"
+                size="md"
+              >
                 Book a Free Call
               </Button>
             </div>

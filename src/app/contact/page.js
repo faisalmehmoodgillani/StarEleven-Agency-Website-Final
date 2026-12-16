@@ -6,7 +6,18 @@ import ContactInfo from "@/components/sections/ContactInfo";
 export const metadata = {
   title: "Contact Us | StarEleven — AI Automation Agency",
   description:
-    "Book a free automation consultation with StarEleven. Tell us about your business and we'll show you exactly where AI can save you time — no pressure, no sales pitch.",
+    "Book a free automation consultation with StarEleven. Tell us about your business and see how custom AI agents and workflows can save operational time.",
+  alternates: {
+    canonical: "https://starelevenai.com/contact",
+  },
+  openGraph: {
+    title: "Contact Us | StarEleven — AI Automation Agency",
+    description:
+      "Connect with StarEleven to plan custom AI agents, workflow automation, chatbots, or RAG systems.",
+    url: "https://starelevenai.com/contact",
+    siteName: "StarEleven",
+    type: "website",
+  },
 };
 
 export default function ContactPage() {
@@ -14,32 +25,29 @@ export default function ContactPage() {
     <>
       <Header />
 
-      <main className="pt-16 md:pt-20">
-        {/* Header — smaller than other page headers, subtle dot-grid only
-            (no big glow) so attention stays on the form below. */}
-        <section className="relative overflow-hidden py-xl bg-bg-primary">
+      <main className="bg-[#09090B] text-white pt-16 md:pt-20">
+        <section className="relative overflow-hidden py-xl bg-[#09090B] border-b border-zinc-800/80">
           <div className="absolute inset-0 bg-dot-grid opacity-30" />
 
           <div className="relative z-10 max-w-container mx-auto px-sm md:px-md">
-            <span className="block text-lime text-xs font-heading font-bold uppercase tracking-widest mb-xs">
+            <span className="block text-[#A3E635] text-xs font-heading font-bold uppercase tracking-widest mb-xs">
               Get In Touch
             </span>
-            <h1 className="font-heading font-extrabold uppercase text-4xl md:text-5xl text-text-primary mb-sm leading-[1.1]">
-              Let&apos;s Build Your Automation
+            <h1 className="font-heading font-extrabold uppercase text-3xl sm:text-4xl md:text-5xl text-white mb-sm leading-[1.1]">
+              Let&apos;s Build Your <span className="text-[#84CC16]">Automation</span>
             </h1>
-            <p className="text-text-secondary max-w-2xl">
-              Tell us about your business and we&apos;ll show you exactly where
-              AI can save you time — no pressure, no sales pitch.
+            <p className="text-zinc-300 max-w-2xl leading-relaxed">
+              Share your workflows, bottlenecks, and goals so we can map out a
+              practical AI agent or automation solution for your team.
             </p>
           </div>
         </section>
 
-        {/* Form + trust sidebar */}
         <section
-          className="relative overflow-hidden py-2xl"
+          className="relative overflow-hidden py-2xl bg-[#09090B]"
           style={{
             background:
-              "radial-gradient(ellipse 60% 50% at 80% 10%, rgba(132,204,22,0.05) 0%, transparent 60%), #0A0A0A",
+              "radial-gradient(ellipse 60% 50% at 80% 10%, rgba(132,204,22,0.08) 0%, transparent 60%), #09090B",
           }}
         >
           <div className="relative z-10 max-w-container mx-auto px-sm md:px-md">
