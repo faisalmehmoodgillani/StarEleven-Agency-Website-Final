@@ -19,27 +19,26 @@ function StepCard({ step, index }) {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.5, delay: index * 0.1, ease: EASE }}
       style={{ "--mouse-x": "50%", "--mouse-y": "50%" }}
-      className="group relative overflow-hidden flex items-start gap-md bg-gradient-to-b from-bg-surface to-[#141414]
-        border border-white/5 rounded-lg p-lg transition-all duration-300 ease-brand
-        hover:-translate-y-1 hover:border-lime/20 hover:shadow-2xl hover:shadow-black/40"
+      className="group relative overflow-hidden flex items-start gap-md bg-gradient-to-b from-[#121215] to-[#09090B]
+        border border-zinc-800 rounded-xl p-lg transition-all duration-300 ease-brand
+        hover:-translate-y-1 hover:border-[#84CC16]/50 hover:shadow-[0_20px_45px_rgba(0,0,0,0.65)]"
     >
       <CardGlowLayers />
 
-      {/* chunky number tile */}
       <div
-        className="relative z-10 shrink-0 w-16 h-16 rounded-md bg-bg-primary border border-border-subtle
-          flex items-center justify-center transition-colors duration-300 ease-brand group-hover:border-lime/40"
+        className="relative z-10 shrink-0 w-16 h-16 rounded-lg bg-[#09090B] border border-zinc-800
+          flex items-center justify-center transition-colors duration-300 ease-brand group-hover:border-[#84CC16]/60"
       >
-        <span className="font-heading font-extrabold text-2xl text-lime">
+        <span className="font-heading font-extrabold text-2xl text-[#84CC16]">
           {step.number}
         </span>
       </div>
 
       <div className="relative z-10 pt-1">
-        <h3 className="font-heading text-xl font-bold text-text-primary mb-xs">
+        <h3 className="font-heading text-xl font-bold text-white mb-xs">
           {step.title}
         </h3>
-        <p className="text-text-secondary text-sm leading-relaxed">
+        <p className="text-zinc-300 text-sm leading-relaxed">
           {step.description}
         </p>
       </div>
@@ -50,23 +49,25 @@ function StepCard({ step, index }) {
 export default function HowItWorks() {
   return (
     <section
-      className="relative py-2xl overflow-hidden"
+      id="process"
+      className="relative py-2xl overflow-hidden border-b border-zinc-800/80"
       style={{
         background:
-          "radial-gradient(ellipse 70% 50% at 90% 0%, rgba(132,204,22,0.06) 0%, transparent 60%), #111111",
+          "radial-gradient(ellipse 70% 50% at 90% 0%, rgba(132,204,22,0.08) 0%, transparent 60%), #09090B",
       }}
     >
       <div className="max-w-container mx-auto px-sm md:px-md">
         <div className="mb-xl max-w-2xl">
-          <span className="block text-lime text-xs font-heading font-bold uppercase tracking-widest mb-xs">
-            Our Process
+          <span className="block text-[#A3E635] text-xs font-heading font-bold uppercase tracking-widest mb-xs">
+            Implementation Process
           </span>
-          <h2 className="font-heading font-extrabold uppercase text-4xl text-text-primary mb-sm">
-            How It <span className="text-lime">Works</span>
+          <h2 className="font-heading font-extrabold uppercase text-3xl sm:text-4xl text-white mb-sm">
+            How AI Automation <span className="text-[#84CC16]">Works</span>
           </h2>
-          <p className="text-text-secondary">
-            From first call to launch — a straightforward process, no
-            guesswork about what happens next.
+          <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
+            StarEleven audits your current workflows, builds custom agents and
+            integrations, tests reliability, and deploys production automation
+            with clear milestones from day one.
           </p>
         </div>
 
