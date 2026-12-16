@@ -209,10 +209,6 @@ export default async function ServiceSlugPage({ params }) {
 
               {/* Structured Quick-Facts Entity Card */}
               <aside className="cyber-card-3d rounded-2xl p-lg overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#65A30D] via-[#A3E635] to-[#84CC16]"
-                />
                 <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-[#A3E635] mb-sm">
                   Service Snapshot
                 </span>

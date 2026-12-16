@@ -22,13 +22,8 @@ export default function ProductBridgeCard({ saasModule, serviceTitle }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="relative overflow-hidden rounded-3xl border border-[#84CC16]/40 bg-gradient-to-br from-[#141A10] via-[#121215] to-[#09090B] p-lg sm:p-xl shadow-[0_24px_60px_rgba(0,0,0,0.75),0_0_32px_rgba(132,204,22,0.1)]"
+          className="relative overflow-hidden rounded-3xl border border-[#84CC16]/35 bg-gradient-to-br from-[#141A10] via-[#121215] to-[#09090B] p-lg sm:p-xl shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
         >
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#65A30D] via-[#A3E635] to-[#84CC16]"
-          />
-
           <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-lg items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#84CC16]/45 bg-[#84CC16]/12 px-3 py-1 mb-sm">
