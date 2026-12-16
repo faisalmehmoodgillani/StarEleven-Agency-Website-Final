@@ -23,7 +23,13 @@ const SOCIALS = [
     label: "Instagram",
     href: "https://instagram.com/starelevenai",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="w-4 h-4">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        className="w-4 h-4"
+      >
         <rect x="3" y="3" width="18" height="18" rx="5" />
         <circle cx="12" cy="12" r="4" />
         <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
@@ -70,9 +76,9 @@ function InfoBlock({ children, index }) {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.5, delay: index * 0.1, ease: EASE }}
       style={{ "--mouse-x": "50%", "--mouse-y": "50%" }}
-      className="group relative overflow-hidden bg-gradient-to-b from-bg-surface to-[#141414]
-        border border-white/5 rounded-lg p-md transition-all duration-300 ease-brand
-        hover:-translate-y-1 hover:border-lime/20 hover:shadow-xl hover:shadow-black/30"
+      className="group relative overflow-hidden bg-gradient-to-b from-[#121215] to-[#09090B]
+        border border-zinc-800 rounded-xl p-md transition-all duration-300 ease-brand
+        hover:-translate-y-1 hover:border-[#84CC16]/50 hover:shadow-xl hover:shadow-black/40"
     >
       <CardGlowLayers />
       <div className="relative z-10">{children}</div>
@@ -82,7 +88,7 @@ function InfoBlock({ children, index }) {
 
 function IconGlowCircle({ children }) {
   return (
-    <span className="w-10 h-10 shrink-0 rounded-full bg-lime/10 flex items-center justify-center shadow-[0_0_16px_rgba(132,204,22,0.25)] transition-shadow duration-300 ease-brand group-hover:shadow-[0_0_22px_rgba(132,204,22,0.45)]">
+    <span className="w-10 h-10 shrink-0 rounded-full bg-[#84CC16]/10 border border-[#84CC16]/30 flex items-center justify-center shadow-[0_0_16px_rgba(132,204,22,0.25)] transition-shadow duration-300 ease-brand group-hover:shadow-[0_0_22px_rgba(132,204,22,0.45)]">
       {children}
     </span>
   );
@@ -91,54 +97,62 @@ function IconGlowCircle({ children }) {
 export default function ContactInfo() {
   return (
     <div className="lg:sticky lg:top-32 self-start flex flex-col gap-md">
-      {/* Direct contact */}
       <InfoBlock index={0}>
-        <h3 className="font-heading font-bold text-text-primary text-base mb-sm">
+        <h3 className="font-heading font-bold text-white text-base mb-sm">
           Direct Contact
         </h3>
         <div className="flex flex-col gap-sm">
-          <a href="mailto:hello@starelevenai.com" className="flex items-center gap-sm group">
+          <a
+            href="mailto:hello@starelevenai.com"
+            className="flex items-center gap-sm group"
+          >
             <IconGlowCircle>
-              <Mail className="w-4 h-4 text-lime" />
+              <Mail className="w-4 h-4 text-[#84CC16]" />
             </IconGlowCircle>
-            <span className="text-text-secondary text-sm group-hover:text-lime transition-colors">
+            <span className="text-zinc-300 text-sm group-hover:text-[#A3E635] transition-colors">
               hello@starelevenai.com
             </span>
           </a>
-          <a href="https://wa.me/923434379809" target="_blank" rel="noopener noreferrer" className="flex items-center gap-sm group">
+          <a
+            href="https://wa.me/923434379809"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-sm group"
+          >
             <IconGlowCircle>
-              <MessageCircle className="w-4 h-4 text-lime" />
+              <MessageCircle className="w-4 h-4 text-[#84CC16]" />
             </IconGlowCircle>
-            <span className="text-text-secondary text-sm group-hover:text-lime transition-colors">
+            <span className="text-zinc-300 text-sm group-hover:text-[#A3E635] transition-colors">
               +92 343 4379809
             </span>
           </a>
         </div>
       </InfoBlock>
 
-      {/* Response time */}
       <InfoBlock index={1}>
         <div className="flex items-center gap-sm">
           <IconGlowCircle>
-            <Clock className="w-4 h-4 text-lime" />
+            <Clock className="w-4 h-4 text-[#84CC16]" />
           </IconGlowCircle>
           <div>
-            <h3 className="font-heading font-bold text-text-primary text-sm">Response Time</h3>
-            <p className="text-text-secondary text-sm">We typically respond within 24 hours</p>
+            <h3 className="font-heading font-bold text-white text-sm">
+              Response Time
+            </h3>
+            <p className="text-zinc-300 text-sm">
+              We typically respond within 24 hours
+            </p>
           </div>
         </div>
       </InfoBlock>
 
-      {/* Prefer to talk */}
       <InfoBlock index={2}>
-        <h3 className="font-heading font-bold text-text-primary text-base mb-xs">
+        <h3 className="font-heading font-bold text-white text-base mb-xs">
           Prefer to talk?
         </h3>
-        <p className="text-text-secondary text-sm mb-md">
-          Book a free 20-minute call and we&apos;ll walk through what&apos;s
-          possible for your business.
+        <p className="text-zinc-300 text-sm mb-md">
+          Book a free call and we&apos;ll walk through automation options for
+          your business.
         </p>
-        {/* TODO: none — wired to the real Google Calendar booking link. */}
         <Button
           href={BOOKING_URL}
           target="_blank"
@@ -151,7 +165,6 @@ export default function ContactInfo() {
         </Button>
       </InfoBlock>
 
-      {/* Socials */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -166,7 +179,7 @@ export default function ContactInfo() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={s.label}
-            className="w-9 h-9 flex items-center justify-center rounded-md bg-white/5 text-text-primary hover:bg-lime hover:text-bg-primary transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-md bg-[#121215] border border-zinc-800 text-white hover:bg-[#84CC16] hover:text-[#09090B] hover:border-[#84CC16] transition-colors"
           >
             {s.icon}
           </a>

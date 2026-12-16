@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Loader2, CheckCircle2, Mail } from "lucide-react";
 import Button from "@/components/ui/Button";
@@ -10,21 +11,15 @@ import { GOOGLE_SCRIPT_URL } from "@/lib/integrations";
 const EASE = [0.16, 1, 0.3, 1];
 
 export default function ProductWaitlistForm() {
-  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [status, setStatus] = useState("idle");
   const [consented, setConsented] = useState(false);
 
-  // TODO: connect this to a real waitlist backend (e.g. a mailing list
-  // provider or a Next.js API route) before going live — currently only
-  // simulates success after a short delay.
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!consented) return;
     setStatus("submitting");
 
     const formData = new FormData(e.target);
-    // Honeypot — a hidden field real users never fill in, but simple
-    // spam bots often do. If it has a value, silently drop the
-    // submission instead of processing it.
     if (formData.get("company_website")) {
       setStatus("success");
       return;
@@ -49,8 +44,8 @@ export default function ProductWaitlistForm() {
   };
 
   return (
-    <div className="relative overflow-hidden bg-gradient-to-b from-bg-surface to-[#141414] border border-white/5 rounded-xl p-lg">
-      <span className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-lime to-electric-yellow" />
+    <div className="relative overflow-hidden bg-gradient-to-b from-[#121215] to-[#09090B] border border-zinc-800 rounded-xl p-lg">
+      <span className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#84CC16] to-electric-yellow" />
 
       <AnimatePresence mode="wait">
         {status === "success" ? (
@@ -66,13 +61,16 @@ export default function ProductWaitlistForm() {
               animate={{ scale: 1 }}
               transition={{ duration: 0.4, ease: EASE, delay: 0.1 }}
             >
-              <CheckCircle2 className="w-12 h-12 text-lime mb-sm" strokeWidth={1.5} />
+              <CheckCircle2
+                className="w-12 h-12 text-[#84CC16] mb-sm"
+                strokeWidth={1.5}
+              />
             </motion.div>
-            <h3 className="font-heading font-bold text-xl text-text-primary mb-xs">
+            <h3 className="font-heading font-bold text-xl text-white mb-xs">
               You&apos;re On The List!
             </h3>
-            <p className="text-text-secondary text-sm">
-              We&apos;ll email you the moment StarEleven Hub is ready.
+            <p className="text-zinc-300 text-sm">
+              We&apos;ll email you with updates and early access details.
             </p>
           </motion.div>
         ) : status === "error" ? (
@@ -83,16 +81,16 @@ export default function ProductWaitlistForm() {
             transition={{ duration: 0.3, ease: EASE }}
             className="flex flex-col items-center text-center py-md"
           >
-            <h3 className="font-heading font-bold text-xl text-text-primary mb-xs">
+            <h3 className="font-heading font-bold text-xl text-white mb-xs">
               Something Went Wrong
             </h3>
-            <p className="text-text-secondary text-sm mb-sm">
+            <p className="text-zinc-300 text-sm mb-sm">
               Please try again in a moment.
             </p>
             <button
               type="button"
               onClick={() => setStatus("idle")}
-              className="text-lime text-sm font-medium hover:text-lime-hover transition-colors"
+              className="text-[#A3E635] text-sm font-medium hover:underline transition-colors"
             >
               Try again
             </button>
@@ -105,8 +103,6 @@ export default function ProductWaitlistForm() {
             onSubmit={handleSubmit}
             className="flex flex-col gap-sm"
           >
-            {/* Honeypot field — hidden from real users via CSS, left
-                empty by them. Bots that auto-fill every field trip it. */}
             <input
               type="text"
               name="company_website"
@@ -145,20 +141,23 @@ export default function ProductWaitlistForm() {
               </Button>
             </div>
 
-            <label className="flex items-start gap-xs text-text-muted text-xs cursor-pointer">
+            <label className="flex items-start gap-xs text-zinc-400 text-xs cursor-pointer">
               <input
                 type="checkbox"
                 checked={consented}
                 onChange={(e) => setConsented(e.target.checked)}
                 required
-                className="mt-0.5 accent-lime"
+                className="mt-0.5 accent-[#84CC16]"
               />
               <span>
-                I agree to be contacted by email about StarEleven Hub. See our{" "}
-                <a href="/privacy" className="text-lime underline hover:text-lime-hover">
+                I agree to receive email updates about StarEleven. See our{" "}
+                <Link
+                  href="/privacy"
+                  className="text-[#A3E635] underline hover:text-[#84CC16]"
+                >
                   Privacy Policy
-                </a>
-                . No spam, just one email when it&apos;s ready.
+                </Link>
+                .
               </span>
             </label>
           </motion.form>

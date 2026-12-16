@@ -5,26 +5,17 @@ import { Check, Search, FileText, Loader2 } from "lucide-react";
 import { useCursorGlow } from "@/components/ui/useCursorGlow";
 import CardGlowLayers from "@/components/ui/CardGlowLayers";
 
-/**
- * Abstract, on-brand mockups for the Services page — no stock imagery.
- * Each one runs a small looping animation (not just a one-time fade-in)
- * so the visual side feels alive the whole time it's on screen, matching
- * the ambient-motion standard set by Hero and the rest of the site.
- */
-
 const TASKS = [
-  "Research 50 leads",
-  "Send outreach emails",
-  "Qualify new leads",
-  "Update CRM records",
+  "Research target leads",
+  "Draft personalized outreach",
+  "Qualify incoming inquiries",
+  "Sync CRM pipeline records",
 ];
 
 function AgentTaskListMockup() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    // Cycles through pending -> active -> done for each row, pauses on
-    // "all done" for one tick, then resets and runs again.
     const interval = setInterval(() => {
       setActiveIndex((i) => (i + 1) % (TASKS.length + 1));
     }, 1400);
@@ -34,27 +25,28 @@ function AgentTaskListMockup() {
   return (
     <div className="space-y-sm">
       {TASKS.map((task, i) => {
-        const state = i < activeIndex ? "done" : i === activeIndex ? "active" : "pending";
+        const state =
+          i < activeIndex ? "done" : i === activeIndex ? "active" : "pending";
         return (
           <div key={task} className="flex items-center gap-sm">
             {state === "done" && (
-              <span className="w-5 h-5 shrink-0 rounded-full bg-lime flex items-center justify-center transition-all duration-300">
-                <Check className="w-3 h-3 text-bg-primary" strokeWidth={3} />
+              <span className="w-5 h-5 shrink-0 rounded-full bg-[#84CC16] flex items-center justify-center transition-all duration-300">
+                <Check className="w-3 h-3 text-[#09090B]" strokeWidth={3} />
               </span>
             )}
             {state === "active" && (
-              <span className="w-5 h-5 shrink-0 rounded-full border-2 border-lime animate-pulse" />
+              <span className="w-5 h-5 shrink-0 rounded-full border-2 border-[#84CC16] animate-pulse" />
             )}
             {state === "pending" && (
-              <span className="w-5 h-5 shrink-0 rounded-full border-2 border-border-subtle" />
+              <span className="w-5 h-5 shrink-0 rounded-full border-2 border-zinc-700" />
             )}
             <span
               className={`text-sm transition-colors duration-300 ${
                 state === "done"
-                  ? "text-text-muted line-through"
+                  ? "text-zinc-500 line-through"
                   : state === "active"
-                  ? "text-text-primary font-medium"
-                  : "text-text-muted opacity-40"
+                  ? "text-white font-medium"
+                  : "text-zinc-400 opacity-70"
               }`}
             >
               {task}
@@ -67,9 +59,6 @@ function AgentTaskListMockup() {
 }
 
 function WorkflowNodesMockup() {
-  // Straight 4-stage chain reusing the exact same node-cycle keyframes
-  // that animate Hero's workflow graphic — same "relay" motion, zero new
-  // CSS needed, and it keeps the whole site's ambient motion consistent.
   return (
     <svg viewBox="0 0 320 100" className="w-full h-auto">
       <path d="M30,50 L120,50" stroke="#27272A" strokeWidth="2" fill="none" />
@@ -77,22 +66,30 @@ function WorkflowNodesMockup() {
       <path d="M210,50 L300,50" stroke="#27272A" strokeWidth="2" fill="none" />
 
       <circle cx="30" cy="50" className="node-cycle node-cycle-1" />
-      <text x="30" y="75" textAnchor="middle" fontSize="10" fill="#7F7F76">New Order</text>
+      <text x="30" y="75" textAnchor="middle" fontSize="10" fill="#A1A1AA">
+        Trigger
+      </text>
 
       <circle cx="120" cy="50" className="node-cycle node-cycle-2" />
-      <text x="120" y="75" textAnchor="middle" fontSize="10" fill="#7F7F76">n8n</text>
+      <text x="120" y="75" textAnchor="middle" fontSize="10" fill="#A3E635">
+        Workflow
+      </text>
 
       <circle cx="210" cy="50" className="node-cycle node-cycle-3" />
-      <text x="210" y="75" textAnchor="middle" fontSize="10" fill="#7F7F76">Slack Alert</text>
+      <text x="210" y="75" textAnchor="middle" fontSize="10" fill="#A1A1AA">
+        Notify
+      </text>
 
       <circle cx="300" cy="50" className="node-cycle node-cycle-4" />
-      <text x="300" y="75" textAnchor="middle" fontSize="10" fill="#7F7F76">CRM Updated</text>
+      <text x="300" y="75" textAnchor="middle" fontSize="10" fill="#A1A1AA">
+        Update CRM
+      </text>
     </svg>
   );
 }
 
 function ChatBubbleMockup() {
-  const [step, setStep] = useState(0); // 0: question only, 1: typing, 2: answered
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
     let t1, t2;
@@ -113,21 +110,21 @@ function ChatBubbleMockup() {
   return (
     <div className="space-y-sm min-h-[112px]">
       <div className="flex justify-start">
-        <div className="bg-white/5 rounded-lg rounded-bl-none px-sm py-xs text-sm text-text-secondary max-w-[80%]">
-          Hi! Do you have this in size M?
+        <div className="bg-zinc-900 border border-zinc-800 rounded-lg rounded-bl-none px-sm py-xs text-sm text-zinc-200 max-w-[80%]">
+          Hi! Can I check availability and book a slot?
         </div>
       </div>
       {step >= 1 && (
         <div className="flex justify-end">
           {step === 1 ? (
-            <div className="bg-lime/15 border border-lime/30 rounded-lg rounded-br-none px-sm py-xs inline-flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-lime/70 animate-bounce [animation-delay:0ms]" />
-              <span className="w-1.5 h-1.5 rounded-full bg-lime/70 animate-bounce [animation-delay:150ms]" />
-              <span className="w-1.5 h-1.5 rounded-full bg-lime/70 animate-bounce [animation-delay:300ms]" />
+            <div className="bg-[#84CC16]/15 border border-[#84CC16]/35 rounded-lg rounded-br-none px-sm py-xs inline-flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#84CC16] animate-bounce [animation-delay:0ms]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#84CC16] animate-bounce [animation-delay:150ms]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#84CC16] animate-bounce [animation-delay:300ms]" />
             </div>
           ) : (
-            <div className="animate-fade-up-1 bg-lime/15 border border-lime/30 rounded-lg rounded-br-none px-sm py-xs text-sm text-lime max-w-[80%]">
-              Yes, size M is in stock! Want me to add it to your cart?
+            <div className="animate-fade-up-1 bg-[#84CC16]/15 border border-[#84CC16]/40 rounded-lg rounded-br-none px-sm py-xs text-sm text-[#A3E635] max-w-[80%]">
+              Yes! Open slots are available today—shall I reserve one for you?
             </div>
           )}
         </div>
@@ -137,7 +134,7 @@ function ChatBubbleMockup() {
 }
 
 function DocSearchMockup() {
-  const [stage, setStage] = useState("thinking"); // thinking | answered
+  const [stage, setStage] = useState("thinking");
 
   useEffect(() => {
     function run() {
@@ -158,29 +155,35 @@ function DocSearchMockup() {
 
   return (
     <div>
-      <div className="flex items-center gap-sm bg-white/5 border border-border-subtle rounded-md px-sm py-xs mb-sm">
-        <Search className="w-4 h-4 text-text-muted shrink-0" />
-        <span className="text-sm text-text-muted">What&apos;s our refund policy?</span>
+      <div className="flex items-center gap-sm bg-zinc-900 border border-zinc-800 rounded-md px-sm py-xs mb-sm">
+        <Search className="w-4 h-4 text-[#84CC16] shrink-0" />
+        <span className="text-sm text-zinc-300">
+          What is our onboarding SOP?
+        </span>
       </div>
 
       {stage === "thinking" ? (
-        <div className="flex items-center gap-sm bg-white/5 rounded-md p-sm mb-xs">
-          <Loader2 className="w-4 h-4 text-lime animate-spin" />
-          <span className="text-sm text-text-muted">Searching knowledge base&hellip;</span>
+        <div className="flex items-center gap-sm bg-zinc-900/80 rounded-md p-sm mb-xs">
+          <Loader2 className="w-4 h-4 text-[#84CC16] animate-spin" />
+          <span className="text-sm text-zinc-400">
+            Searching knowledge base&hellip;
+          </span>
         </div>
       ) : (
-        <div className="animate-fade-up-1 bg-lime/10 border border-lime/20 rounded-md p-sm mb-xs">
-          <p className="text-xs text-lime font-semibold mb-1">AI Answer</p>
-          <p className="text-sm text-text-secondary leading-relaxed">
-            Refunds are processed within 5-7 business days, per section 4.2 of
-            your refund policy.
+        <div className="animate-fade-up-1 bg-[#84CC16]/10 border border-[#84CC16]/30 rounded-md p-sm mb-xs">
+          <p className="text-xs text-[#A3E635] font-semibold mb-1">
+            Grounded Answer
+          </p>
+          <p className="text-sm text-zinc-200 leading-relaxed">
+            Kickoff intake runs first, followed by workflow mapping and QA
+            verification before launch.
           </p>
         </div>
       )}
 
-      <div className="flex items-center gap-xs text-xs text-text-muted">
-        <FileText className="w-3 h-3" />
-        Source: refund-policy.pdf
+      <div className="flex items-center gap-xs text-xs text-zinc-400">
+        <FileText className="w-3 h-3 text-[#84CC16]" />
+        Source: onboarding-sop.pdf
       </div>
     </div>
   );
@@ -202,9 +205,9 @@ export default function ServiceVisual({ serviceId }) {
       ref={ref}
       onMouseMove={onMouseMove}
       style={{ "--mouse-x": "50%", "--mouse-y": "50%" }}
-      className="group relative overflow-hidden h-full flex items-center bg-gradient-to-b from-bg-surface to-[#141414]
-        border border-white/5 rounded-xl p-lg transition-all duration-300 ease-brand
-        hover:-translate-y-1 hover:border-lime/20 hover:shadow-2xl hover:shadow-black/40"
+      className="group relative overflow-hidden h-full flex items-center bg-gradient-to-b from-[#121215] to-[#09090B]
+        border border-zinc-800 rounded-xl p-lg transition-all duration-300 ease-brand
+        hover:-translate-y-1 hover:border-[#84CC16]/50 hover:shadow-[0_22px_50px_rgba(0,0,0,0.65)]"
     >
       <CardGlowLayers />
       <div className="relative z-10 w-full">

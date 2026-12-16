@@ -12,17 +12,18 @@ const ICON_MAP = { Bot, Workflow, MessageSquare, Database };
 export default function ServiceDetailSection({ service, index }) {
   const Icon = ICON_MAP[service.icon] ?? Bot;
   const isOdd = index % 2 === 1;
-  const bgClass = index % 2 === 0 ? "bg-bg-primary" : "bg-bg-secondary";
+  const bgClass = index % 2 === 0 ? "bg-[#09090B]" : "bg-[#0D0D10]";
 
   return (
-    <section className={`${bgClass} py-2xl`}>
+    <section
+      id={service.id}
+      className={`${bgClass} py-2xl border-b border-zinc-800/80`}
+    >
       <div className="max-w-container mx-auto px-sm md:px-md">
         <div
           className={`grid grid-cols-1 gap-xl lg:gap-2xl items-center
             ${isOdd ? "lg:grid-cols-[1fr_1.4fr]" : "lg:grid-cols-[1.4fr_1fr]"}`}
         >
-          {/* Text side — order swaps on alternate services so the visual
-              actually moves sides, not just the text growing/shrinking */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -30,33 +31,34 @@ export default function ServiceDetailSection({ service, index }) {
             transition={{ duration: 0.5, ease: EASE }}
             className={isOdd ? "lg:order-2" : ""}
           >
-            <div className="w-12 h-12 rounded-md bg-lime/10 flex items-center justify-center mb-md">
-              <Icon className="w-6 h-6 text-lime" strokeWidth={1.8} />
+            <div className="w-12 h-12 rounded-lg bg-[#84CC16]/10 border border-[#84CC16]/30 flex items-center justify-center mb-md">
+              <Icon className="w-6 h-6 text-[#84CC16]" strokeWidth={1.8} />
             </div>
 
-            <h2 className="font-heading font-extrabold uppercase text-3xl text-text-primary mb-sm">
+            <h2 className="font-heading font-extrabold uppercase text-2xl sm:text-3xl text-white mb-sm">
               {service.title}
             </h2>
-            <p className="text-text-secondary text-base leading-relaxed mb-md">
+            <p className="text-zinc-300 text-base leading-relaxed mb-md">
               {service.description}
             </p>
 
-            {/* Use cases */}
             <ul className="space-y-xs mb-md">
               {service.useCases.map((useCase) => (
-                <li key={useCase} className="flex items-start gap-sm text-sm text-text-secondary">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-lime shrink-0" />
+                <li
+                  key={useCase}
+                  className="flex items-start gap-sm text-sm text-zinc-300"
+                >
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#84CC16] shrink-0" />
                   {useCase}
                 </li>
               ))}
             </ul>
 
-            {/* Benefits as pill tags */}
             <div className="flex flex-wrap gap-xs mb-lg">
               {service.benefits.map((benefit) => (
                 <span
                   key={benefit}
-                  className="text-xs text-text-secondary border border-border-subtle rounded-full px-sm py-1"
+                  className="text-xs text-zinc-200 bg-[#121215] border border-zinc-800 rounded-full px-sm py-1"
                 >
                   {benefit}
                 </span>
@@ -68,7 +70,6 @@ export default function ServiceDetailSection({ service, index }) {
             </Button>
           </motion.div>
 
-          {/* Visual side */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
