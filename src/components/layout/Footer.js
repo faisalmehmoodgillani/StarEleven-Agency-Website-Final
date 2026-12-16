@@ -8,6 +8,7 @@ import { useState } from "react";
 
 const QUICK_LINKS = [
   { label: "Home", href: "/" },
+  { label: "Product", href: "/product" },
   { label: "About", href: "/about" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
@@ -18,6 +19,8 @@ const SERVICES = [
   { label: "Workflow Automation", href: "/services#workflow-automation" },
   { label: "AI Chatbots", href: "/services#ai-chatbots" },
   { label: "RAG Systems & Knowledge Bases", href: "/services#rag-systems" },
+  { label: "AI Automation Agency — USA", href: "/ai-automation-agency-usa" },
+  { label: "AI Automation Agency — Pakistan", href: "/ai-automation-agency-pakistan" },
 ];
 
 const SOCIALS = [
@@ -93,7 +96,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-bg-secondary pt-3xl pb-lg">
+    <footer className="bg-[#09090B] border-t border-zinc-800/90 pt-3xl pb-lg">
       <div className="max-w-container mx-auto px-sm md:px-md">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-lg md:gap-2xl mb-2xl">
           <div className="md:col-span-1">
@@ -103,10 +106,10 @@ export default function Footer() {
                 alt="StarEleven — AI Automation Agency"
                 width={56}
                 height={56}
-                className="h-14 w-14 rounded-md object-cover"
+                className="h-14 w-14 rounded-xl object-cover ring-1 ring-[#84CC16]/30 shadow-lg shadow-black/50"
               />
             </Link>
-            <p className="text-text-secondary text-sm max-w-[260px] leading-relaxed mb-sm">
+            <p className="text-zinc-300 text-sm max-w-[260px] leading-relaxed mb-sm">
               Automate today. Elevate tomorrow. We help businesses transform,
               automate, and scale with intelligent AI solutions.
             </p>
@@ -119,7 +122,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="w-9 h-9 flex items-center justify-center rounded-md bg-white/5 text-text-primary hover:bg-lime hover:text-bg-primary transition-colors"
+                  className="w-9 h-9 flex items-center justify-center rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 hover:bg-[#84CC16] hover:text-zinc-950 hover:border-[#84CC16] transition-all"
                 >
                   {s.icon}
                 </a>
@@ -128,13 +131,16 @@ export default function Footer() {
           </div>
 
           <div>
-            <h5 className="font-heading font-bold uppercase text-sm text-text-primary mb-sm tracking-wide">
+            <p className="font-heading font-bold uppercase text-sm text-white mb-sm tracking-wide">
               Quick Links
-            </h5>
+            </p>
             <ul className="flex flex-col gap-xs">
               {QUICK_LINKS.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-text-secondary text-sm hover:text-lime transition-colors">
+                  <Link
+                    href={l.href}
+                    className="text-zinc-300 text-sm hover:text-[#A3E635] transition-colors"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -143,13 +149,16 @@ export default function Footer() {
           </div>
 
           <div>
-            <h5 className="font-heading font-bold uppercase text-sm text-text-primary mb-sm tracking-wide">
-              Services
-            </h5>
+            <p className="font-heading font-bold uppercase text-sm text-white mb-sm tracking-wide">
+              Services &amp; Regional Hubs
+            </p>
             <ul className="flex flex-col gap-xs">
               {SERVICES.map((s) => (
                 <li key={s.href}>
-                  <Link href={s.href} className="text-text-secondary text-sm hover:text-lime transition-colors">
+                  <Link
+                    href={s.href}
+                    className="text-zinc-300 text-sm hover:text-[#A3E635] transition-colors"
+                  >
                     {s.label}
                   </Link>
                 </li>
@@ -157,20 +166,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h5 className="font-heading font-bold uppercase text-sm text-text-primary mb-sm tracking-wide">
+          <div className="rounded-2xl border border-zinc-800/90 bg-[#121215] p-5 shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
+            <p className="font-heading font-bold uppercase text-sm text-white mb-sm tracking-wide">
               Get in Touch
-            </h5>
-            <ul className="flex flex-col gap-xs mb-md text-sm text-text-secondary">
+            </p>
+            <ul className="flex flex-col gap-xs mb-md text-sm text-zinc-300">
               <li>hello@starelevenai.com</li>
               <li>+92-343-4379809</li>
             </ul>
 
             {status === "success" ? (
-              <p className="text-lime text-sm">Thanks — you're subscribed!</p>
+              <p className="text-[#A3E635] text-sm font-medium">
+                Thanks — you&apos;re subscribed!
+              </p>
             ) : (
               <form className="flex flex-col gap-xs" onSubmit={handleNewsletterSubmit}>
-                <label htmlFor="newsletter-email" className="text-xs text-text-secondary">
+                <label htmlFor="newsletter-email" className="text-xs text-zinc-400">
                   Get automation tips in your inbox
                 </label>
                 <div className="flex gap-xs">
@@ -180,29 +191,42 @@ export default function Footer() {
                     type="email"
                     required
                     placeholder="you@company.com"
-                    className="flex-1 min-w-0 bg-white/5 border border-border-subtle rounded-md px-sm py-xs text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-lime"
+                    className="flex-1 min-w-0 bg-zinc-950 border border-zinc-800 rounded-md px-sm py-xs text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#84CC16]"
                   />
-                  <Button type="submit" variant="primary" size="sm" disabled={status === "submitting"}>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="sm"
+                    disabled={status === "submitting"}
+                  >
                     {status === "submitting" ? "..." : "Join"}
                   </Button>
                 </div>
                 {status === "error" && (
-                  <p className="text-red-400 text-xs">Something went wrong — please try again.</p>
+                  <p className="text-red-400 text-xs">
+                    Something went wrong — please try again.
+                  </p>
                 )}
               </form>
             )}
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-sm pt-md border-t border-border-subtle/70">
-          <p className="text-text-muted text-sm">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-sm pt-md border-t border-zinc-800">
+          <p className="text-zinc-400 text-sm">
             &copy; {new Date().getFullYear()} StarEleven AI Automation. All rights reserved.
           </p>
           <div className="flex gap-md">
-            <Link href="/privacy" className="text-text-muted text-sm hover:text-lime transition-colors">
+            <Link
+              href="/privacy"
+              className="text-zinc-400 text-sm hover:text-[#A3E635] transition-colors"
+            >
               Privacy Policy
             </Link>
-            <Link href="/terms" className="text-text-muted text-sm hover:text-lime transition-colors">
+            <Link
+              href="/terms"
+              className="text-zinc-400 text-sm hover:text-[#A3E635] transition-colors"
+            >
               Terms of Service
             </Link>
           </div>
