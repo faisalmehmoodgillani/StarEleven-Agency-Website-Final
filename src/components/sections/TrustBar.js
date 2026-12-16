@@ -6,9 +6,9 @@ import CardGlowLayers from "@/components/ui/CardGlowLayers";
 const TOOLS = [
   {
     name: "LangChain",
-    role: "Chains & AI agents",
+    role: "Tool-calling chains & AI agents",
     icon: (
-      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7">
+      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7" aria-hidden="true">
         <circle cx="13" cy="13" r="7.5" stroke="currentColor" strokeWidth="2.2" />
         <circle cx="27" cy="27" r="7.5" stroke="currentColor" strokeWidth="2.2" />
         <path d="M18 18l4 4" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
@@ -17,9 +17,9 @@ const TOOLS = [
   },
   {
     name: "LangGraph",
-    role: "Multi-agent orchestration",
+    role: "Stateful multi-agent orchestration",
     icon: (
-      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7">
+      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7" aria-hidden="true">
         <circle cx="9" cy="10" r="3.4" fill="currentColor" />
         <circle cx="31" cy="10" r="3.4" fill="currentColor" />
         <circle cx="20" cy="21" r="3.4" fill="currentColor" />
@@ -35,9 +35,9 @@ const TOOLS = [
   },
   {
     name: "n8n",
-    role: "Workflow automation",
+    role: "Automated API & CRM workflows",
     icon: (
-      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7">
+      <svg viewBox="0 0 40 40" fill="none" className="w-7 h-7" aria-hidden="true">
         <circle cx="8" cy="20" r="4" stroke="currentColor" strokeWidth="2.2" />
         <circle cx="32" cy="9" r="4" stroke="currentColor" strokeWidth="2.2" />
         <circle cx="32" cy="31" r="4" stroke="currentColor" strokeWidth="2.2" />
@@ -61,24 +61,24 @@ function ToolCard({ tool }) {
       onMouseMove={onMouseMove}
       style={{ "--mouse-x": "50%", "--mouse-y": "50%" }}
       className="group relative flex items-center gap-sm flex-1 min-w-[220px] overflow-hidden
-        bg-gradient-to-b from-bg-surface to-[#141414] border border-white/5
-        rounded-lg px-md py-sm transition-all duration-300 ease-brand
-        hover:-translate-y-1 hover:border-lime/20 hover:shadow-2xl hover:shadow-black/40"
+        bg-gradient-to-b from-[#121215] to-[#09090B] border border-zinc-800
+        rounded-xl px-md py-sm transition-all duration-300 ease-brand
+        hover:-translate-y-1 hover:border-[#84CC16]/50 hover:shadow-[0_18px_40px_rgba(0,0,0,0.65)]"
     >
       <CardGlowLayers />
 
       <span
-        className="relative z-10 flex items-center justify-center w-12 h-12 shrink-0 rounded-md bg-white/5
-          text-text-muted transition-all duration-300 ease-brand group-hover:text-lime group-hover:bg-lime/10
+        className="relative z-10 flex items-center justify-center w-12 h-12 shrink-0 rounded-lg bg-zinc-900 border border-zinc-800
+          text-zinc-300 transition-all duration-300 ease-brand group-hover:text-[#09090B] group-hover:bg-[#84CC16] group-hover:border-[#84CC16]
           shadow-[0_0_0_rgba(132,204,22,0)] group-hover:shadow-[0_0_22px_rgba(132,204,22,0.4)]"
       >
         {tool.icon}
       </span>
       <div className="relative z-10">
-        <p className="font-heading font-bold text-text-primary text-base leading-tight">
+        <h2 className="font-heading font-bold text-white text-base leading-tight">
           {tool.name}
-        </p>
-        <p className="text-text-muted text-xs mt-0.5">{tool.role}</p>
+        </h2>
+        <p className="text-zinc-400 text-xs mt-0.5">{tool.role}</p>
       </div>
     </div>
   );
@@ -86,15 +86,14 @@ function ToolCard({ tool }) {
 
 export default function TrustBar() {
   return (
-    <section className="bg-bg-secondary py-xl border-y border-border-subtle/60">
+    <section className="bg-[#09090B] py-xl border-y border-zinc-800/80">
       <div className="max-w-container mx-auto px-sm md:px-md">
-        {/* Eyebrow label with flanking lines, matches the brand's section-label pattern */}
         <div className="flex items-center justify-center gap-sm mb-lg">
-          <span className="hidden sm:block h-px w-12 bg-gradient-to-r from-transparent to-lime/40" />
-          <span className="text-xs font-heading font-bold uppercase tracking-[0.15em] text-lime">
-            Powering Automation With
+          <span className="hidden sm:block h-px w-12 bg-gradient-to-r from-transparent to-[#84CC16]/50" />
+          <span className="text-xs font-heading font-bold uppercase tracking-[0.15em] text-[#A3E635]">
+            Core Automation Stack
           </span>
-          <span className="hidden sm:block h-px w-12 bg-gradient-to-l from-transparent to-lime/40" />
+          <span className="hidden sm:block h-px w-12 bg-gradient-to-l from-transparent to-[#84CC16]/50" />
         </div>
 
         <div className="flex flex-col sm:flex-row gap-sm max-w-3xl mx-auto">
