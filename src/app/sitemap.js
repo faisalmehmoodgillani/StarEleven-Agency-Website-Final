@@ -1,34 +1,28 @@
-import { blogPosts } from "@/data/blogPosts";
-
-// Update SITE_URL once the real production domain is confirmed.
-const SITE_URL = "https://starelevenai.com";
-
-// Required so Next.js generates this as a static file at build time,
-// which `output: "export"` (needed for Hostinger) requires explicitly.
-export const dynamic = "force-static";
-
 export default function sitemap() {
-  const staticRoutes = [
-    { url: `${SITE_URL}/`, priority: 1.0 },
-    { url: `${SITE_URL}/services`, priority: 0.9 },
-    { url: `${SITE_URL}/about`, priority: 0.7 },
-    { url: `${SITE_URL}/product`, priority: 0.6 },
-    { url: `${SITE_URL}/blog`, priority: 0.7 },
-    { url: `${SITE_URL}/contact`, priority: 0.8 },
-    { url: `${SITE_URL}/privacy`, priority: 0.3 },
-    { url: `${SITE_URL}/terms`, priority: 0.3 },
-  ].map((route) => ({
-    ...route,
-    lastModified: new Date(),
-    changeFrequency: route.priority >= 0.8 ? "weekly" : "monthly",
-  }));
+  const baseUrl = "https://www.starelevenai.com";
+  const lastModified = new Date();
 
-  const blogRoutes = blogPosts.map((post) => ({
-    url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.publishedDate),
-    changeFrequency: "monthly",
-    priority: 0.6,
-  }));
+  const routes = [
+    { url: "/", priority: 1.0, changeFrequency: "weekly" },
+    { url: "/product", priority: 0.95, changeFrequency: "weekly" },
+    { url: "/services", priority: 0.9, changeFrequency: "weekly" },
+    { url: "/services/ai-agents", priority: 0.85, changeFrequency: "monthly" },
+    { url: "/services/workflow-automation", priority: 0.85, changeFrequency: "monthly" },
+    { url: "/services/ai-chatbots", priority: 0.85, changeFrequency: "monthly" },
+    { url: "/services/rag-systems-knowledge-bases", priority: 0.85, changeFrequency: "monthly" },
+    { url: "/ai-automation-agency-usa", priority: 0.9, changeFrequency: "weekly" },
+    { url: "/ai-automation-agency-pakistan", priority: 0.9, changeFrequency: "weekly" },
+    { url: "/blog", priority: 0.8, changeFrequency: "weekly" },
+    { url: "/about", priority: 0.7, changeFrequency: "monthly" },
+    { url: "/contact", priority: 0.8, changeFrequency: "monthly" },
+    { url: "/privacy", priority: 0.3, changeFrequency: "yearly" },
+    { url: "/terms", priority: 0.3, changeFrequency: "yearly" },
+  ];
 
-  return [...staticRoutes, ...blogRoutes];
+  return routes.map((route) => ({
+    url: `${baseUrl}${route.url}`,
+    lastModified,
+    changeFrequency: route.changeFrequency,
+    priority: route.priority,
+  }));
 }

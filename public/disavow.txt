@@ -1,0 +1,9 @@
+# StarEleven AI Spam Scraper Disavow List
+domain:seocheckertool.online
+domain:freerankchecker.store
+domain:freebulkdachecker.space
+domain:domaincheckerda.store
+domain:seo-globallink.com
+domain:7-seo.com
+domain:backlinksguide.com
+domain:drurchecker.space
