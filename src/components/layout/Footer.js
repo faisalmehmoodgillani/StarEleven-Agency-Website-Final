@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import { GOOGLE_SCRIPT_URL } from "@/lib/integrations";
 import { useState } from "react";
@@ -75,6 +76,17 @@ const SOCIALS = [
 
 export default function Footer() {
   const [status, setStatus] = useState("idle");
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const handleSamePageNavigation = (e, href) => {
+    const targetPath = href.split("#")[0] || "/";
+    if (!href.includes("#") && pathname === targetPath) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      router.refresh();
+    }
+  };
 
   const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
@@ -96,20 +108,43 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#09090B] border-t border-zinc-800/90 pt-3xl pb-lg">
+    <footer className="relative bg-[#09090B] border-t border-zinc-800/90 pt-3xl pb-lg overflow-hidden">
+      <div
+        aria-hidden="true"
+        className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#84CC16]/50 to-transparent"
+      />
+
       <div className="max-w-container mx-auto px-sm md:px-md">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-lg md:gap-2xl mb-2xl">
           <div className="md:col-span-1">
-            <Link href="/" className="inline-flex items-center mb-sm">
-              <Image
-                src="/images/icon.png"
-                alt="StarEleven — AI Automation Agency"
-                width={56}
-                height={56}
-                className="h-14 w-14 rounded-xl object-cover ring-1 ring-[#84CC16]/30 shadow-lg shadow-black/50"
-              />
+            <Link
+              href="/"
+              onClick={(e) => handleSamePageNavigation(e, "/")}
+              className="inline-flex items-center gap-3.5 mb-md group focus:outline-none"
+              aria-label="StarEleven home"
+            >
+              <div className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#121215] ring-1 ring-[#84CC16]/45 shadow-[0_0_22px_rgba(132,204,22,0.22)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:ring-[#84CC16] group-hover:shadow-[0_0_30px_rgba(132,204,22,0.38)]">
+                <Image
+                  src="/images/icon.png"
+                  alt="StarEleven — AI Automation Agency"
+                  width={48}
+                  height={48}
+                  unoptimized
+                  className="h-full w-full object-cover scale-105"
+                />
+              </div>
+
+              <div className="flex flex-col">
+                <span className="font-heading font-extrabold text-[22px] tracking-tight text-white leading-none">
+                  Star<span className="text-[#84CC16]">Eleven</span>
+                </span>
+                <span className="mt-1 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-zinc-400 group-hover:text-[#A3E635] transition-colors leading-none">
+                  AI Automation
+                </span>
+              </div>
             </Link>
-            <p className="text-zinc-300 text-sm max-w-[260px] leading-relaxed mb-sm">
+
+            <p className="text-zinc-300 text-sm max-w-[260px] leading-relaxed mb-md">
               Automate today. Elevate tomorrow. We help businesses transform,
               automate, and scale with intelligent AI solutions.
             </p>
@@ -122,7 +157,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="w-9 h-9 flex items-center justify-center rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-100 hover:bg-[#84CC16] hover:text-zinc-950 hover:border-[#84CC16] transition-all"
+                  className="w-9 h-9 flex items-center justify-center rounded-lg bg-zinc-900/90 border border-zinc-800 text-zinc-200 hover:bg-[#84CC16] hover:text-zinc-950 hover:border-[#84CC16] hover:-translate-y-0.5 shadow-sm transition-all duration-200"
                 >
                   {s.icon}
                 </a>
@@ -139,6 +174,7 @@ export default function Footer() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
+                    onClick={(e) => handleSamePageNavigation(e, l.href)}
                     className="text-zinc-300 text-sm hover:text-[#A3E635] transition-colors"
                   >
                     {l.label}
@@ -157,6 +193,7 @@ export default function Footer() {
                 <li key={s.href}>
                   <Link
                     href={s.href}
+                    onClick={(e) => handleSamePageNavigation(e, s.href)}
                     className="text-zinc-300 text-sm hover:text-[#A3E635] transition-colors"
                   >
                     {s.label}
@@ -166,19 +203,37 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-zinc-800/90 bg-[#121215] p-5 shadow-[0_12px_30px_rgba(0,0,0,0.45)]">
+          <div className="relative rounded-2xl border border-zinc-800/90 bg-gradient-to-b from-[#131317] to-[#0C0C0E] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-[#84CC16]/35 transition-colors">
             <p className="font-heading font-bold uppercase text-sm text-white mb-sm tracking-wide">
               Get in Touch
             </p>
             <ul className="flex flex-col gap-xs mb-md text-sm text-zinc-300">
-              <li>hello@starelevenai.com</li>
-              <li>+92-343-4379809</li>
+              <li>
+                <a
+                  href="mailto:hello@starelevenai.com"
+                  className="hover:text-[#A3E635] transition-colors"
+                >
+                  hello@starelevenai.com
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://wa.me/923434379809"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#A3E635] transition-colors"
+                >
+                  +92-343-4379809
+                </a>
+              </li>
             </ul>
 
             {status === "success" ? (
-              <p className="text-[#A3E635] text-sm font-medium">
-                Thanks — you&apos;re subscribed!
-              </p>
+              <div className="rounded-lg border border-[#84CC16]/30 bg-[#84CC16]/10 px-3 py-2">
+                <p className="text-[#A3E635] text-sm font-medium">
+                  Thanks — you&apos;re subscribed!
+                </p>
+              </div>
             ) : (
               <form className="flex flex-col gap-xs" onSubmit={handleNewsletterSubmit}>
                 <label htmlFor="newsletter-email" className="text-xs text-zinc-400">
@@ -212,19 +267,21 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-sm pt-md border-t border-zinc-800">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-sm pt-md border-t border-zinc-800/90">
           <p className="text-zinc-400 text-sm">
             &copy; {new Date().getFullYear()} StarEleven AI Automation. All rights reserved.
           </p>
           <div className="flex gap-md">
             <Link
               href="/privacy"
+              onClick={(e) => handleSamePageNavigation(e, "/privacy")}
               className="text-zinc-400 text-sm hover:text-[#A3E635] transition-colors"
             >
               Privacy Policy
             </Link>
             <Link
               href="/terms"
+              onClick={(e) => handleSamePageNavigation(e, "/terms")}
               className="text-zinc-400 text-sm hover:text-[#A3E635] transition-colors"
             >
               Terms of Service
