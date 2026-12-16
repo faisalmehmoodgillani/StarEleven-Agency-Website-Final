@@ -1,9 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
-import { Bot, Workflow, MessageSquare, Database } from "lucide-react";
+import {
+  Bot,
+  Workflow,
+  MessageSquare,
+  Database,
+  CheckCircle2,
+  ArrowRight,
+} from "lucide-react";
 import Button from "@/components/ui/Button";
 import ServiceVisual from "@/components/sections/ServiceVisual";
+import { BOOKING_URL } from "@/lib/integrations";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -12,68 +21,122 @@ const ICON_MAP = { Bot, Workflow, MessageSquare, Database };
 export default function ServiceDetailSection({ service, index }) {
   const Icon = ICON_MAP[service.icon] ?? Bot;
   const isOdd = index % 2 === 1;
-  const bgClass = index % 2 === 0 ? "bg-[#09090B]" : "bg-[#0D0D10]";
+  const bgClass = index % 2 === 0 ? "bg-[#09090B]" : "bg-[#0C0C0F]";
+  const stepNumber = String(index + 1).padStart(2, "0");
 
   return (
     <section
       id={service.id}
-      className={`${bgClass} py-2xl border-b border-zinc-800/80`}
+      aria-labelledby={`${service.id}-heading`}
+      className={`relative ${bgClass} py-2xl border-b border-zinc-800/80 overflow-hidden`}
     >
       <div className="max-w-container mx-auto px-sm md:px-md">
         <div
-          className={`grid grid-cols-1 gap-xl lg:gap-2xl items-center
-            ${isOdd ? "lg:grid-cols-[1fr_1.4fr]" : "lg:grid-cols-[1.4fr_1fr]"}`}
+          className={`grid grid-cols-1 gap-xl lg:gap-2xl items-center ${
+            isOdd ? "lg:grid-cols-[1fr_1.3fr]" : "lg:grid-cols-[1.3fr_1fr]"
+          }`}
         >
+          {/* Narrative & Engineering Specs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, ease: EASE }}
             className={isOdd ? "lg:order-2" : ""}
           >
-            <div className="w-12 h-12 rounded-lg bg-[#84CC16]/10 border border-[#84CC16]/30 flex items-center justify-center mb-md">
-              <Icon className="w-6 h-6 text-[#84CC16]" strokeWidth={1.8} />
+            <div className="flex flex-wrap items-center gap-2.5 mb-md">
+              <div className="w-11 h-11 rounded-xl bg-[#84CC16]/12 border border-[#84CC16]/35 flex items-center justify-center shadow-[0_0_20px_rgba(132,204,22,0.14)]">
+                <Icon className="w-5 h-5 text-[#84CC16]" strokeWidth={1.8} />
+              </div>
+
+              <span className="rounded-lg border border-zinc-800 bg-[#121215] px-2.5 py-1 font-mono text-xs font-bold text-[#A3E635]">
+                {stepNumber}
+              </span>
+
+              {service.badge && (
+                <span className="rounded-full border border-[#84CC16]/35 bg-[#84CC16]/10 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#A3E635]">
+                  {service.badge}
+                </span>
+              )}
+
+              {service.tag && (
+                <span className="rounded-full bg-[#84CC16] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#09090B]">
+                  {service.tag}
+                </span>
+              )}
             </div>
 
-            <h2 className="font-heading font-extrabold uppercase text-2xl sm:text-3xl text-white mb-sm">
+            <h2
+              id={`${service.id}-heading`}
+              className="font-heading font-extrabold uppercase text-2xl sm:text-3xl lg:text-4xl text-white mb-sm leading-[1.1]"
+            >
               {service.title}
             </h2>
+
             <p className="text-zinc-300 text-base leading-relaxed mb-md">
               {service.description}
             </p>
 
-            <ul className="space-y-xs mb-md">
+            {/* Concrete Use-Cases */}
+            <ul className="space-y-2 mb-md">
               {service.useCases.map((useCase) => (
                 <li
                   key={useCase}
-                  className="flex items-start gap-sm text-sm text-zinc-300"
+                  className="flex items-start gap-2.5 text-sm text-zinc-200"
                 >
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#84CC16] shrink-0" />
-                  {useCase}
+                  <CheckCircle2 className="mt-0.5 w-4 h-4 text-[#84CC16] shrink-0" />
+                  <span>{useCase}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="flex flex-wrap gap-xs mb-lg">
+            {/* Benefit & Tech Stack Pills */}
+            <div className="flex flex-wrap gap-2 mb-lg">
               {service.benefits.map((benefit) => (
                 <span
                   key={benefit}
-                  className="text-xs text-zinc-200 bg-[#121215] border border-zinc-800 rounded-full px-sm py-1"
+                  className="text-xs font-medium text-zinc-200 bg-[#121215] border border-zinc-800 rounded-full px-3 py-1"
                 >
                   {benefit}
                 </span>
               ))}
+              {service.stack?.map((tech) => (
+                <span
+                  key={tech}
+                  className="font-mono text-[11px] text-[#A3E635] bg-[#84CC16]/10 border border-[#84CC16]/30 rounded-full px-2.5 py-1"
+                >
+                  {tech}
+                </span>
+              ))}
             </div>
 
-            <Button href="/contact" variant="primary" size="md">
-              {service.ctaText}
-            </Button>
+            <div className="flex flex-wrap items-center gap-sm">
+              <Button
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="primary"
+                size="md"
+                className="shadow-[0_0_24px_rgba(132,204,22,0.25)]"
+              >
+                {service.ctaText}
+              </Button>
+
+              <Link
+                href={`/services/${service.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-800 bg-[#121215] px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:border-[#84CC16]/50 hover:text-[#A3E635] transition-colors"
+              >
+                <span>View Architecture</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
           </motion.div>
 
+          {/* 3D Live Interactive Console */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
             className={isOdd ? "lg:order-1" : ""}
           >
