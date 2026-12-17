@@ -159,7 +159,7 @@ export default function ContactInfo() {
           rel="noopener noreferrer"
           variant="ghost"
           size="sm"
-          className="w-full"
+          className="w-full relative z-10 hover:bg-[#84CC16] hover:!text-[#09090B] hover:border-[#84CC16]"
         >
           Book a Free Call
         </Button>

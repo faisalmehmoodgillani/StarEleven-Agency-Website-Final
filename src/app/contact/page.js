@@ -1,9 +1,6 @@
 import Link from "next/link";
 import {
   ChevronRight,
-  Mail,
-  MessageCircle,
-  Calendar,
   ArrowUpRight,
   Sparkles,
   Clock,
@@ -12,17 +9,14 @@ import {
 } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ContactForm from "@/components/sections/ContactForm";
+import ContactInfo from "@/components/sections/ContactInfo";
 import FaqContact from "@/components/sections/FaqContact";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Button from "@/components/ui/Button";
-import { contactChannels, contactSocials } from "@/data/contact";
+import GlowCard from "@/components/ui/GlowCard";
+import { contactSocials } from "@/data/contact";
 import { BOOKING_URL } from "@/lib/integrations";
-
-const CHANNEL_ICONS = {
-  email: Mail,
-  whatsapp: MessageCircle,
-  booking: Calendar,
-};
 
 export const metadata = {
   title: "Contact StarEleven | Book a Free AI Automation Call",
@@ -61,7 +55,7 @@ export default function ContactPage() {
           contactType: "sales",
           email: "hello@starelevenai.com",
           telephone: "+92-343-4379809",
-          areaServed: ["PK", "US"],
+          areaServed: ["PK", "US", "Worldwide"],
           availableLanguage: ["English", "Urdu"],
         },
       ],
@@ -103,7 +97,7 @@ export default function ContactPage() {
           }}
         />
 
-        {/* 1. Contact Hero + Direct Action Cards */}
+        {/* 1. Contact Hero + Glow Availability Snapshot */}
         <section className="relative overflow-hidden py-2xl bg-[#09090B] border-b border-zinc-800/80">
           <div
             aria-hidden="true"
@@ -142,8 +136,9 @@ export default function ContactPage() {
 
                 <p className="text-zinc-200 text-base sm:text-lg leading-relaxed mb-lg">
                   Tell us what takes up too much of your team&apos;s time—missed
-                  messages, slow follow-ups, or repetitive tasks. Book a free
-                  30-minute call or message us directly on WhatsApp or email.
+                  messages, slow follow-ups, or repetitive tasks. Send a quick
+                  message below, book a free 30-minute call, or chat directly on
+                  WhatsApp.
                 </p>
 
                 <div className="flex flex-wrap items-center gap-sm">
@@ -169,8 +164,8 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* Availability Snapshot Card */}
-              <aside className="cyber-card-3d rounded-2xl p-lg">
+              {/* Hero Availability Card with Mouse-Tracking Glow */}
+              <GlowCard className="p-lg">
                 <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-[#A3E635] mb-sm">
                   Availability &amp; Regions
                 </span>
@@ -183,7 +178,7 @@ export default function ContactPage() {
                         Typical Reply Time
                       </dt>
                       <dd className="font-semibold text-white">
-                        Within a few business hours
+                        Within 24 business hours
                       </dd>
                     </div>
                   </div>
@@ -227,51 +222,47 @@ export default function ContactPage() {
                     </a>
                   ))}
                 </div>
-              </aside>
-            </div>
-
-            {/* 3 Direct Contact Channel Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-md mt-xl pt-xl border-t border-zinc-800/80">
-              {contactChannels.map((channel) => {
-                const Icon = CHANNEL_ICONS[channel.id] || Mail;
-                return (
-                  <a
-                    key={channel.id}
-                    href={channel.href}
-                    target={channel.external ? "_blank" : undefined}
-                    rel={channel.external ? "noopener noreferrer" : undefined}
-                    className="cyber-card-3d rounded-2xl p-lg group flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="w-11 h-11 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center mb-md">
-                        <Icon className="w-5 h-5 text-[#84CC16]" />
-                      </div>
-                      <p className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-1">
-                        {channel.label}
-                      </p>
-                      <h2 className="font-heading text-lg font-bold text-white group-hover:text-[#A3E635] transition-colors mb-1">
-                        {channel.value}
-                      </h2>
-                      <p className="text-xs text-zinc-400 leading-relaxed">
-                        {channel.note}
-                      </p>
-                    </div>
-
-                    <div className="mt-md pt-sm border-t border-zinc-800/80 inline-flex items-center gap-1.5 text-xs font-semibold text-[#A3E635]">
-                      <span>Open {channel.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </div>
-                  </a>
-                );
-              })}
+              </GlowCard>
             </div>
           </div>
         </section>
 
-        {/* 2. Modular Contact FAQ */}
+        {/* 2. Contact Form + Sticky Direct Info (Zero Duplication) */}
+        <section
+          id="contact-form"
+          aria-labelledby="contact-form-heading"
+          className="relative py-2xl bg-[#09090B] border-b border-zinc-800/80"
+        >
+          <div className="max-w-container mx-auto px-sm md:px-md">
+            <div className="mb-xl max-w-2xl">
+              <span className="block text-[#A3E635] text-xs font-mono font-semibold uppercase tracking-[0.18em] mb-xs">
+                Send a Message
+              </span>
+              <h2
+                id="contact-form-heading"
+                className="font-heading font-extrabold uppercase text-3xl sm:text-4xl text-white leading-[1.1] mb-sm"
+              >
+                Tell Us About Your{" "}
+                <span className="text-gradient-lime">Workflow</span>
+              </h2>
+              <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
+                Share the repetitive tasks slowing your team down. We&apos;ll
+                review your message and reply with practical automation ideas
+                within 24 hours.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-xl items-start">
+              <ContactForm />
+              <ContactInfo />
+            </div>
+          </div>
+        </section>
+
+        {/* 3. Modular Contact FAQ (with FAQPage Schema) */}
         <FaqContact />
 
-        {/* 3. Bottom Conversion CTA */}
+        {/* 4. Bottom Conversion CTA */}
         <FinalCTA />
       </main>
 
