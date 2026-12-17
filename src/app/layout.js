@@ -1,8 +1,12 @@
 import Script from "next/script";
+import dynamic from "next/dynamic";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
-import ChatWidget from "@/components/sections/ChatWidget";
 import { getMasterJsonLd } from "@/lib/seo-schemas";
+
+const ChatWidget = dynamic(() => import("@/components/sections/ChatWidget"), {
+  ssr: false,
+});
 
 const heading = Space_Grotesk({
   subsets: ["latin"],
