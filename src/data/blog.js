@@ -1,97 +1,98 @@
 export const blogPosts = [
   {
-    slug: "how-ai-automation-saves-time-for-small-businesses",
-    category: "Guides",
-    title: "5 Simple Ways AI Automation Saves 15+ Hours Every Week",
-    excerpt:
-      "You do not need a big tech team to stop doing repetitive busywork. Here are five practical tasks any growing business can hand off to AI assistants right away.",
-    publishedAt: "2026-12-10",
-    readTime: "4 min read",
+    slug: "ai-automation-agency-pakistan-guide",
+    title: "How Businesses in Pakistan Use AI Automation to Save 20+ Hours Every Week",
+    category: "AI Automation",
+    icon: "workflow",
+    readTime: "6 min read",
+    publishedAt: "2026-12-18",
     author: "StarEleven Team",
-    keyTakeaways: [
-      "Answer common customer questions instantly on WhatsApp and your website—even after hours.",
-      "Capture and qualify new leads automatically before they go cold.",
-      "Draft follow-up emails and book meetings straight onto your calendar.",
+    image: null, // Jab image add karein to yahan "/images/blog/pk-automation.jpg" likh dein
+    excerpt:
+      "A practical guide for businesses in Lahore, Karachi, Islamabad, and Multan on automating WhatsApp leads, CRM updates, and repetitive admin work using AI agents and n8n.",
+    keywords: [
+      "AI automation agency Pakistan",
+      "WhatsApp AI chatbot Pakistan",
+      "n8n workflow automation",
+      "AI agents for business",
     ],
-    sections: [
+    content: [
       {
-        heading: "1. Instant Replies to Common Questions",
-        body: "Most teams answer the same 10 to 15 questions every single day—pricing, timings, delivery status, and booking steps. An AI assistant trained on your business details replies in seconds, 24/7, while handing complex questions to your staff.",
+        heading: "Why Pakistani Businesses Are Moving to AI Automation in 2026",
+        body: "Growing businesses in Lahore, Karachi, Islamabad, and Multan lose hours every day copying leads from WhatsApp and Facebook into spreadsheets, sending manual follow-ups, and answering the same customer questions. AI automation replaces these repetitive tasks with reliable 24/7 workflows that reply instantly and keep every lead tracked.",
       },
       {
-        heading: "2. Qualifying Leads Before You Call",
-        body: "Instead of spending hours calling people who are only browsing, your assistant asks a few friendly questions about their needs, budget, and timeline, then saves the best leads for your team.",
+        heading: "Top 3 Workflows That Deliver Immediate ROI",
+        body: "Start with high-friction daily tasks: (1) Instant WhatsApp & Instagram lead qualification bots that book calls automatically, (2) CRM & Google Sheets auto-sync so no inquiry is ever missed, and (3) Automated invoice reminders and weekly executive reports.",
       },
       {
-        heading: "3. One-Click Meeting Scheduling",
-        body: "Stop going back and forth over messages to find a free time slot. Connect your calendar so qualified prospects can book directly into your open hours.",
-      },
-      {
-        heading: "4. Keeping Customer Records Organized",
-        body: "No more copying names, phone numbers, and notes between WhatsApp, email, and spreadsheets. Automated workflows keep every lead updated in one place.",
-      },
-      {
-        heading: "5. Drafting Follow-Ups With Human Approval",
-        body: "Your assistant prepares personalized follow-up messages and pauses for your one-click approval—so you stay fast without losing the personal touch.",
+        heading: "How Long Does Implementation Take?",
+        body: "Most practical AI workflows go live within 1 to 2 weeks. At StarEleven, we build directly around your existing tools—WhatsApp Business, Google Sheets, HubSpot, and n8n—so your team doesn't have to learn complicated software.",
       },
     ],
   },
   {
-    slug: "whatsapp-ai-chatbot-guide-for-pakistani-businesses",
-    category: "Pakistan",
-    title: "WhatsApp AI Chatbots for Pakistani Businesses: What Actually Works",
-    excerpt:
-      "How businesses in Lahore, Karachi, Islamabad, and Multan use safe WhatsApp automation in English, Urdu, and Roman Urdu to stop losing leads.",
-    publishedAt: "2026-12-04",
+    slug: "ai-agents-vs-chatbots-for-usa-b2b-teams",
+    title: "AI Agents vs. Traditional Chatbots: What US B2B Teams Actually Need",
+    category: "AI Agents",
+    icon: "bot",
     readTime: "5 min read",
+    publishedAt: "2026-12-18",
     author: "StarEleven Team",
-    keyTakeaways: [
-      "Use the official WhatsApp Business Cloud API to keep your business number safe.",
-      "Support English, Urdu, and Roman Urdu so buyers feel understood immediately.",
-      "Connect chat replies directly to your orders, calendar, or CRM.",
+    image: null,
+    excerpt:
+      "Traditional chatbots only answer scripted FAQs. Learn how modern AI agents qualify leads, update CRMs, and execute multi-step workflows for US B2B companies.",
+    keywords: [
+      "AI agents vs chatbots",
+      "AI automation agency USA",
+      "B2B lead qualification AI",
+      "custom AI agents",
     ],
-    sections: [
+    content: [
       {
-        heading: "Why Safe Setup Matters",
-        body: "Many businesses try cheap, unofficial scripts that put their main WhatsApp number at risk. Building on the official WhatsApp Business Cloud API keeps your account reliable and ready to scale.",
+        heading: "The Key Difference Between a Chatbot and an AI Agent",
+        body: "A traditional chatbot follows rigid if/then rules and breaks when a customer asks an unexpected question. An AI agent understands intent, pulls answers from your private company knowledge base, and takes real actions—like booking a calendar slot, updating your CRM, or drafting a tailored follow-up email.",
       },
       {
-        heading: "Speaking Your Customer's Language",
-        body: "In Pakistan, customers naturally switch between English, Urdu, and Roman Urdu. A well-trained assistant understands all three and replies clearly using your verified prices and policies.",
+        heading: "Where US B2B Teams See the Biggest Time Savings",
+        body: "Inbound lead routing, SDR research, ticket triage, and onboarding checklists are where AI agents outperform basic bots. Teams working across EST and PST time zones capture more qualified pipeline without adding extra headcount.",
       },
       {
-        heading: "Turning Chats Into Confirmed Bookings & Orders",
-        body: "A great chatbot does more than say hello. It confirms cash-on-delivery orders, shares location or payment plan details, books clinic or site visits, and alerts your team when a buyer is ready.",
+        heading: "Keeping Your Data Private and Under Control",
+        body: "Unlike public tools that expose sensitive client records, custom AI agents built on private workspaces keep your documents isolated, auditable, and strictly under your team's permissions.",
       },
     ],
   },
   {
-    slug: "private-ai-workspace-vs-regular-chat-tools",
-    category: "Platform",
-    title: "Private AI Workspace vs. Regular Chat Tools: Which Does Your Team Need?",
-    excerpt:
-      "Regular chat apps are great for quick ideas, but growing teams need separate client workspaces, connected email and calendar, and built-in approval controls.",
-    publishedAt: "2026-11-28",
-    readTime: "4 min read",
+    slug: "private-rag-knowledge-base-for-business",
+    title: "What Is a Private RAG System? Turning Company Docs Into an Instant AI Assistant",
+    category: "RAG Systems",
+    icon: "database",
+    readTime: "7 min read",
+    publishedAt: "2026-12-18",
     author: "StarEleven Team",
-    keyTakeaways: [
-      "Keep every client's documents and customer details completely separate.",
-      "Connect Gmail and Google Calendar so AI helps inside your daily tools.",
-      "Review and approve important actions in one click before anything is sent.",
+    image: null,
+    excerpt:
+      "Stop wasting time digging through PDFs, SOPs, and Slack threads. Learn how Retrieval-Augmented Generation (RAG) gives your team accurate, cited answers from your own data.",
+    keywords: [
+      "private RAG system",
+      "AI knowledge base for business",
+      "custom AI workspace",
+      "Retrieval-Augmented Generation",
     ],
-    sections: [
+    content: [
       {
-        heading: "The Problem With Copy-Paste AI",
-        body: "When your team relies on personal chat accounts, company pricing, customer notes, and client files get scattered across tabs. Nobody knows which prompt is current, and mistakes are easy to copy and send.",
+        heading: "What Is RAG in Simple Terms?",
+        body: "Retrieval-Augmented Generation (RAG) connects an AI model directly to your company's internal documents—SOPs, PDFs, pricing sheets, and onboarding manuals. When your team asks a question, the AI retrieves the exact relevant passage and answers using only your verified data.",
       },
       {
-        heading: "Why Separate Workspaces Win",
-        body: "A private AI workspace gives each business or client its own clean space. Your team gets clear roles, ready-made industry assistants, and full control over what gets sent.",
+        heading: "Why It Solves AI Hallucinations",
+        body: "Standard AI tools guess when they don't know your company policies. A private RAG system stays grounded in your actual files, reducing made-up answers and letting you verify every response.",
+      },
+      {
+        heading: "Best Use Cases for Growing Teams",
+        body: "Customer support reps get instant policy answers, new hires onboard faster without interrupting managers, and sales teams pull accurate pricing and case studies in seconds.",
       },
     ],
   },
 ];
-
-export function getBlogPostBySlug(slug) {
-  return blogPosts.find((post) => post.slug === slug) ?? null;
-}
