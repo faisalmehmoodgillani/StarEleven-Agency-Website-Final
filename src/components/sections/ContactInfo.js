@@ -103,7 +103,9 @@ export default function ContactInfo() {
         </h3>
         <div className="flex flex-col gap-sm">
           <a
-            href="mailto:hello@starelevenai.com"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@starelevenai.com"
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex items-center gap-sm group"
           >
             <IconGlowCircle>
