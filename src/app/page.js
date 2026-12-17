@@ -1,19 +1,26 @@
+import dynamic from "next/dynamic";
 import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
 import TrustBar from "@/components/sections/TrustBar";
-import ServicesOverview from "@/components/sections/ServicesOverview";
-import ProductSpotlight from "@/components/sections/ProductSpotlight";
-// import RegionalHubs from "@/components/sections/RegionalHubs";
-import HowItWorks from "@/components/sections/HowItWorks";
-import WhyChooseUs from "@/components/sections/WhyChooseUs";
-import Testimonials from "@/components/sections/Testimonials";
-import FAQ from "@/components/sections/FAQ";
-import FinalCTA from "@/components/sections/FinalCTA";
+
+// Below-the-fold sections lazy-loaded to reduce initial JS execution & TBT
+const ServicesOverview = dynamic(
+  () => import("@/components/sections/ServicesOverview")
+);
+const ProductSpotlight = dynamic(
+  () => import("@/components/sections/ProductSpotlight")
+);
+const HowItWorks = dynamic(() => import("@/components/sections/HowItWorks"));
+const WhyChooseUs = dynamic(() => import("@/components/sections/WhyChooseUs"));
+const Testimonials = dynamic(
+  () => import("@/components/sections/Testimonials")
+);
+const FAQ = dynamic(() => import("@/components/sections/FAQ"));
+const FinalCTA = dynamic(() => import("@/components/sections/FinalCTA"));
+const Footer = dynamic(() => import("@/components/layout/Footer"));
 
 export const metadata = {
-  title:
-    "StarEleven | AI Automation Agency & Multi-Tenant AI Workforce OS",
+  title: "StarEleven | AI Automation Agency & Multi-Tenant AI Workforce OS",
   description:
     "StarEleven builds custom AI agents, n8n and LangGraph workflow automation, 24/7 WhatsApp and web chatbots, RAG knowledge bases, and isolated multi-tenant AI workspaces for growing businesses worldwide.",
   keywords: [
@@ -31,7 +38,8 @@ export const metadata = {
     canonical: "https://starelevenai.com",
   },
   openGraph: {
-    title: "StarEleven — Custom AI Agents, Workflow Automation & AI Workforce OS",
+    title:
+      "StarEleven — Custom AI Agents, Workflow Automation & AI Workforce OS",
     description:
       "Deploy production-grade AI agents, 24/7 WhatsApp & web automation, and AES-256 isolated AI workspaces to scale operations without adding headcount.",
     url: "https://starelevenai.com",
@@ -62,7 +70,6 @@ export default function Home() {
         <TrustBar />
         <ServicesOverview />
         <ProductSpotlight />
-        {/* <RegionalHubs /> */}
         <HowItWorks />
         <WhyChooseUs />
         <Testimonials />
