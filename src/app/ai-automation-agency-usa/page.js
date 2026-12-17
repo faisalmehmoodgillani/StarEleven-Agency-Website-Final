@@ -19,6 +19,7 @@ import ProductBridgeCard from "@/components/sections/ProductBridgeCard";
 import FaqUsa from "@/components/sections/FaqUsa";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Button from "@/components/ui/Button";
+import GlowCard from "@/components/ui/GlowCard";
 import { services } from "@/data/services";
 import {
   usaStats,
@@ -32,15 +33,19 @@ const ICON_MAP = { Bot, Workflow, MessageSquare, Database };
 
 export const metadata = {
   title:
-    "AI Automation Agency for US Businesses | Custom Agents, n8n & RAG — StarEleven",
+    "AI Automation Agency for US Businesses | Custom AI Agents, n8n & RAG — StarEleven",
   description:
-    "StarEleven is an AI automation agency serving US businesses with custom LangGraph AI agents, n8n workflow automation, 24/7 lead & support chatbots, and private RAG knowledge bases with EST/PST overlap.",
+    "StarEleven is an AI automation agency serving US businesses with custom LangGraph AI agents, n8n workflow automation, 24/7 AI lead & support chatbots, HubSpot/GoHighLevel sync, and private RAG knowledge bases with EST/PST overlap.",
   keywords: [
     "AI Automation Agency USA",
-    "Custom AI Agents US Businesses",
-    "n8n Workflow Automation Agency USA",
-    "Private RAG Knowledge Base USA",
-    "AI Lead Qualification Automation",
+    "AI Automation Agency for Small Businesses USA",
+    "Custom AI Agent Development Agency USA",
+    "LangGraph AI Agents USA",
+    "n8n Workflow Automation Consultant USA",
+    "GoHighLevel AI Automation Agency",
+    "HubSpot AI Lead Qualification Automation",
+    "Private RAG Knowledge Base Enterprise",
+    "B2B AI Automation Services United States",
     "StarEleven USA",
   ],
   alternates: {
@@ -105,7 +110,6 @@ export default function UsaAgencyPage() {
       <Header />
 
       <main className="bg-[#09090B] text-zinc-100 pt-16 md:pt-20 overflow-x-clip selection:bg-[#84CC16]/30 selection:text-[#A3E635]">
-        {/* Structured Data for Search Engines & AI Answer Engines */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -131,7 +135,6 @@ export default function UsaAgencyPage() {
           />
 
           <div className="relative z-10 max-w-container mx-auto px-sm md:px-md">
-            {/* Breadcrumb */}
             <nav
               aria-label="Breadcrumb"
               className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-zinc-400 mb-md"
@@ -159,7 +162,6 @@ export default function UsaAgencyPage() {
                   <span className="text-gradient-lime">US Businesses</span>
                 </h1>
 
-                {/* Direct Answer-First Lead Paragraph for AEO / GEO */}
                 <p className="text-zinc-200 text-base sm:text-lg leading-relaxed mb-lg">
                   <strong className="font-semibold text-white">
                     StarEleven is an AI automation agency serving US businesses
@@ -190,8 +192,8 @@ export default function UsaAgencyPage() {
                 </div>
               </div>
 
-              {/* US Collaboration & Security Snapshot Card */}
-              <aside className="cyber-card-3d rounded-2xl p-lg">
+              {/* US Collaboration & Security Snapshot Card with Cursor Glow */}
+              <GlowCard className="p-lg">
                 <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-[#A3E635] mb-sm">
                   US Collaboration Snapshot
                 </span>
@@ -228,7 +230,8 @@ export default function UsaAgencyPage() {
                         Stack Compatibility
                       </dt>
                       <dd className="font-semibold text-white">
-                        HubSpot, GoHighLevel, Slack, Google Workspace, n8n &amp; REST APIs
+                        HubSpot, GoHighLevel, Slack, Google Workspace, n8n &amp;
+                        REST APIs
                       </dd>
                     </div>
                   </div>
@@ -244,16 +247,13 @@ export default function UsaAgencyPage() {
                     <span>Pakistan Hub</span>
                   </Link>
                 </div>
-              </aside>
+              </GlowCard>
             </div>
 
-            {/* 4 Key Benchmark Metrics */}
+            {/* 4 Key Benchmark Metrics with Cursor Glow */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md mt-xl pt-xl border-t border-zinc-800/80">
               {usaStats.map((stat) => (
-                <div
-                  key={stat.id}
-                  className="cyber-card-3d rounded-2xl p-md sm:p-lg"
-                >
+                <GlowCard key={stat.id} className="p-md sm:p-lg">
                   <p className="font-heading font-extrabold text-2xl sm:text-3xl text-gradient-lime mb-1">
                     {stat.value}
                   </p>
@@ -263,13 +263,13 @@ export default function UsaAgencyPage() {
                   <p className="text-xs text-zinc-400 leading-relaxed">
                     {stat.detail}
                   </p>
-                </div>
+                </GlowCard>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 2. High-ROI Use Cases for US Businesses */}
+        {/* 2. High-ROI Use Cases for US Businesses with Cursor Glow */}
         <section className="py-2xl bg-[#0C0C0F] border-b border-zinc-800/80">
           <div className="max-w-container mx-auto px-sm md:px-md">
             <div className="mb-xl max-w-2xl">
@@ -288,54 +288,53 @@ export default function UsaAgencyPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
               {usaIndustries.map((ind, idx) => (
-                <article
-                  key={ind.id}
-                  className="cyber-card-3d rounded-2xl p-lg flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-sm">
-                      <span className="rounded-lg border border-[#84CC16]/40 bg-[#84CC16]/12 px-2.5 py-0.5 font-mono text-xs font-bold text-[#A3E635]">
-                        0{idx + 1}
-                      </span>
-                      <span className="font-mono text-[11px] text-zinc-400">
-                        {ind.techSpec}
-                      </span>
+                <GlowCard key={ind.id} className="p-lg">
+                  <div className="flex flex-col justify-between h-full">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-sm">
+                        <span className="rounded-lg border border-[#84CC16]/40 bg-[#84CC16]/12 px-2.5 py-0.5 font-mono text-xs font-bold text-[#A3E635]">
+                          0{idx + 1}
+                        </span>
+                        <span className="font-mono text-[11px] text-zinc-400">
+                          {ind.techSpec}
+                        </span>
+                      </div>
+
+                      <h3 className="font-heading text-xl font-bold text-[#A3E635] mb-xs">
+                        {ind.title}
+                      </h3>
+
+                      <p className="text-xs font-mono text-zinc-400 mb-sm">
+                        Bottleneck: {ind.problem}
+                      </p>
+
+                      <p className="text-zinc-200 text-sm leading-relaxed">
+                        {ind.solution}
+                      </p>
                     </div>
 
-                    <h3 className="font-heading text-xl font-bold text-white mb-xs">
-                      {ind.title}
-                    </h3>
-
-                    <p className="text-xs font-mono text-zinc-400 mb-sm">
-                      Bottleneck: {ind.problem}
-                    </p>
-
-                    <p className="text-zinc-200 text-sm leading-relaxed">
-                      {ind.solution}
-                    </p>
+                    <div className="mt-md pt-sm border-t border-zinc-800/80 flex items-center justify-between">
+                      <span className="text-xs font-semibold text-[#A3E635]">
+                        Milestone-Based Delivery
+                      </span>
+                      <a
+                        href={BOOKING_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-[#A3E635] transition-colors"
+                      >
+                        <span>Scope This Workflow</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
-
-                  <div className="mt-md pt-sm border-t border-zinc-800/80 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#A3E635]">
-                      Milestone-Based Delivery
-                    </span>
-                    <a
-                      href={BOOKING_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-[#A3E635] transition-colors"
-                    >
-                      <span>Scope This Workflow</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </article>
+                </GlowCard>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 3. Core Services Available for US Teams */}
+        {/* 3. Core Services Available for US Teams with Cursor Glow */}
         <section className="py-2xl bg-[#09090B] border-b border-zinc-800/80">
           <div className="max-w-container mx-auto px-sm md:px-md">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-md mb-xl">
@@ -361,37 +360,36 @@ export default function UsaAgencyPage() {
               {services.map((svc) => {
                 const Icon = ICON_MAP[svc.icon] ?? Bot;
                 return (
-                  <article
-                    key={svc.id}
-                    className="cyber-card-3d rounded-2xl p-lg flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="w-11 h-11 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center mb-md">
-                        <Icon className="w-5 h-5 text-[#84CC16]" />
+                  <GlowCard key={svc.id} className="p-lg">
+                    <div className="flex flex-col justify-between h-full">
+                      <div>
+                        <div className="w-11 h-11 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center mb-md">
+                          <Icon className="w-5 h-5 text-[#84CC16]" />
+                        </div>
+                        <h3 className="font-heading text-lg font-bold text-white mb-xs">
+                          {svc.title}
+                        </h3>
+                        <p className="text-zinc-300 text-sm leading-relaxed mb-md">
+                          {svc.description}
+                        </p>
                       </div>
-                      <h3 className="font-heading text-lg font-bold text-white mb-xs">
-                        {svc.title}
-                      </h3>
-                      <p className="text-zinc-300 text-sm leading-relaxed mb-md">
-                        {svc.description}
-                      </p>
-                    </div>
 
-                    <Link
-                      href={`/services/${svc.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#A3E635] hover:text-white transition-colors"
-                    >
-                      <span>Explore {svc.title}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </article>
+                      <Link
+                        href={`/services/${svc.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#A3E635] hover:text-white transition-colors"
+                      >
+                        <span>Explore {svc.title}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </GlowCard>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* 4. Comparison Table (AEO / GEO Decision Matrix) */}
+        {/* 4. Comparison Table with Cursor Glow */}
         <section className="py-2xl bg-[#0C0C0F] border-b border-zinc-800/80">
           <div className="max-w-container mx-auto px-sm md:px-md">
             <div className="mb-xl max-w-2xl">
@@ -408,44 +406,46 @@ export default function UsaAgencyPage() {
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-[#121215]/90">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-zinc-800 bg-[#16161B]">
-                    <th className="p-md font-mono text-xs uppercase tracking-wider text-zinc-400">
-                      Capability
-                    </th>
-                    <th className="p-md font-mono text-xs uppercase tracking-wider text-zinc-400">
-                      Traditional Overhead
-                    </th>
-                    <th className="p-md font-mono text-xs uppercase tracking-wider text-[#A3E635]">
-                      StarEleven Custom Build
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-zinc-800/80 text-sm">
-                  {usaComparisonRows.map((row) => (
-                    <tr key={row.criteria} className="hover:bg-zinc-900/40">
-                      <td className="p-md font-semibold text-white">
-                        {row.criteria}
-                      </td>
-                      <td className="p-md text-zinc-400">
-                        <span className="inline-flex items-center gap-2">
-                          <XCircle className="w-4 h-4 text-zinc-600 shrink-0" />
-                          <span>{row.traditionalAgency}</span>
-                        </span>
-                      </td>
-                      <td className="p-md text-zinc-100 font-medium">
-                        <span className="inline-flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0" />
-                          <span>{row.stareleven}</span>
-                        </span>
-                      </td>
+            <GlowCard className="overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-zinc-800 bg-[#16161B]">
+                      <th className="p-md font-mono text-xs uppercase tracking-wider text-zinc-400">
+                        Capability
+                      </th>
+                      <th className="p-md font-mono text-xs uppercase tracking-wider text-zinc-400">
+                        Traditional Overhead
+                      </th>
+                      <th className="p-md font-mono text-xs uppercase tracking-wider text-[#A3E635]">
+                        StarEleven Custom Build
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-800/80 text-sm">
+                    {usaComparisonRows.map((row) => (
+                      <tr key={row.criteria} className="hover:bg-zinc-900/40">
+                        <td className="p-md font-semibold text-white">
+                          {row.criteria}
+                        </td>
+                        <td className="p-md text-zinc-400">
+                          <span className="inline-flex items-center gap-2">
+                            <XCircle className="w-4 h-4 text-zinc-600 shrink-0" />
+                            <span>{row.traditionalAgency}</span>
+                          </span>
+                        </td>
+                        <td className="p-md text-zinc-100 font-medium">
+                          <span className="inline-flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0" />
+                            <span>{row.stareleven}</span>
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </GlowCard>
           </div>
         </section>
 
@@ -455,7 +455,7 @@ export default function UsaAgencyPage() {
           serviceTitle="AI Automation"
         />
 
-        {/* 6. Modular USA FAQ Accordion Section */}
+        {/* 6. Modular USA FAQ Accordion Section with Cursor Glow */}
         <FaqUsa />
 
         {/* 7. Bottom Conversion CTA */}

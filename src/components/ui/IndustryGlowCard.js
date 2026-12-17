@@ -26,7 +26,7 @@ export default function IndustryGlowCard({ ind, idx, bookingUrl }) {
           </span>
         </div>
 
-        <h3 className="font-heading text-xl font-bold text-white mb-xs">
+        <h3 className="font-heading text-xl font-bold text-[#A3E635] mb-xs">
           {ind.title}
         </h3>
 

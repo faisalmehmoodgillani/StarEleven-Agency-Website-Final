@@ -4,12 +4,21 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Cpu, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { useCursorGlow } from "@/components/ui/useCursorGlow";
+import CardGlowLayers from "@/components/ui/CardGlowLayers";
 import { BOOKING_URL } from "@/lib/integrations";
 
 const EASE = [0.16, 1, 0.3, 1];
 
 export default function ProductBridgeCard({ saasModule, serviceTitle }) {
+  const { ref, onMouseMove } = useCursorGlow();
+
   if (!saasModule) return null;
+
+  const hasDash = saasModule.headline?.includes("—");
+  const [firstPart, secondPart] = hasDash
+    ? saasModule.headline.split("—")
+    : [saasModule.headline, ""];
 
   return (
     <section
@@ -18,13 +27,18 @@ export default function ProductBridgeCard({ saasModule, serviceTitle }) {
     >
       <div className="max-w-container mx-auto px-sm md:px-md">
         <motion.div
+          ref={ref}
+          onMouseMove={onMouseMove}
+          style={{ "--mouse-x": "50%", "--mouse-y": "50%" }}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="relative overflow-hidden rounded-3xl border border-[#84CC16]/35 bg-gradient-to-br from-[#141A10] via-[#121215] to-[#09090B] p-lg sm:p-xl shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
+          className="group relative overflow-hidden rounded-3xl border border-[#84CC16]/35 bg-gradient-to-br from-[#141A10] via-[#121215] to-[#09090B] p-lg sm:p-xl shadow-[0_24px_60px_rgba(0,0,0,0.75)] transition-all duration-300 ease-brand hover:border-[#84CC16]/55"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-lg items-center">
+          <CardGlowLayers />
+
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[1.45fr_1fr] gap-lg items-center">
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#84CC16]/45 bg-[#84CC16]/12 px-3 py-1 mb-sm">
                 <Cpu className="w-3.5 h-3.5 text-[#84CC16]" />
@@ -37,7 +51,16 @@ export default function ProductBridgeCard({ saasModule, serviceTitle }) {
                 id="saas-bridge-heading"
                 className="font-heading font-extrabold uppercase text-2xl sm:text-3xl text-white mb-xs leading-[1.12]"
               >
-                {saasModule.headline}
+                {hasDash ? (
+                  <>
+                    {firstPart.trim()} —{" "}
+                    <span className="text-gradient-lime">
+                      {secondPart.trim()}
+                    </span>
+                  </>
+                ) : (
+                  saasModule.headline
+                )}
               </h2>
 
               <p className="text-zinc-300 text-sm sm:text-base leading-relaxed mb-md max-w-2xl">
