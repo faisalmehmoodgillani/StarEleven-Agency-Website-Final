@@ -11,10 +11,17 @@ import {
 } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import FounderAndTeam from "@/components/sections/FounderAndTeam";
 import FaqAbout from "@/components/sections/FaqAbout";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Button from "@/components/ui/Button";
-import { aboutStats, aboutPrinciples, aboutApproach } from "@/data/about";
+import GlowCard from "@/components/ui/GlowCard";
+import {
+  aboutStats,
+  aboutPrinciples,
+  aboutApproach,
+  founder,
+} from "@/data/about";
 import { BOOKING_URL } from "@/lib/integrations";
 
 const PRINCIPLE_ICONS = [Target, Sparkles, Users, ShieldCheck];
@@ -61,6 +68,20 @@ export default function AboutPage() {
     },
   };
 
+  const founderSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: founder.name,
+    jobTitle: founder.role,
+    url: canonicalUrl,
+    sameAs: founder.linkedin ? [founder.linkedin] : [],
+    worksFor: {
+      "@type": "Organization",
+      name: "StarEleven",
+      url: "https://starelevenai.com",
+    },
+  };
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -88,6 +109,10 @@ export default function AboutPage() {
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema) }}
         />
         <script
           type="application/ld+json"
@@ -164,13 +189,10 @@ export default function AboutPage() {
               </div>
             </div>
 
-            {/* 4 Key Stats */}
+            {/* 4 Key Stats with Cursor Glow */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md mt-xl pt-xl border-t border-zinc-800/80">
               {aboutStats.map((stat) => (
-                <div
-                  key={stat.id}
-                  className="cyber-card-3d rounded-2xl p-md sm:p-lg"
-                >
+                <GlowCard key={stat.id} className="p-md sm:p-lg">
                   <p className="font-heading font-extrabold text-2xl sm:text-3xl text-gradient-lime mb-1">
                     {stat.value}
                   </p>
@@ -180,13 +202,13 @@ export default function AboutPage() {
                   <p className="text-xs text-zinc-400 leading-relaxed">
                     {stat.detail}
                   </p>
-                </div>
+                </GlowCard>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 2. Core Principles */}
+        {/* 2. Core Principles with Cursor Glow */}
         <section className="py-2xl bg-[#0C0C0F] border-b border-zinc-800/80">
           <div className="max-w-container mx-auto px-sm md:px-md">
             <div className="mb-xl max-w-2xl">
@@ -203,10 +225,7 @@ export default function AboutPage() {
               {aboutPrinciples.map((item, idx) => {
                 const Icon = PRINCIPLE_ICONS[idx % PRINCIPLE_ICONS.length];
                 return (
-                  <article
-                    key={item.id}
-                    className="cyber-card-3d rounded-2xl p-lg"
-                  >
+                  <GlowCard key={item.id} className="p-lg">
                     <div className="w-11 h-11 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center mb-md">
                       <Icon className="w-5 h-5 text-[#84CC16]" />
                     </div>
@@ -216,14 +235,14 @@ export default function AboutPage() {
                     <p className="text-zinc-300 text-sm leading-relaxed">
                       {item.summary}
                     </p>
-                  </article>
+                  </GlowCard>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* 3. How We Work With You */}
+        {/* 3. How We Work With You with Cursor Glow */}
         <section className="py-2xl bg-[#09090B] border-b border-zinc-800/80">
           <div className="max-w-container mx-auto px-sm md:px-md">
             <div className="mb-xl max-w-2xl">
@@ -238,10 +257,7 @@ export default function AboutPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md">
               {aboutApproach.map((item) => (
-                <article
-                  key={item.step}
-                  className="cyber-card-3d rounded-2xl p-lg"
-                >
+                <GlowCard key={item.step} className="p-lg">
                   <span className="inline-block rounded-lg border border-[#84CC16]/40 bg-[#84CC16]/12 px-2.5 py-0.5 font-mono text-xs font-bold text-[#A3E635] mb-sm">
                     STEP {item.step}
                   </span>
@@ -251,59 +267,60 @@ export default function AboutPage() {
                   <p className="text-zinc-300 text-sm leading-relaxed">
                     {item.detail}
                   </p>
-                </article>
+                </GlowCard>
               ))}
             </div>
 
-            {/* Regional Hub Links */}
+            {/* Regional Hub Links with Cursor Glow */}
             <div className="mt-xl grid grid-cols-1 md:grid-cols-2 gap-md">
-              <Link
-                href="/ai-automation-agency-pakistan"
-                className="cyber-card-3d rounded-2xl p-lg flex items-center justify-between gap-md group"
-              >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center shrink-0">
-                    <MapPin className="w-5 h-5 text-[#84CC16]" />
+              <Link href="/ai-automation-agency-pakistan" className="block group">
+                <GlowCard className="p-lg flex items-center justify-between gap-md">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center shrink-0">
+                      <MapPin className="w-5 h-5 text-[#84CC16]" />
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-lg font-bold text-white group-hover:text-[#A3E635] transition-colors">
+                        StarEleven Pakistan
+                      </h3>
+                      <p className="text-xs text-zinc-400">
+                        Lahore, Karachi, Islamabad, Multan &amp; export agencies
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-white group-hover:text-[#A3E635] transition-colors">
-                      StarEleven Pakistan
-                    </h3>
-                    <p className="text-xs text-zinc-400">
-                      Lahore, Karachi, Islamabad, Multan &amp; export agencies
-                    </p>
-                  </div>
-                </div>
-                <ArrowRight className="w-5 h-5 text-[#84CC16] shrink-0" />
+                  <ArrowRight className="w-5 h-5 text-[#84CC16] shrink-0" />
+                </GlowCard>
               </Link>
 
-              <Link
-                href="/ai-automation-agency-usa"
-                className="cyber-card-3d rounded-2xl p-lg flex items-center justify-between gap-md group"
-              >
-                <div className="flex items-center gap-3.5">
-                  <div className="w-10 h-10 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center shrink-0">
-                    <Globe2 className="w-5 h-5 text-[#84CC16]" />
+              <Link href="/ai-automation-agency-usa" className="block group">
+                <GlowCard className="p-lg flex items-center justify-between gap-md">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center shrink-0">
+                      <Globe2 className="w-5 h-5 text-[#84CC16]" />
+                    </div>
+                    <div>
+                      <h3 className="font-heading text-lg font-bold text-white group-hover:text-[#A3E635] transition-colors">
+                        StarEleven USA
+                      </h3>
+                      <p className="text-xs text-zinc-400">
+                        US B2B teams with EST &amp; PST overlap hours
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-white group-hover:text-[#A3E635] transition-colors">
-                      StarEleven USA
-                    </h3>
-                    <p className="text-xs text-zinc-400">
-                      US B2B teams with EST &amp; PST overlap hours
-                    </p>
-                  </div>
-                </div>
-                <ArrowRight className="w-5 h-5 text-[#84CC16] shrink-0" />
+                  <ArrowRight className="w-5 h-5 text-[#84CC16] shrink-0" />
+                </GlowCard>
               </Link>
             </div>
           </div>
         </section>
 
-        {/* 4. Modular About FAQ */}
+        {/* 4. Founder & Team Section */}
+        <FounderAndTeam />
+
+        {/* 5. Modular About FAQ */}
         <FaqAbout />
 
-        {/* 5. Bottom Conversion CTA */}
+        {/* 6. Bottom Conversion CTA */}
         <FinalCTA />
       </main>
 

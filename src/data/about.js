@@ -105,3 +105,44 @@ export const aboutFaqs = [
       "Our core team operates from Pakistan with active service hubs for Lahore, Karachi, Islamabad, and Multan—while partnering seamlessly with US-based businesses during EST and PST overlap hours.",
   },
 ];
+
+export const founder = {
+  name: "Faisal Mehmood",
+  role: "Founder & CEO — AI Automation Architect",
+  location: "Pakistan (Serving USA & Worldwide)",
+  image: "/images/founder.jpg",
+  bio: "Building custom AI agents, n8n workflow automations, and RAG systems that help growing businesses eliminate repetitive work and capture every lead.",
+  linkedin: "https://www.linkedin.com/in/faisalmehmoodgillani/",
+  highlights: [
+    "Custom AI Agents & Chatbots",
+    "n8n Workflow Automation",
+    "USA & Pakistan Client Operations",
+  ],
+};
+
+export const teamMembers = [
+  // {
+  //   id: "member-1",
+  //   name: "Team Member 1",
+  //   role: "AI Engineer",
+  //   image: "/images/team-1.jpg",
+  //   bio: "Specializes in LLM integrations, RAG knowledge bases, and prompt engineering.",
+  //   linkedin: "https://linkedin.com/in/member-1",
+  // },
+  // {
+  //   id: "member-2",
+  //   name: "Team Member 2",
+  //   role: "Automation Specialist",
+  //   image: "/images/team-2.jpg",
+  //   bio: "Builds reliable n8n, CRM, and WhatsApp automation workflows for daily operations.",
+  //   linkedin: "https://linkedin.com/in/member-2",
+  // },
+  // {
+  //   id: "member-3",
+  //   name: "Team Member 3",
+  //   role: "Full-Stack Developer",
+  //   image: "/images/team-3.jpg",
+  //   bio: "Develops fast Next.js frontends, APIs, and custom client dashboards.",
+  //   linkedin: "https://linkedin.com/in/member-3",
+  // },
+];
