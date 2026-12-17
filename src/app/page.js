@@ -20,28 +20,29 @@ const FinalCTA = dynamic(() => import("@/components/sections/FinalCTA"));
 const Footer = dynamic(() => import("@/components/layout/Footer"));
 
 export const metadata = {
-  title: "StarEleven | AI Automation Agency & Multi-Tenant AI Workforce OS",
+  title: "StarEleven | AI Automation Agency & AI Workforce OS",
   description:
-    "StarEleven builds custom AI agents, n8n and LangGraph workflow automation, 24/7 WhatsApp and web chatbots, RAG knowledge bases, and isolated multi-tenant AI workspaces for growing businesses worldwide.",
+    "StarEleven builds custom AI agents, n8n workflow automation, 24/7 WhatsApp chatbots, and RAG systems for businesses in the USA, Pakistan & worldwide.",
   keywords: [
     "AI Automation Agency",
+    "AI Automation Agency USA",
+    "AI Automation Agency Pakistan",
     "Custom AI Agents",
-    "Workflow Automation",
-    "n8n Automation Agency",
+    "AI Agent SaaS Platform",
+    "Multi-Tenant AI Workforce OS",
+    "n8n Workflow Automation",
     "LangGraph Multi-Agent Systems",
-    "RAG Knowledge Base Development",
     "WhatsApp AI Chatbot",
-    "Multi-Tenant AI SaaS",
+    "RAG Knowledge Base Development",
     "StarEleven AI",
   ],
   alternates: {
     canonical: "https://starelevenai.com",
   },
   openGraph: {
-    title:
-      "StarEleven — Custom AI Agents, Workflow Automation & AI Workforce OS",
+    title: "StarEleven | AI Automation Agency & AI Workforce OS",
     description:
-      "Deploy production-grade AI agents, 24/7 WhatsApp & web automation, and AES-256 isolated AI workspaces to scale operations without adding headcount.",
+      "Deploy custom AI agents, 24/7 WhatsApp & web chatbots, RAG knowledge bases, and isolated AI workspaces to scale operations without adding headcount.",
     url: "https://starelevenai.com",
     siteName: "StarEleven",
     type: "website",
@@ -50,7 +51,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "StarEleven | AI Automation Agency & AI Workforce OS",
     description:
-      "Custom AI agents, workflow automation, RAG systems, and multi-tenant AI workspaces engineered around how your business runs.",
+      "Custom AI agents, n8n workflow automation, RAG systems, and multi-tenant AI workspaces for businesses in the USA, Pakistan & worldwide.",
   },
 };
 
