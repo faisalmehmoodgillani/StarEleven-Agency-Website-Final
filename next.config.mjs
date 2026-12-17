@@ -1,6 +1,9 @@
 // next.config.mjs — Redirect www -> non-www to match Google's live canonical
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    inlineCss: true,
+  },
   trailingSlash: false,
   images: {
     formats: ["image/avif", "image/webp"],
