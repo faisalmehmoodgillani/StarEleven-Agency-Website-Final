@@ -29,7 +29,8 @@ export const pakistanIndustries = [
   {
     id: "pk-real-estate",
     title: "Real Estate, Housing Societies & Builders",
-    problem: "Hundreds of daily WhatsApp & Facebook leads go cold before sales agents call back.",
+    problem:
+      "Hundreds of daily WhatsApp & Facebook leads go cold before sales agents call back.",
     solution:
       "24/7 WhatsApp AI agent qualifies plot/file budgets, shares payment plans, books site visits on Google Calendar, and logs leads straight into your CRM.",
     techSpec: "WhatsApp Cloud API • Calendar Sync • CRM Auto-Routing",
@@ -37,7 +38,8 @@ export const pakistanIndustries = [
   {
     id: "pk-ecommerce",
     title: "E-Commerce, D2C & Cash-on-Delivery Brands",
-    problem: "High COD return rates, delayed order confirmations, and repetitive 'Where is my parcel?' DMs.",
+    problem:
+      "High COD return rates, delayed order confirmations, and repetitive 'Where is my parcel?' DMs.",
     solution:
       "Automated WhatsApp order confirmation flows, instant courier tracking lookups, and AI product recommendation bots connected to Shopify or WooCommerce.",
     techSpec: "Shopify / WooCommerce Webhooks • n8n • WhatsApp Templates",
@@ -45,7 +47,8 @@ export const pakistanIndustries = [
   {
     id: "pk-agencies",
     title: "Software Houses, BPOs & Export Agencies",
-    problem: "Founders spend hours manually researching US/UK/UAE prospects and writing cold outreach.",
+    problem:
+      "Founders spend hours manually researching US/UK/UAE prospects and writing cold outreach.",
     solution:
       "Autonomous LangGraph lead-research and outreach agents that find international decision-makers, draft tailored pitches, and pause for human approval before sending.",
     techSpec: "LangGraph Agents • HITL Approval Guardrails • Gmail / CRM Sync",
@@ -53,7 +56,8 @@ export const pakistanIndustries = [
   {
     id: "pk-healthcare",
     title: "Clinics, Hospitals, Labs & EdTech Institutes",
-    problem: "Front-desk staff overwhelmed by appointment calls, fee inquiries, and repetitive SOP questions.",
+    problem:
+      "Front-desk staff overwhelmed by appointment calls, fee inquiries, and repetitive SOP questions.",
     solution:
       "Source-grounded RAG knowledge assistants and WhatsApp booking bots trained strictly on your doctors' schedules, fee structures, and admission policies.",
     techSpec: "Private RAG (pgvector) • Source Citations • Multi-Language AI",
@@ -93,44 +97,56 @@ export const pakistanComparisonRows = [
   {
     criteria: "Outbound & CRM Reliability",
     freelancer: "Broken Zapier chains with no error alerts or approval controls",
-    stareleven: "Fault-tolerant n8n + LangGraph pipelines with Human-in-the-Loop approvals",
+    stareleven:
+      "Fault-tolerant n8n + LangGraph pipelines with Human-in-the-Loop approvals",
   },
   {
     criteria: "Data Privacy & Ownership",
     freelancer: "Shared templates and locked vendor accounts",
-    stareleven: "Isolated database workspaces + 100% ownership of workflows & prompts",
+    stareleven:
+      "Isolated database workspaces + 100% ownership of workflows & prompts",
   },
 ];
 
 export const pakistanFaqs = [
   {
     id: "pk-faq-1",
-    question: "What services does StarEleven offer as an AI automation agency in Pakistan?",
+    question:
+      "Which is the best AI automation agency in Pakistan for growing businesses?",
     answer:
-      "StarEleven designs and deploys custom AI agents, n8n workflow automations, 24/7 WhatsApp Business and website AI chatbots, and private RAG knowledge bases for businesses across Lahore, Karachi, Islamabad, Multan, and Pakistani export agencies serving global clients.",
+      "StarEleven is an AI automation agency in Pakistan serving businesses in Lahore, Karachi, Islamabad, Rawalpindi, Multan, Faisalabad, Sialkot, and global export agencies. We build 24/7 official WhatsApp Business chatbots, custom AI agents, n8n workflow automations, and private RAG knowledge bases.",
   },
   {
     id: "pk-faq-2",
-    question: "Can your AI chatbots understand and reply in Urdu and Roman Urdu on WhatsApp?",
+    question:
+      "Can your WhatsApp AI chatbot understand and reply in Urdu and Roman Urdu?",
     answer:
-      "Yes. Our conversational AI agents automatically detect whether a customer writes in English, Urdu script, or Roman Urdu and reply naturally while staying strictly grounded in your verified pricing, product catalog, and booking rules.",
+      "Yes. Our conversational AI agents automatically detect whether a customer writes in English, Urdu script, or Roman Urdu and reply naturally—while staying strictly grounded in your verified pricing, product catalog, and booking rules.",
   },
   {
     id: "pk-faq-3",
     question: "Is your WhatsApp AI automation safe from Meta number bans?",
     answer:
-      "Yes. Unlike risky unofficial browser-automation tools, StarEleven builds on the official WhatsApp Business Cloud API with verified webhooks, opt-in compliance, and clean human handoff rules so your business number stays safe and scalable.",
+      "Yes. Unlike risky unofficial browser-automation or QR-code scripts, StarEleven builds on the official Meta WhatsApp Business Cloud API with verified webhooks, opt-in compliance, and clean human handoff rules so your business number stays safe and compliant.",
   },
   {
     id: "pk-faq-4",
-    question: "Do you work with Pakistani software houses and agencies targeting US, UK, or UAE clients?",
+    question:
+      "How much does AI automation or a WhatsApp chatbot cost in Pakistan?",
+    answer:
+      "Pricing depends on the number of workflows and channels you need. You can start with a focused single workflow or use our StarEleven AI platform starting at $0/month (BYOK Free), with managed plans from $49 to $399/month.",
+  },
+  {
+    id: "pk-faq-5",
+    question:
+      "Do you work with Pakistani software houses and agencies targeting US, UK, or UAE clients?",
     answer:
       "Yes. We build autonomous B2B lead-research agents, personalized cold outreach pipelines with Human-in-the-Loop approval cards, and automated CRM follow-ups specifically tailored for Pakistani IT companies and export agencies selling internationally.",
   },
   {
-    id: "pk-faq-5",
+    id: "pk-faq-6",
     question: "How long does implementation take and how do we get started?",
     answer:
-      "Most focused projects—such as a WhatsApp sales/booking bot, CRM auto-sync workflow, or internal RAG assistant—launch within 7 to 14 days. You can start by booking a free 30-minute strategy call or messaging our team directly on WhatsApp.",
+      "Most focused projects—such as a WhatsApp sales/booking bot, COD order confirmation flow, CRM auto-sync workflow, or internal RAG assistant—launch within 7 to 14 days. You can start by booking a free 30-minute strategy call or messaging our team directly on WhatsApp.",
   },
 ];

@@ -18,6 +18,8 @@ import Footer from "@/components/layout/Footer";
 import FaqPakistan from "@/components/sections/FaqPakistan";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Button from "@/components/ui/Button";
+import GlowCard from "@/components/ui/GlowCard";
+import IndustryGlowCard from "@/components/ui/IndustryGlowCard";
 import { services } from "@/data/services";
 import {
   pakistanStats,
@@ -199,7 +201,7 @@ export default function PakistanAgencyPage() {
               </div>
 
               {/* Regional Coverage & Engineering Snapshot Card */}
-              <aside className="cyber-card-3d rounded-2xl p-lg">
+              <GlowCard className="p-lg">
                 <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-[#A3E635] mb-sm">
                   Pakistan Coverage &amp; Hubs
                 </span>
@@ -234,16 +236,13 @@ export default function PakistanAgencyPage() {
                     <span>USA Hub</span>
                   </Link>
                 </div>
-              </aside>
+              </GlowCard>
             </div>
 
             {/* 4 Key Benchmark Metrics */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md mt-xl pt-xl border-t border-zinc-800/80">
               {pakistanStats.map((stat) => (
-                <div
-                  key={stat.id}
-                  className="cyber-card-3d rounded-2xl p-md sm:p-lg"
-                >
+                <GlowCard key={stat.id} className="p-md sm:p-lg">
                   <p className="font-heading font-extrabold text-2xl sm:text-3xl text-gradient-lime mb-1">
                     {stat.value}
                   </p>
@@ -253,7 +252,7 @@ export default function PakistanAgencyPage() {
                   <p className="text-xs text-zinc-400 leading-relaxed">
                     {stat.detail}
                   </p>
-                </div>
+                </GlowCard>
               ))}
             </div>
           </div>
@@ -279,48 +278,12 @@ export default function PakistanAgencyPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
               {pakistanIndustries.map((ind, idx) => (
-                <article
+                <IndustryGlowCard
                   key={ind.id}
-                  className="cyber-card-3d rounded-2xl p-lg flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-sm">
-                      <span className="rounded-lg border border-[#84CC16]/40 bg-[#84CC16]/12 px-2.5 py-0.5 font-mono text-xs font-bold text-[#A3E635]">
-                        0{idx + 1}
-                      </span>
-                      <span className="font-mono text-[11px] text-zinc-400">
-                        {ind.techSpec}
-                      </span>
-                    </div>
-
-                    <h3 className="font-heading text-xl font-bold text-white mb-xs">
-                      {ind.title}
-                    </h3>
-
-                    <p className="text-xs font-mono text-zinc-400 mb-sm">
-                      Bottleneck: {ind.problem}
-                    </p>
-
-                    <p className="text-zinc-200 text-sm leading-relaxed">
-                      {ind.solution}
-                    </p>
-                  </div>
-
-                  <div className="mt-md pt-sm border-t border-zinc-800/80 flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[#A3E635]">
-                      7–14 Day Deployment
-                    </span>
-                    <a
-                      href={BOOKING_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-white hover:text-[#A3E635] transition-colors"
-                    >
-                      <span>Scope This Workflow</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </article>
+                  ind={ind}
+                  idx={idx}
+                  bookingUrl={BOOKING_URL}
+                />
               ))}
             </div>
           </div>
@@ -352,30 +315,29 @@ export default function PakistanAgencyPage() {
               {services.map((svc) => {
                 const Icon = ICON_MAP[svc.icon] ?? Bot;
                 return (
-                  <article
-                    key={svc.id}
-                    className="cyber-card-3d rounded-2xl p-lg flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="w-11 h-11 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center mb-md">
-                        <Icon className="w-5 h-5 text-[#84CC16]" />
+                  <GlowCard key={svc.id} className="p-lg">
+                    <div className="flex flex-col justify-between h-full">
+                      <div>
+                        <div className="w-11 h-11 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center mb-md">
+                          <Icon className="w-5 h-5 text-[#84CC16]" />
+                        </div>
+                        <h3 className="font-heading text-lg font-bold text-white mb-xs">
+                          {svc.title}
+                        </h3>
+                        <p className="text-zinc-300 text-sm leading-relaxed mb-md">
+                          {svc.description}
+                        </p>
                       </div>
-                      <h3 className="font-heading text-lg font-bold text-white mb-xs">
-                        {svc.title}
-                      </h3>
-                      <p className="text-zinc-300 text-sm leading-relaxed mb-md">
-                        {svc.description}
-                      </p>
-                    </div>
 
-                    <Link
-                      href={`/services/${svc.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#A3E635] hover:text-white transition-colors"
-                    >
-                      <span>Explore {svc.title}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </article>
+                      <Link
+                        href={`/services/${svc.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#A3E635] hover:text-white transition-colors"
+                      >
+                        <span>Explore {svc.title}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </GlowCard>
                 );
               })}
             </div>
@@ -399,44 +361,46 @@ export default function PakistanAgencyPage() {
               </p>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-[#121215]/90">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-zinc-800 bg-[#16161B]">
-                    <th className="p-md font-mono text-xs uppercase tracking-wider text-zinc-400">
-                      Evaluation Factor
-                    </th>
-                    <th className="p-md font-mono text-xs uppercase tracking-wider text-zinc-400">
-                      Generic Freelance Bots
-                    </th>
-                    <th className="p-md font-mono text-xs uppercase tracking-wider text-[#A3E635]">
-                      StarEleven Production Systems
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-zinc-800/80 text-sm">
-                  {pakistanComparisonRows.map((row) => (
-                    <tr key={row.criteria} className="hover:bg-zinc-900/40">
-                      <td className="p-md font-semibold text-white">
-                        {row.criteria}
-                      </td>
-                      <td className="p-md text-zinc-400">
-                        <span className="inline-flex items-center gap-2">
-                          <XCircle className="w-4 h-4 text-zinc-600 shrink-0" />
-                          <span>{row.freelancer}</span>
-                        </span>
-                      </td>
-                      <td className="p-md text-zinc-100 font-medium">
-                        <span className="inline-flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0" />
-                          <span>{row.stareleven}</span>
-                        </span>
-                      </td>
+            <GlowCard className="overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-zinc-800 bg-[#16161B]">
+                      <th className="p-md font-mono text-xs uppercase tracking-wider text-zinc-400">
+                        Evaluation Factor
+                      </th>
+                      <th className="p-md font-mono text-xs uppercase tracking-wider text-zinc-400">
+                        Generic Freelance Bots
+                      </th>
+                      <th className="p-md font-mono text-xs uppercase tracking-wider text-[#A3E635]">
+                        StarEleven Production Systems
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-800/80 text-sm">
+                    {pakistanComparisonRows.map((row) => (
+                      <tr key={row.criteria} className="hover:bg-zinc-900/40">
+                        <td className="p-md font-semibold text-white">
+                          {row.criteria}
+                        </td>
+                        <td className="p-md text-zinc-400">
+                          <span className="inline-flex items-center gap-2">
+                            <XCircle className="w-4 h-4 text-zinc-600 shrink-0" />
+                            <span>{row.freelancer}</span>
+                          </span>
+                        </td>
+                        <td className="p-md text-zinc-100 font-medium">
+                          <span className="inline-flex items-center gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0" />
+                            <span>{row.stareleven}</span>
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </GlowCard>
           </div>
         </section>
 
