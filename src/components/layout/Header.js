@@ -21,7 +21,7 @@ function BrandLogo({ compact = false }) {
     <div className="inline-flex items-center gap-3 shrink-0 select-none">
       <div className="relative flex h-10 w-10 md:h-11 md:w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#121215] ring-1 ring-[#84CC16]/45 shadow-[0_0_20px_rgba(132,204,22,0.22)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:ring-[#84CC16] group-hover:shadow-[0_0_28px_rgba(132,204,22,0.38)]">
         <Image
-          src="/images/icon.png"
+          src="/images/icon.webp"
           alt="StarEleven Logo"
           width={44}
           height={44}
