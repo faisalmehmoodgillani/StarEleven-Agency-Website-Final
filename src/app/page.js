@@ -4,7 +4,7 @@ import Hero from "@/components/sections/Hero";
 import TrustBar from "@/components/sections/TrustBar";
 import ServicesOverview from "@/components/sections/ServicesOverview";
 import ProductSpotlight from "@/components/sections/ProductSpotlight";
-import RegionalHubs from "@/components/sections/RegionalHubs";
+// import RegionalHubs from "@/components/sections/RegionalHubs";
 import HowItWorks from "@/components/sections/HowItWorks";
 import WhyChooseUs from "@/components/sections/WhyChooseUs";
 import Testimonials from "@/components/sections/Testimonials";
@@ -62,7 +62,7 @@ export default function Home() {
         <TrustBar />
         <ServicesOverview />
         <ProductSpotlight />
-        <RegionalHubs />
+        {/* <RegionalHubs /> */}
         <HowItWorks />
         <WhyChooseUs />
         <Testimonials />
