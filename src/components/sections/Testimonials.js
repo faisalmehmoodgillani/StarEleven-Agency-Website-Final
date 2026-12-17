@@ -33,10 +33,15 @@ function TestimonialCard({ item, index }) {
 
       <div className="relative z-10">
         <div className="flex items-center justify-between gap-2 mb-md">
-          <div className="flex items-center gap-0.5" aria-label={`${item.rating} out of 5 stars`}>
+          <div
+            role="img"
+            className="flex items-center gap-0.5"
+            aria-label={`${item.rating} out of 5 stars`}
+          >
             {Array.from({ length: 5 }).map((_, i) => (
               <Star
                 key={i}
+                aria-hidden="true"
                 className={`w-4 h-4 ${
                   i < item.rating
                     ? "fill-[#84CC16] text-[#84CC16]"
@@ -73,7 +78,7 @@ function TestimonialCard({ item, index }) {
         </div>
 
         <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-zinc-800 bg-zinc-900/90 px-2 py-0.5 font-mono text-[10px] text-zinc-400 group-hover:border-[#84CC16]/35 group-hover:text-[#A3E635] transition-colors">
-          <CheckCircle2 className="w-3 h-3 text-[#84CC16]" />
+          <CheckCircle2 className="w-3 h-3 text-[#84CC16]" aria-hidden="true" />
           Client
         </span>
       </div>
