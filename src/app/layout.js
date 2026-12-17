@@ -1,12 +1,8 @@
 import Script from "next/script";
-import dynamic from "next/dynamic";
 import { Space_Grotesk, Inter } from "next/font/google";
 import "./globals.css";
+import ChatWidgetClient from "@/components/sections/ChatWidgetClient";
 import { getMasterJsonLd } from "@/lib/seo-schemas";
-
-const ChatWidget = dynamic(() => import("@/components/sections/ChatWidget"), {
-  ssr: false,
-});
 
 const heading = Space_Grotesk({
   subsets: ["latin"],
@@ -122,7 +118,7 @@ export default function RootLayout({ children }) {
 
         {children}
 
-        <ChatWidget />
+        <ChatWidgetClient />
 
         <Script id="gtm-script" strategy="lazyOnload">
           {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
