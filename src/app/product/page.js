@@ -1,20 +1,25 @@
 import Link from "next/link";
 import {
-  CheckCircle2,
-  XCircle,
   ChevronRight,
-  ShieldCheck,
-  Users,
   Sparkles,
-  CalendarCheck,
-  Layers,
-  SlidersHorizontal,
+  ShieldCheck,
+  Bot,
+  CheckCircle2,
+  Sliders,
+  Mail,
+  Users,
+  ArrowRight,
+  Globe2,
+  MapPin,
+  XCircle,
+  Check,
 } from "lucide-react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import FaqProduct from "@/components/sections/FaqProduct";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Button from "@/components/ui/Button";
+import GlowCard from "@/components/ui/GlowCard";
 import {
   productHighlights,
   productFeatures,
@@ -23,26 +28,26 @@ import {
 } from "@/data/product";
 import { BOOKING_URL } from "@/lib/integrations";
 
-const FEATURE_ICONS = [
-  ShieldCheck,
-  Sparkles,
-  CheckCircle2,
-  SlidersHorizontal,
-  CalendarCheck,
-  Users,
-];
+const FEATURE_ICONS = {
+  "feat-workspace": ShieldCheck,
+  "feat-assistants": Bot,
+  "feat-approval": CheckCircle2,
+  "feat-models": Sliders,
+  "feat-google": Mail,
+  "feat-team": Users,
+};
 
 export const metadata = {
-  title: "StarEleven AI Platform | Your Private AI Workforce Made Simple",
+  title: "StarEleven AI Platform | Private AI Workspace & Assistants",
   description:
-    "Give your business its own private AI workspace. Handle customer questions, qualify leads, connect Gmail and Calendar, and approve actions in one click—no technical skills needed.",
+    "Give your business a private AI workspace with ready-made assistants, Gmail & Calendar integration, and one-click human approval. Start free at $0/month or choose a managed plan.",
   alternates: {
     canonical: "https://starelevenai.com/product",
   },
   openGraph: {
-    title: "StarEleven AI Platform | Your Private AI Workforce",
+    title: "StarEleven AI Platform | Simple, Private Business AI",
     description:
-      "Simple, private AI assistants for growing businesses and agencies. Start free ($0/mo) or pick a ready-to-use managed plan.",
+      "Always-on AI assistants inside your own private workspace—review and approve every important action in one click.",
     url: "https://starelevenai.com/product",
     siteName: "StarEleven",
     type: "website",
@@ -60,12 +65,13 @@ export default function ProductPage() {
     operatingSystem: "Web",
     url: canonicalUrl,
     description:
-      "A private AI workspace that helps businesses automate customer replies, qualify leads, connect Gmail and Calendar, and keep human approval over every important action.",
+      "A private AI workspace for businesses with industry-ready assistants, Gmail & Calendar connections, and one-click human approval.",
     offers: productPlans.map((plan) => ({
       "@type": "Offer",
       name: plan.name,
       price: plan.price.replace("$", ""),
       priceCurrency: "USD",
+      description: plan.description,
     })),
     provider: {
       "@type": "Organization",
@@ -98,7 +104,6 @@ export default function ProductPage() {
       <Header />
 
       <main className="bg-[#09090B] text-zinc-100 pt-16 md:pt-20 overflow-x-clip selection:bg-[#84CC16]/30 selection:text-[#A3E635]">
-        {/* Structured Data for Search & AI Answer Engines */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
@@ -110,7 +115,7 @@ export default function ProductPage() {
           }}
         />
 
-        {/* 1. Simple Answer-First Hero */}
+        {/* 1. Answer-First Product Hero */}
         <section className="relative overflow-hidden py-2xl bg-[#09090B] border-b border-zinc-800/80">
           <div
             aria-hidden="true"
@@ -130,12 +135,12 @@ export default function ProductPage() {
                 Home
               </Link>
               <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
-              <span className="text-[#A3E635]">StarEleven AI Platform</span>
+              <span className="text-[#A3E635]">Product</span>
             </nav>
 
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#84CC16]/45 bg-[#84CC16]/10 px-3.5 py-1 mb-md">
-                <Layers className="w-3.5 h-3.5 text-[#84CC16]" />
+                <Sparkles className="w-3.5 h-3.5 text-[#84CC16]" />
                 <span className="text-[#A3E635] text-xs font-mono font-semibold uppercase tracking-widest">
                   StarEleven AI Platform
                 </span>
@@ -143,48 +148,39 @@ export default function ProductPage() {
 
               <h1 className="font-heading font-extrabold uppercase text-3xl sm:text-5xl text-white mb-md leading-[1.08]">
                 Your Private{" "}
-                <span className="text-gradient-lime">AI Workforce</span> Made
-                Simple
+                <span className="text-gradient-lime">Business AI Workspace</span>
               </h1>
 
               <p className="text-zinc-200 text-base sm:text-lg leading-relaxed mb-lg">
-                Stop jumping between messy chat tabs.{" "}
-                <strong className="font-semibold text-white">
-                  StarEleven AI
-                </strong>{" "}
-                gives your business one private workspace where smart assistants
-                answer questions, qualify leads, book meetings, and wait for
-                your one-click approval before sending anything important.
+                Keep your team, AI assistants, company files, and customer
+                messages under one private roof. Review and approve important
+                emails or actions in{" "}
+                <strong className="font-semibold text-white">one click</strong>
+                —and start free at{" "}
+                <strong className="font-semibold text-[#A3E635]">$0/month</strong>.
               </p>
 
               <div className="flex flex-wrap items-center gap-sm">
                 <Button
-                  href="#pricing"
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   variant="primary"
                   size="lg"
                   className="shadow-[0_0_28px_rgba(132,204,22,0.3)]"
                 >
-                  See Plans (Start at $0)
-                </Button>
-                <Button
-                  href={BOOKING_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="ghost"
-                  size="lg"
-                >
                   Book a Free Demo
+                </Button>
+                <Button href="#pricing" variant="ghost" size="lg">
+                  View Pricing Plans
                 </Button>
               </div>
             </div>
 
-            {/* 4 Simple Highlights */}
+            {/* 4 Key Highlights with Cursor Glow */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md mt-xl pt-xl border-t border-zinc-800/80">
               {productHighlights.map((item) => (
-                <div
-                  key={item.id}
-                  className="cyber-card-3d rounded-2xl p-md sm:p-lg"
-                >
+                <GlowCard key={item.id} className="p-md sm:p-lg">
                   <p className="font-heading font-extrabold text-2xl sm:text-3xl text-gradient-lime mb-1">
                     {item.value}
                   </p>
@@ -194,109 +190,103 @@ export default function ProductPage() {
                   <p className="text-xs text-zinc-400 leading-relaxed">
                     {item.detail}
                   </p>
-                </div>
+                </GlowCard>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 2. 6 Plain-English Feature Cards */}
+        {/* 2. Platform Features with Cursor Glow */}
         <section className="py-2xl bg-[#0C0C0F] border-b border-zinc-800/80">
           <div className="max-w-container mx-auto px-sm md:px-md">
             <div className="mb-xl max-w-2xl">
               <span className="block text-[#A3E635] text-xs font-mono font-semibold uppercase tracking-[0.18em] mb-xs">
-                What You Get
+                Platform Features
               </span>
               <h2 className="font-heading font-extrabold uppercase text-3xl sm:text-4xl text-white mb-sm leading-[1.1]">
-                Built For{" "}
-                <span className="text-gradient-lime">Busy Teams</span>, Not Tech
-                Experts
+                Everything Your Team Needs{" "}
+                <span className="text-gradient-lime">In One Place</span>
               </h2>
-              <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
-                Everything you need to run safe, helpful AI assistants across
-                your daily business work.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
-              {productFeatures.map((feat, idx) => {
-                const Icon = FEATURE_ICONS[idx % FEATURE_ICONS.length];
+              {productFeatures.map((item) => {
+                const Icon = FEATURE_ICONS[item.id] || ShieldCheck;
                 return (
-                  <article
-                    key={feat.id}
-                    className="cyber-card-3d rounded-2xl p-lg"
-                  >
+                  <GlowCard key={item.id} className="p-lg">
                     <div className="w-11 h-11 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center mb-md">
                       <Icon className="w-5 h-5 text-[#84CC16]" />
                     </div>
-                    <h3 className="font-heading text-lg font-bold text-white mb-xs">
-                      {feat.title}
+                    <h3 className="font-heading text-xl font-bold text-white mb-xs">
+                      {item.title}
                     </h3>
                     <p className="text-zinc-300 text-sm leading-relaxed">
-                      {feat.summary}
+                      {item.summary}
                     </p>
-                  </article>
+                  </GlowCard>
                 );
               })}
             </div>
           </div>
         </section>
 
-        {/* 3. Simple Comparison Table */}
+        {/* 3. Comparison: Regular Chat Tools vs StarEleven */}
         <section className="py-2xl bg-[#09090B] border-b border-zinc-800/80">
           <div className="max-w-container mx-auto px-sm md:px-md">
             <div className="mb-xl max-w-2xl">
               <span className="block text-[#A3E635] text-xs font-mono font-semibold uppercase tracking-[0.18em] mb-xs">
-                Why Switch
+                Why StarEleven
               </span>
               <h2 className="font-heading font-extrabold uppercase text-3xl sm:text-4xl text-white mb-sm leading-[1.1]">
-                Basic Chat Tools vs.{" "}
+                Regular Chat Tools vs.{" "}
                 <span className="text-gradient-lime">StarEleven AI</span>
               </h2>
             </div>
 
-            <div className="overflow-x-auto rounded-2xl border border-zinc-800 bg-[#121215]/90">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="border-b border-zinc-800 bg-[#16161B]">
-                    <th className="p-md font-mono text-xs uppercase tracking-wider text-zinc-400">
-                      What Matters
-                    </th>
-                    <th className="p-md font-mono text-xs uppercase tracking-wider text-zinc-400">
-                      Regular Chat Tools
-                    </th>
-                    <th className="p-md font-mono text-xs uppercase tracking-wider text-[#A3E635]">
-                      StarEleven AI Platform
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-zinc-800/80 text-sm">
-                  {productComparisonRows.map((row) => (
-                    <tr key={row.criteria} className="hover:bg-zinc-900/40">
-                      <td className="p-md font-semibold text-white">
-                        {row.criteria}
-                      </td>
-                      <td className="p-md text-zinc-400">
-                        <span className="inline-flex items-center gap-2">
-                          <XCircle className="w-4 h-4 text-zinc-600 shrink-0" />
-                          <span>{row.oldWay}</span>
-                        </span>
-                      </td>
-                      <td className="p-md text-zinc-100 font-medium">
-                        <span className="inline-flex items-center gap-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0" />
-                          <span>{row.stareleven}</span>
-                        </span>
-                      </td>
+            <GlowCard className="overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="border-b border-zinc-800/90 bg-[#0C0C0F]">
+                      <th className="p-md sm:p-lg text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400">
+                        What Matters
+                      </th>
+                      <th className="p-md sm:p-lg text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400">
+                        The Old Way
+                      </th>
+                      <th className="p-md sm:p-lg text-xs font-mono font-semibold uppercase tracking-wider text-[#A3E635]">
+                        StarEleven AI
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody className="divide-y divide-zinc-800/80">
+                    {productComparisonRows.map((row) => (
+                      <tr key={row.criteria} className="text-sm">
+                        <td className="p-md sm:p-lg font-semibold text-white">
+                          {row.criteria}
+                        </td>
+                        <td className="p-md sm:p-lg text-zinc-400">
+                          <span className="inline-flex items-start gap-2">
+                            <XCircle className="w-4 h-4 text-zinc-500 shrink-0 mt-0.5" />
+                            <span>{row.oldWay}</span>
+                          </span>
+                        </td>
+                        <td className="p-md sm:p-lg text-zinc-100">
+                          <span className="inline-flex items-start gap-2">
+                            <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0 mt-0.5" />
+                            <span>{row.stareleven}</span>
+                          </span>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </GlowCard>
           </div>
         </section>
 
-        {/* 4. Simple Pricing Section */}
+        {/* 4. Simple Pricing Plans with Cursor Glow */}
         <section
           id="pricing"
           className="py-2xl bg-[#0C0C0F] border-b border-zinc-800/80"
@@ -307,89 +297,81 @@ export default function ProductPage() {
                 Simple Pricing
               </span>
               <h2 className="font-heading font-extrabold uppercase text-3xl sm:text-4xl text-white mb-sm leading-[1.1]">
-                Choose The Plan That{" "}
-                <span className="text-gradient-lime">Fits Your Team</span>
+                Start Free, Scale{" "}
+                <span className="text-gradient-lime">When You&apos;re Ready</span>
               </h2>
-              <p className="text-zinc-300 text-sm sm:text-base leading-relaxed">
-                Start free with your own AI key, or pick a managed plan where
-                everything is included in one simple monthly bill.
-              </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
               {productPlans.map((plan) => (
-                <article
+                <GlowCard
                   key={plan.id}
-                  className={`relative rounded-2xl p-lg flex flex-col justify-between border ${
-                    plan.highlighted
-                      ? "border-[#84CC16]/60 bg-gradient-to-b from-[#161C12] to-[#0C0C0F] shadow-[0_20px_48px_rgba(0,0,0,0.75),0_0_28px_rgba(132,204,22,0.14)]"
-                      : "cyber-card-3d"
+                  className={`p-lg flex flex-col ${
+                    plan.highlighted ? "border-[#84CC16]/60" : ""
                   }`}
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-sm">
-                      <h3 className="font-heading text-lg font-bold text-white">
-                        {plan.name}
-                      </h3>
-                      {plan.badge && (
-                        <span
-                          className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
-                            plan.highlighted
-                              ? "bg-[#84CC16] text-[#09090B]"
-                              : "border border-[#84CC16]/40 bg-[#84CC16]/12 text-[#A3E635]"
-                          }`}
-                        >
-                          {plan.badge}
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex items-baseline gap-1 mb-sm">
-                      <span className="font-heading font-extrabold text-3xl text-white">
-                        {plan.price}
+                  <div className="flex items-center justify-between gap-2 mb-sm min-h-[24px]">
+                    <h3 className="font-heading text-lg font-bold text-white">
+                      {plan.name}
+                    </h3>
+                    {plan.badge && (
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+                          plan.highlighted
+                            ? "border-[#84CC16]/60 bg-[#84CC16]/15 text-[#A3E635]"
+                            : "border-zinc-700 bg-zinc-900 text-zinc-300"
+                        }`}
+                      >
+                        {plan.badge}
                       </span>
-                      <span className="text-xs text-zinc-400">
-                        {plan.period}
-                      </span>
-                    </div>
-
-                    <p className="text-xs text-zinc-300 leading-relaxed mb-md">
-                      {plan.description}
-                    </p>
-
-                    <ul className="space-y-2 mb-lg">
-                      {plan.features.map((feat) => (
-                        <li
-                          key={feat}
-                          className="flex items-start gap-2 text-xs text-zinc-200"
-                        >
-                          <CheckCircle2 className="w-4 h-4 text-[#84CC16] shrink-0 mt-0.5" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
+                    )}
                   </div>
+
+                  <div className="mb-sm flex items-baseline gap-1">
+                    <span className="font-heading text-4xl font-extrabold text-gradient-lime">
+                      {plan.price}
+                    </span>
+                    <span className="text-xs font-mono text-zinc-400">
+                      {plan.period}
+                    </span>
+                  </div>
+
+                  <p className="text-xs text-zinc-400 leading-relaxed mb-md">
+                    {plan.description}
+                  </p>
+
+                  <ul className="space-y-2.5 mb-lg flex-1">
+                    {plan.features.map((feat) => (
+                      <li
+                        key={feat}
+                        className="flex items-start gap-2 text-xs text-zinc-200"
+                      >
+                        <Check className="w-3.5 h-3.5 text-[#84CC16] shrink-0 mt-0.5" />
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
 
                   <Button
                     href={BOOKING_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     variant={plan.highlighted ? "primary" : "ghost"}
-                    size="md"
+                    size="sm"
                     className="w-full justify-center"
                   >
                     {plan.cta}
                   </Button>
-                </article>
+                </GlowCard>
               ))}
-            </div>
+            </div>          
           </div>
         </section>
 
-        {/* 5. Modular Product FAQ Accordion */}
+        {/* 5. Product FAQ with Cursor Glow */}
         <FaqProduct />
 
-        {/* 6. Bottom CTA */}
+        {/* 6. Bottom Conversion CTA */}
         <FinalCTA />
       </main>
 
