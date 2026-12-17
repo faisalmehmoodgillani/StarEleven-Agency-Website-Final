@@ -3,7 +3,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import { Mail, MessageCircle, ArrowUpRight } from "lucide-react";
 import Button from "@/components/ui/Button";
+import { useCursorGlow } from "@/components/ui/useCursorGlow";
+import CardGlowLayers from "@/components/ui/CardGlowLayers";
 import { GOOGLE_SCRIPT_URL } from "@/lib/integrations";
 import { useState } from "react";
 
@@ -78,6 +81,7 @@ export default function Footer() {
   const [status, setStatus] = useState("idle");
   const pathname = usePathname();
   const router = useRouter();
+  const { ref: contactRef, onMouseMove: contactOnMouseMove } = useCursorGlow();
 
   const handleSamePageNavigation = (e, href) => {
     const targetPath = href.split("#")[0] || "/";
@@ -203,67 +207,93 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="relative rounded-2xl border border-zinc-800/90 bg-gradient-to-b from-[#131317] to-[#0C0C0E] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-[#84CC16]/35 transition-colors">
-            <p className="font-heading font-bold uppercase text-sm text-white mb-sm tracking-wide">
-              Get in Touch
-            </p>
-            <ul className="flex flex-col gap-xs mb-md text-sm text-zinc-300">
-              <li>
-                <a
-                  href="mailto:hello@starelevenai.com"
-                  className="hover:text-[#A3E635] transition-colors"
-                >
-                  hello@starelevenai.com
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://wa.me/923434379809"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-[#A3E635] transition-colors"
-                >
-                  +92-343-4379809
-                </a>
-              </li>
-            </ul>
+          {/* Get in Touch Card with Cursor Glow */}
+          <div
+            ref={contactRef}
+            onMouseMove={contactOnMouseMove}
+            style={{ "--mouse-x": "50%", "--mouse-y": "50%" }}
+            className="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-b from-[#131317] to-[#0C0C0E] p-5 shadow-[0_16px_40px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.05)] hover:border-[#84CC16]/50 transition-all duration-300 ease-brand"
+          >
+            <CardGlowLayers />
+            <span className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#84CC16]/80 to-transparent z-20" />
 
-            {status === "success" ? (
-              <div className="rounded-lg border border-[#84CC16]/30 bg-[#84CC16]/10 px-3 py-2">
-                <p className="text-[#A3E635] text-sm font-medium">
-                  Thanks — you&apos;re subscribed!
-                </p>
-              </div>
-            ) : (
-              <form className="flex flex-col gap-xs" onSubmit={handleNewsletterSubmit}>
-                <label htmlFor="newsletter-email" className="text-xs text-zinc-400">
-                  Get automation tips in your inbox
-                </label>
-                <div className="flex gap-xs">
-                  <input
-                    id="newsletter-email"
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="you@company.com"
-                    className="flex-1 min-w-0 bg-zinc-950 border border-zinc-800 rounded-md px-sm py-xs text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#84CC16]"
-                  />
-                  <Button
-                    type="submit"
-                    variant="primary"
-                    size="sm"
-                    disabled={status === "submitting"}
+            <div className="relative z-10">
+              <p className="font-heading font-bold uppercase text-sm text-white mb-sm tracking-wide">
+                Get in Touch
+              </p>
+
+              <ul className="flex flex-col gap-2.5 mb-md pb-md border-b border-zinc-800/80 text-sm text-zinc-300">
+                <li>
+                  <a
+                    href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@starelevenai.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-2 hover:text-[#A3E635] transition-colors"
                   >
-                    {status === "submitting" ? "..." : "Join"}
-                  </Button>
-                </div>
-                {status === "error" && (
-                  <p className="text-red-400 text-xs">
-                    Something went wrong — please try again.
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-7 h-7 shrink-0 rounded-lg bg-[#84CC16]/10 border border-[#84CC16]/30 flex items-center justify-center">
+                        <Mail className="w-3.5 h-3.5 text-[#84CC16]" />
+                      </span>
+                      <span className="truncate">hello@starelevenai.com</span>
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-60" />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://wa.me/923434379809"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-2 hover:text-[#A3E635] transition-colors"
+                  >
+                    <span className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-7 h-7 shrink-0 rounded-lg bg-[#84CC16]/10 border border-[#84CC16]/30 flex items-center justify-center">
+                        <MessageCircle className="w-3.5 h-3.5 text-[#84CC16]" />
+                      </span>
+                      <span className="truncate">+92-343-4379809</span>
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 shrink-0 opacity-60" />
+                  </a>
+                </li>
+              </ul>
+
+              {status === "success" ? (
+                <div className="rounded-lg border border-[#84CC16]/30 bg-[#84CC16]/10 px-3 py-2">
+                  <p className="text-[#A3E635] text-sm font-medium">
+                    Thanks — you&apos;re subscribed!
                   </p>
-                )}
-              </form>
-            )}
+                </div>
+              ) : (
+                <form className="flex flex-col gap-xs" onSubmit={handleNewsletterSubmit}>
+                  <label htmlFor="newsletter-email" className="text-xs text-zinc-400">
+                    Get automation tips in your inbox
+                  </label>
+                  <div className="flex gap-xs">
+                    <input
+                      id="newsletter-email"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="you@company.com"
+                      className="flex-1 min-w-0 bg-zinc-950 border border-zinc-800 rounded-md px-sm py-xs text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#84CC16]"
+                    />
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      size="sm"
+                      disabled={status === "submitting"}
+                    >
+                      {status === "submitting" ? "..." : "Join"}
+                    </Button>
+                  </div>
+                  {status === "error" && (
+                    <p className="text-red-400 text-xs">
+                      Something went wrong — please try again.
+                    </p>
+                  )}
+                </form>
+              )}
+            </div>
           </div>
         </div>
 
