@@ -169,19 +169,24 @@ export default function Testimonials() {
         </div>
       </div>
 
-      <div className="flex items-center justify-center gap-xs mt-lg">
+      {/* ✅ Touch-target friendly pagination dots (visual stays 8px, tap area is >=28px) */}
+      <div className="flex items-center justify-center gap-0 mt-lg">
         {testimonials.map((item, i) => (
           <button
             key={item.id}
             type="button"
             aria-label={`View testimonial from ${item.name}`}
             onClick={() => setOffset(i * ITEM_WIDTH)}
-            className={`h-2 rounded-full transition-all duration-300 ease-brand ${
-              i === activeIndex
-                ? "w-6 bg-[#84CC16] shadow-[0_0_10px_#84CC16]"
-                : "w-2 bg-zinc-700 hover:bg-zinc-500"
-            }`}
-          />
+            className="group flex h-8 w-8 items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#84CC16]"
+          >
+            <span
+              className={`block h-2 rounded-full transition-all duration-300 ease-brand ${
+                i === activeIndex
+                  ? "w-6 bg-[#84CC16] shadow-[0_0_10px_#84CC16]"
+                  : "w-2 bg-zinc-700 group-hover:bg-zinc-500"
+              }`}
+            />
+          </button>
         ))}
       </div>
     </section>
