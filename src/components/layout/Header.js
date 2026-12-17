@@ -164,7 +164,7 @@ export default function Header() {
         aria-hidden={!drawerOpen}
       />
 
-      <aside
+      <div
         className={`fixed top-0 right-0 z-[70] h-full w-[80%] max-w-sm bg-[#09090B] border-l border-zinc-800/90 shadow-[0_0_50px_rgba(0,0,0,0.9)] transition-transform duration-300 ease-brand lg:hidden ${
           drawerOpen ? "translate-x-0" : "translate-x-full"
         }`}
@@ -232,7 +232,7 @@ export default function Header() {
             Book a Free Call
           </Button>
         </div>
-      </aside>
+      </div>
     </>
   );
 }
