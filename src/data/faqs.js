@@ -1,44 +1,44 @@
 export const faqs = [
   {
     id: "cost",
-    question: "How much does AI automation cost?",
+    question: "How much does custom AI automation cost with StarEleven?",
     answer:
-      "It depends entirely on scope and complexity — a single WhatsApp chatbot costs very differently from a full multi-step workflow automation with a custom AI agent. We don't publish fixed packages because generic pricing usually means generic solutions. Book a free call and we'll give you a clear, custom quote based on what you actually need.",
+      "Pricing depends on your workflow scope and integrations—a single 24/7 WhatsApp or web chatbot is very different from a multi-step n8n automation with custom LangGraph AI agents. We use transparent, milestone-based quotes rather than bloated retainers. You can also run agents inside the StarEleven AI Workforce OS starting at $0/month (BYOK), or book a free discovery call for a custom build quote.",
   },
   {
     id: "timeline",
-    question: "How long does a project take?",
+    question: "How long does it take to build and launch an AI automation project?",
     answer:
-      "Most projects launch within 1-4 weeks from our discovery call. A simple chatbot can be live in about a week; a full workflow automation with a custom AI agent and multiple integrations typically takes closer to 3-4 weeks. We'll give you a realistic timeline before any work starts.",
+      "Most StarEleven projects launch within 1 to 4 weeks from the discovery call. A focused AI chatbot or lead-qualification workflow typically goes live in about 7 to 14 days, while full multi-agent systems with private RAG knowledge bases and CRM integrations take 3 to 4 weeks. You get a clear milestone schedule before any work begins.",
   },
   {
     id: "technical-knowledge",
-    question: "Do I need technical knowledge to use this?",
+    question: "Do I need technical knowledge to use custom AI agents or automations?",
     answer:
-      "No. StarEleven builds, deploys, and supports everything end-to-end — this is a fully managed service. You tell us what you need your business to do; we handle the setup, the integrations, and the ongoing upkeep.",
+      "No. StarEleven handles the architecture, integrations, testing, deployment, and ongoing maintenance end-to-end. You simply describe the business bottleneck you want to solve—we deliver a ready-to-use system with clear dashboards, Human-in-the-Loop (HITL) approval checkpoints, and full code and prompt ownership.",
   },
   {
     id: "tools-platforms",
-    question: "What tools/platforms do you work with?",
+    question: "Which CRMs, channels, and AI platforms does StarEleven integrate with?",
     answer:
-      "WhatsApp, websites, and Instagram for chatbots; CRMs and internal tools for workflow automation; n8n and Make for orchestration; and OpenAI-based models for the AI layer. If your business already runs on specific tools, we build around them rather than asking you to switch.",
+      "We integrate with the official Meta WhatsApp Business Cloud API, Instagram, and web chat; CRMs like HubSpot, GoHighLevel, Salesforce, Pipedrive, and Zoho; orchestration tools like n8n and Make; Slack, Google Workspace, Calendly/Cal.com, Shopify, and PostgreSQL/Supabase. For AI, we build with OpenAI, Anthropic, Gemini, LangGraph, and custom private RAG pipelines—working around your existing stack.",
   },
   {
     id: "industry-fit",
-    question: "Will this work for my specific industry?",
+    question: "Will custom AI automation work for my specific industry?",
     answer:
-      "Yes — every solution we build is custom-built around your specific workflows, not a one-size-fits-all template. Whether you're in retail, services, or ecommerce, the automation is designed around how your business actually operates.",
+      "Yes. Every workflow is custom-engineered around your actual operations instead of rigid templates. We build for B2B agencies, real estate and home services, e-commerce brands (including COD confirmations), healthcare clinics, SaaS teams, and international exporters across the USA, Pakistan, and worldwide.",
   },
   {
     id: "post-launch-support",
-    question: "What happens after launch — is there support?",
+    question: "What happens after launch—do you provide ongoing support and security?",
     answer:
-      "Support doesn't stop at launch. Ongoing monitoring and optimization is part of our process — the same \"Launch & Support\" step in how we work. We keep an eye on how your automation performs and adjust it as your business changes.",
+      "Support continues after launch through active monitoring, prompt tuning, and workflow optimization as your business scales. Every system is built with isolated workspaces (PostgreSQL RLS), AES-256 encrypted API keys, and source-cited RAG retrieval so your data stays secure and AI answers remain accurate.",
   },
   {
     id: "getting-started",
-    question: "How do I get started?",
+    question: "How do I get started with StarEleven?",
     answer:
-      "Book a free discovery call — no commitment required. We'll talk through what you're trying to solve, and you'll walk away with a clear next step whether or not you decide to work with us.",
+      "Book a free 30-minute discovery call—no commitment required. We'll audit your highest-friction manual workflows, identify the fastest-ROI automation opportunity (whether done-for-you custom engineering or our self-serve SaaS platform), and share a clear action plan and timeline.",
   },
 ];
