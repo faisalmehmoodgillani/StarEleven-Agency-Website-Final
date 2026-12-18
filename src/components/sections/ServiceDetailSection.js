@@ -12,6 +12,8 @@ import {
 } from "lucide-react";
 import Button from "@/components/ui/Button";
 import ServiceVisual from "@/components/sections/ServiceVisual";
+import { useCursorGlow } from "@/components/ui/useCursorGlow";
+import CardGlowLayers from "@/components/ui/CardGlowLayers";
 import { BOOKING_URL } from "@/lib/integrations";
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -19,6 +21,7 @@ const EASE = [0.16, 1, 0.3, 1];
 const ICON_MAP = { Bot, Workflow, MessageSquare, Database };
 
 export default function ServiceDetailSection({ service, index }) {
+  const { ref, onMouseMove } = useCursorGlow();
   const Icon = ICON_MAP[service.icon] ?? Bot;
   const isOdd = index % 2 === 1;
   const bgClass = index % 2 === 0 ? "bg-[#09090B]" : "bg-[#0C0C0F]";
@@ -68,7 +71,7 @@ export default function ServiceDetailSection({ service, index }) {
 
             <h2
               id={`${service.id}-heading`}
-              className="font-heading font-extrabold uppercase text-2xl sm:text-3xl lg:text-4xl text-white mb-sm leading-[1.1]"
+              className="font-heading font-extrabold uppercase text-2xl sm:text-3xl lg:text-4xl text-[#A3E635] mb-sm leading-[1.1]"
             >
               {service.title}
             </h2>
@@ -132,7 +135,7 @@ export default function ServiceDetailSection({ service, index }) {
             </div>
           </motion.div>
 
-          {/* 3D Live Interactive Console */}
+          {/* 3D Live Interactive Console with Cursor Glow */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -140,7 +143,17 @@ export default function ServiceDetailSection({ service, index }) {
             transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
             className={isOdd ? "lg:order-1" : ""}
           >
-            <ServiceVisual serviceId={service.id} />
+            <div
+              ref={ref}
+              onMouseMove={onMouseMove}
+              style={{ "--mouse-x": "50%", "--mouse-y": "50%" }}
+              className="group relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-gradient-to-b from-[#121215] to-[#09090B] p-1 transition-all duration-300 ease-brand hover:border-[#84CC16]/45 hover:shadow-[0_18px_42px_rgba(0,0,0,0.7),0_0_24px_rgba(132,204,22,0.12)]"
+            >
+              <CardGlowLayers />
+              <div className="relative z-10">
+                <ServiceVisual serviceId={service.id} />
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>

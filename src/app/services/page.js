@@ -13,11 +13,16 @@ export const metadata = {
     "Explore StarEleven's custom AI automation services: autonomous AI agents, n8n and LangGraph workflow automation, 24/7 WhatsApp and web chatbots, and private RAG knowledge bases for businesses worldwide.",
   keywords: [
     "AI Automation Services",
+    "AI Automation Agency USA",
+    "AI Automation Agency Pakistan",
     "Custom AI Agent Development",
+    "LangGraph AI Agent Engineering",
     "n8n Workflow Automation Agency",
     "WhatsApp AI Chatbot Development",
-    "RAG Knowledge Base Development",
-    "LangGraph AI Solutions",
+    "Official Meta WhatsApp Cloud API Chatbot",
+    "Private RAG Knowledge Base Development",
+    "Enterprise CRM AI Automation",
+    "Human-in-the-Loop AI Workflows",
     "StarEleven Services",
   ],
   alternates: {

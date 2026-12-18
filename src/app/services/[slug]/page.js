@@ -21,6 +21,7 @@ import ProductBridgeCard from "@/components/sections/ProductBridgeCard";
 import FaqSlugService from "@/components/sections/FaqSlugService";
 import FinalCTA from "@/components/sections/FinalCTA";
 import Button from "@/components/ui/Button";
+import GlowCard from "@/components/ui/GlowCard";
 import { services } from "@/data/services";
 import { BOOKING_URL } from "@/lib/integrations";
 
@@ -207,8 +208,8 @@ export default async function ServiceSlugPage({ params }) {
                 </div>
               </div>
 
-              {/* Structured Quick-Facts Entity Card */}
-              <aside className="cyber-card-3d rounded-2xl p-lg overflow-hidden">
+              {/* Structured Quick-Facts Entity Card with Cursor Glow */}
+              <GlowCard as="aside" className="cyber-card-3d p-lg">
                 <span className="block font-mono text-[11px] font-bold uppercase tracking-widest text-[#A3E635] mb-sm">
                   Service Snapshot
                 </span>
@@ -269,7 +270,7 @@ export default async function ServiceSlugPage({ params }) {
                     </div>
                   </div>
                 </dl>
-              </aside>
+              </GlowCard>
             </div>
           </div>
         </section>
@@ -294,20 +295,21 @@ export default async function ServiceSlugPage({ params }) {
             <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-xl items-center">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-md">
                 {service.architectureSteps.map((item) => (
-                  <article
+                  <GlowCard
                     key={item.step}
-                    className="cyber-card-3d rounded-2xl p-md sm:p-lg"
+                    as="article"
+                    className="cyber-card-3d p-md sm:p-lg"
                   >
                     <span className="inline-block rounded-lg border border-[#84CC16]/40 bg-[#84CC16]/12 px-2.5 py-0.5 font-mono text-xs font-bold text-[#A3E635] mb-sm">
                       STEP {item.step}
                     </span>
-                    <h3 className="font-heading text-lg font-bold text-white mb-xs">
+                    <h3 className="font-heading text-lg font-bold text-[#A3E635] mb-xs">
                       {item.title}
                     </h3>
                     <p className="text-zinc-300 text-sm leading-relaxed">
                       {item.detail}
                     </p>
-                  </article>
+                  </GlowCard>
                 ))}
               </div>
 
@@ -411,29 +413,32 @@ export default async function ServiceSlugPage({ params }) {
               {relatedServices.map((rel) => {
                 const RelIcon = ICON_MAP[rel.icon] ?? Bot;
                 return (
-                  <article
+                  <GlowCard
                     key={rel.id}
-                    className="cyber-card-3d rounded-2xl p-lg flex flex-col justify-between"
+                    as="article"
+                    className="cyber-card-3d p-lg flex flex-col justify-between"
                   >
-                    <div>
-                      <div className="w-10 h-10 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center mb-md">
-                        <RelIcon className="w-5 h-5 text-[#84CC16]" />
+                    <div className="flex flex-col justify-between h-full">
+                      <div>
+                        <div className="w-10 h-10 rounded-xl border border-[#84CC16]/35 bg-[#84CC16]/12 flex items-center justify-center mb-md">
+                          <RelIcon className="w-5 h-5 text-[#84CC16]" />
+                        </div>
+                        <h3 className="font-heading text-lg font-bold text-[#A3E635] mb-xs">
+                          {rel.title}
+                        </h3>
+                        <p className="text-zinc-300 text-sm leading-relaxed mb-md">
+                          {rel.description}
+                        </p>
                       </div>
-                      <h3 className="font-heading text-lg font-bold text-white mb-xs">
-                        {rel.title}
-                      </h3>
-                      <p className="text-zinc-300 text-sm leading-relaxed mb-md">
-                        {rel.description}
-                      </p>
+                      <Link
+                        href={`/services/${rel.slug}`}
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#A3E635] hover:text-white transition-colors"
+                      >
+                        <span>Explore {rel.title}</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
                     </div>
-                    <Link
-                      href={`/services/${rel.slug}`}
-                      className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#A3E635] hover:text-white transition-colors"
-                    >
-                      <span>Explore {rel.title}</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
-                  </article>
+                  </GlowCard>
                 );
               })}
             </div>
