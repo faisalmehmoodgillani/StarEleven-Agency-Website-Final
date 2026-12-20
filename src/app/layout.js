@@ -88,9 +88,9 @@ export const metadata = {
 };
 
 // GTM container is live (starelevenai.com) — GA4, Meta Pixel, and
-// Microsoft Clarity tags are already configured inside the container
-// itself, all firing on "All Pages".
+// Microsoft Clarity tags are already configured inside the container.
 const GTM_ID = "GTM-5P6DJM86";
+const isProduction = process.env.NODE_ENV === "production";
 
 export default function RootLayout({ children }) {
   const jsonLd = getMasterJsonLd(SITE_URL);
@@ -107,26 +107,30 @@ export default function RootLayout({ children }) {
         suppressHydrationWarning
         className={`${heading.variable} ${body.variable} font-body bg-bg-primary text-text-primary antialiased`}
       >
-        <noscript>
-          <iframe
-            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
+        {isProduction && (
+          <noscript>
+            <iframe
+              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            />
+          </noscript>
+        )}
 
         {children}
 
         <ChatWidgetClient />
 
-        <Script id="gtm-script" strategy="lazyOnload">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-          })(window,document,'script','dataLayer','${GTM_ID}');`}
-        </Script>
+        {isProduction && (
+          <Script id="gtm-script" strategy="afterInteractive">
+            {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','${GTM_ID}');`}
+          </Script>
+        )}
       </body>
     </html>
   );
