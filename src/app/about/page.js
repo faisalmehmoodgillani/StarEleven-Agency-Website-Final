@@ -27,7 +27,7 @@ import { BOOKING_URL } from "@/lib/integrations";
 const PRINCIPLE_ICONS = [Target, Sparkles, Users, ShieldCheck];
 
 export const metadata = {
-  title: "About StarEleven | Practical AI Automation & Private AI Workspaces",
+  title: "About StarEleven AI | AI Automation Agency",
   description:
     "Learn how StarEleven helps businesses in Pakistan and the USA save hours every week with simple, reliable AI assistants, workflow automation, and private workspaces.",
   alternates: {

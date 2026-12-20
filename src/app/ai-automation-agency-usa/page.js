@@ -33,7 +33,7 @@ const ICON_MAP = { Bot, Workflow, MessageSquare, Database };
 
 export const metadata = {
   title:
-    "AI Automation Agency for US Businesses | Custom AI Agents, n8n & RAG — StarEleven",
+    "AI Automation Agency USA | StarEleven AI",
   description:
     "StarEleven is an AI automation agency serving US businesses with custom LangGraph AI agents, n8n workflow automation, 24/7 AI lead & support chatbots, HubSpot/GoHighLevel sync, and private RAG knowledge bases with EST/PST overlap.",
   keywords: [
