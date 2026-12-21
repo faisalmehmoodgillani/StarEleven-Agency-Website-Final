@@ -23,7 +23,7 @@ const ICON_MAP = {
 };
 
 export const metadata = {
-  title: "AI Automation Blog & Guides | StarEleven AI",
+  title: "AI Automation Blog & Guides",
   description:
     "Practical guides on AI automation, n8n workflows, custom AI agents, and private RAG systems for businesses in Pakistan, the USA, and worldwide.",
   alternates: {

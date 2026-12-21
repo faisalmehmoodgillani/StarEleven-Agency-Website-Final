@@ -38,7 +38,7 @@ const FEATURE_ICONS = {
 };
 
 export const metadata = {
-  title: "AI Products & Solutions | StarEleven AI",
+  title: "AI Products & Solutions for Businesses",
   description:
     "Give your business a private AI workspace with ready-made assistants, Gmail & Calendar integration, and one-click human approval. Start free at $0/month or choose a managed plan.",
   alternates: {

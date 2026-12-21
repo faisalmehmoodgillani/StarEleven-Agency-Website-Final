@@ -19,7 +19,7 @@ import { contactSocials } from "@/data/contact";
 import { BOOKING_URL } from "@/lib/integrations";
 
 export const metadata = {
-  title: "Contact StarEleven | Book a Free AI Automation Call",
+  title: "Contact Us — Book a Free AI Call",
   description:
     "Reach StarEleven by email, WhatsApp, or book a free 30-minute strategy call. Helping businesses in Pakistan and the USA automate leads, support, and daily work.",
   alternates: {

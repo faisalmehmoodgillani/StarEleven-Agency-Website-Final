@@ -33,7 +33,7 @@ const ICON_MAP = { Bot, Workflow, MessageSquare, Database };
 
 export const metadata = {
   title:
-    "AI Automation Agency Pakistan | StarEleven AI",
+    "AI Automation Agency Pakistan",
   description:
     "StarEleven is a leading AI automation agency in Pakistan building 24/7 WhatsApp Business chatbots (Urdu & English), autonomous AI agents, n8n CRM workflows, and private RAG systems in Lahore, Karachi, Islamabad & Multan.",
   keywords: [

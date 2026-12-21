@@ -4,7 +4,7 @@ import LegalDocument from "@/components/sections/LegalDocument";
 import { privacySections } from "@/data/legal";
 
 export const metadata = {
-  title: "Privacy Policy | StarEleven",
+  title: "Privacy Policy",
   description:
     "Read how StarEleven protects your personal contact details, private AI workspaces, connected accounts, and business documents.",
   alternates: {

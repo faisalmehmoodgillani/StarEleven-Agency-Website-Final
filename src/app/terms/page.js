@@ -4,7 +4,7 @@ import LegalDocument from "@/components/sections/LegalDocument";
 import { termsSections } from "@/data/legal";
 
 export const metadata = {
-  title: "Terms of Service | StarEleven",
+  title: "Terms of Service",
   description:
     "Clear Terms of Service for using starelevenai.com, hiring StarEleven for custom AI automation, and accessing private StarEleven AI workspaces.",
   alternates: {

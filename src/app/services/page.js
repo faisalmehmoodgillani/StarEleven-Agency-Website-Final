@@ -8,7 +8,7 @@ import { HelpCircle } from "lucide-react";
 
 export const metadata = {
   title:
-    "AI Automation Services | StarEleven AI",
+    "AI Automation Services",
   description:
     "Explore StarEleven's custom AI automation services: autonomous AI agents, n8n and LangGraph workflow automation, 24/7 WhatsApp and web chatbots, and private RAG knowledge bases for businesses worldwide.",
   keywords: [
